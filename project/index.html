@@ -46,6 +46,11 @@ header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .grip[hidden]{display:inline-block;visibility:hidden;pointer-events:none}
 .grip:hover,.grip:focus-visible,.cgrip:hover{color:var(--accent)}
 td.num{white-space:nowrap}
+.lk{font-size:12px;color:var(--muted);margin-top:2px}
+.lk .lkl{line-height:1.5}
+.joblink{background:none;border:0;padding:0 1px;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+.joblink:focus-visible{outline:2px solid var(--amber)}
+tr.hl{outline:2px solid var(--amber);outline-offset:-2px}
 .cgrip{display:inline-block;width:18px;height:18px;margin-left:4px;font-size:12px;line-height:18px;text-align:center}
 .cgrip::before{content:"\22EE\22EE"}
 tr.pin-owner td{background:var(--warm)}
@@ -74,6 +79,7 @@ tr.moving td{opacity:.7}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,520px);padding:10px 14px;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:10px;font-size:14px;z-index:5}
 #toast:empty{display:none}
 .askbox{position:fixed;left:50%;top:30%;transform:translateX(-50%);max-width:min(92vw,420px);padding:16px;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:10px;font-size:15px;z-index:6}
+.askbox.endask{top:8%;max-height:84vh;overflow:auto;width:min(92vw,420px)}.askbox h3{margin:0 0 8px;font-size:16px}.askbox .eg{margin:8px 0 0;font-size:13px;font-weight:600;color:var(--muted)}.askbox button[aria-pressed=true]{border-color:var(--accent);background:var(--border)}.askbox button.red{background:var(--bad);color:#1c1b29;border-color:var(--bad);font-weight:600}.askbox .ew{margin:6px 0 0;font-size:13px;color:var(--bad)}.askbox label.ep{display:flex;align-items:center;gap:8px;margin-top:10px;min-height:44px}@media (max-width:520px){.askbox.endask{left:4vw;transform:none;width:92vw}}
 .askbox button{min-height:44px;min-width:44px;margin:6px 8px 0 0;padding:0 14px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text);font-size:14px}
 /* job 39: a job's own page */
 #listcount{margin:6px 0;font-size:13px;color:var(--muted);white-space:nowrap}
@@ -123,6 +129,8 @@ a.code{text-decoration:underline}
 .jrow .jv{font-size:14px;overflow-wrap:anywhere}
 .jrow a.jl{display:inline-block;margin:0 10px 4px 0;color:var(--text);text-decoration:underline;overflow-wrap:anywhere}
 a.jl{color:var(--text);text-decoration:none}
+td.state a.jl{color:inherit;text-decoration:none}td.state a.jl:hover,td.state a.jl:focus-visible{text-decoration:underline}
+td.state .code{border-color:var(--border);background:transparent;color:var(--calm)}
 a.jl:hover,a.jl:focus-visible{color:var(--accent);text-decoration:underline}
 .jpick label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px}
 .jpick input{width:22px;height:22px}
@@ -131,7 +139,7 @@ a.jl:hover,a.jl:focus-visible{color:var(--accent);text-decoration:underline}
 .jpick button.sending:disabled{color:var(--text);background:var(--warm);border:1px solid var(--accent);font-weight:600}
 .jnote{font-size:13px;color:var(--muted)}
 .srow.mergerow .mafter{display:inline-flex;flex-wrap:wrap;gap:6px 12px}.srow.mergerow .mpick{display:inline-flex;align-items:center;gap:4px;min-height:44px}.srow.mergerow [hidden]{display:none}.srow.autotestrow input[type=number]{width:90px}.srow.testrow .lasttest{margin:0}
-.jsched input[type=datetime-local],.jsched select,.srow.runsrow input,.srow.runsrow select,.srow.basesrow input:not([type=checkbox]),.srow.basesrow select,.srow.squashrow select,.srow.mergerow input:not([type=checkbox]),.srow.mergerow select,.srow.autotestrow input:not([type=checkbox]){min-height:44px;font-size:14px;color:var(--text);background:transparent;border:1px solid var(--border);border-radius:10px;padding:0 10px;color-scheme:dark}
+.jsched input[type=datetime-local],.jsched select,.srow.runsrow input,.srow.runsrow select,.srow.basesrow input:not([type=checkbox]),.srow.basesrow select,.srow.squashrow select,.srow.mtrow select,.srow.mergerow input:not([type=checkbox]),.srow.mergerow select,.srow.autotestrow input:not([type=checkbox]){min-height:44px;font-size:14px;color:var(--text);background:transparent;border:1px solid var(--border);border-radius:10px;padding:0 10px;color-scheme:dark}
 .jsched .quick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
 .jsched .quick button,.jsched>button{min-height:44px;min-width:44px;padding:0 14px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;font-weight:500;font-size:14px}
 .jsched button:disabled{color:var(--muted);border-style:dashed}
@@ -222,11 +230,15 @@ tbody tr{cursor:pointer}
 .card.paused{background:transparent}
 .card.paused .st{color:var(--muted)}
 .card.paused .nm,.card.paused .tt{color:var(--muted)}
+.card.mechanic{grid-column:1/-1;height:auto;min-height:0;border:1px solid var(--ok);background:var(--warm)}
+.card.mechanic .st{color:var(--ok);font-weight:600}
+.mechline{grid-column:1/-1;font-size:13px;color:var(--muted);padding:2px 4px}
 .card.merge{grid-column:1/-1;height:var(--merge-h);background:transparent;border:1px dashed var(--border)}
 .card.merge .st{font-weight:500;color:var(--muted)}
 .card.merge .tt{min-height:0;margin-top:4px;-webkit-line-clamp:2;color:var(--muted)}
 .card.merge.merging{background:var(--warm);border:1px solid var(--ok)}
 .card.merge.merging .st{color:var(--ok);font-weight:600}
+.card.merge.merging.warn .st,.card.merge.merging.warn .tt{color:var(--amber)}
 .card.merge.merging .tt{color:var(--text)}
 .card.merge.merging .track{border-radius:3px;background:var(--warm-track)}
 /* job 21: the small crank on a card: the approved icon's tile, ring and arm (the arm is its own layer, so it turns about the ring's centre). It turns steadily while the card is building (the page puts .turn on it only while the data is under 2 minutes old), after a crank start (.start: one or two slow heavy turns with a shake, about 1.5 s, then the steady turn goes on without a jump). CSS animations only. */
@@ -331,7 +343,7 @@ td{min-width:0}
 #failed{margin:12px 0 0;font-size:13px;color:var(--amber)}
 #failed:empty{display:none}
 #leaseline{margin:8px 0 0;font-size:13px;color:#a9a5bf}#leaseline:empty{display:none}#leaseline.taking{color:var(--amber)}
-#signinbox,#claim{max-width:1160px;margin:0 auto;padding:12px 16px;color:var(--muted)}#claim{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--surface);border-bottom:1px solid var(--border)}#claim button,#signinbox button{min-height:44px;min-width:44px;padding:0 16px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px}#claim button:hover,#signinbox button:hover{border-color:var(--accent)}
+#signinbox{max-width:1160px;margin:0 auto;padding:12px 16px;color:var(--muted)}#signinbox button{min-height:44px;min-width:44px;padding:0 16px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px}#signinbox button:hover{border-color:var(--accent)}
 .keyic{display:inline-block;position:relative;width:34px;height:16px;vertical-align:middle;flex:none;margin-right:8px}.keyic i{position:absolute;background:var(--accent);display:block}.keyic .ka{left:6px;width:21px;top:6px;height:4px;border-radius:2px}.keyic .kb,.keyic .kc{border-radius:50%}.keyic .kb{left:1px;top:3px;width:10px;height:10px}.keyic .kc{left:21px;top:2px;width:12px;height:12px}.keyic .kb::after,.keyic .kc::after{content:"";position:absolute;left:50%;top:50%;width:4px;height:4px;border-radius:50%;background:var(--surface);transform:translate(-50%,-50%)}
 .keybox{margin:10px 0;padding:12px;border:1px solid var(--accent);border-radius:10px;background:var(--surface)}.keyhead{display:flex;align-items:center;margin-bottom:6px}.keycode{display:block;overflow-wrap:anywhere;user-select:all;font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:13px;padding:8px;background:var(--ground);border-radius:6px}.keyline{margin:8px 0;font-size:13px;color:var(--muted)}.keybox button,.keymake,.keyrow button,.keyform button{min-height:44px;min-width:44px;padding:0 14px;margin:2px 6px 2px 0;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px}.keyform{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}.keyname{min-height:44px;padding:0 10px;background:var(--ground);color:var(--text);border:1px solid var(--border);border-radius:10px}.keytick{display:flex;align-items:center;gap:6px;min-height:44px}.keyrow.revoked{opacity:.6}#mykeys{margin-top:18px}#mykeys h3,#apikeys h3{margin:18px 0 4px;font-size:15px}.sure{color:var(--amber);margin-right:6px}
 #ctlrs:empty{display:none}#ctlrs h3{margin:18px 0 4px;font-size:15px}#ctlrs .cnote{font-size:13px;color:var(--amber);min-height:1em}
@@ -382,18 +394,17 @@ td{min-width:0}
 </style>
 </head>
 <body>
-<div id="claim" hidden><span id="claimtext">This project has no owner yet.</span><button type="button" id="claimgo">Make this project yours</button></div>
-<div id="signinbox" hidden><p id="signintext">Sign in to see this project.</p><button type="button" id="signinbtn">Sign in</button></div>
+<div id="signinbox" hidden><p id="signintext">Have a crank. Sign in to see your projects.</p><button type="button" id="signinbtn">Sign in</button></div>
 <div id="stalledbar" role="alert" aria-live="off" hidden><span class="sbsym" aria-hidden="true">⌛</span> <span id="stalledtext"></span></div>
 <div id="stalledsr" class="sr" role="status" aria-live="polite"></div>
 <div id="page" hidden>
 <header><div class="wrap">
 <svg class="mark" id="mark" viewBox="0 0 200 200" role="img" aria-label="Crank"><rect width="200" height="200" rx="46" fill="#1c1b29"/><g transform="translate(10.00,10.00) scale(0.9)"><path d="M139.8 66.6 A52 52 0 1 0 139.8 133.4" fill="none" stroke="#f4efe2" stroke-width="14" stroke-linecap="round"/><g class="arm"><line x1="100" y1="100" x2="158.00" y2="100.00" stroke="#ff5a36" stroke-width="12" stroke-linecap="round"/><circle cx="158.00" cy="100.00" r="17" fill="#ff5a36"/><circle cx="158.00" cy="100.00" r="6" fill="#1c1b29"/></g><circle cx="100" cy="100" r="14" fill="#ff5a36"/><circle cx="100" cy="100" r="5" fill="#1c1b29"/></g></svg>
-<div class="who"><div class="namerow"><h1 id="proj">Build status</h1><div class="tb" role="toolbar" aria-label="Project tools"><button type="button" id="cog" aria-label="Project settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" id="acct" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></button></div></div><div id="acctnote" role="status"></div><div class="ctl" id="ctl" role="status" aria-live="off"></div><div id="msg" role="status"></div></div>
+<div class="who"><div class="namerow"><h1 id="proj">Build status</h1><div class="tb" role="toolbar" aria-label="Project tools"><button type="button" id="cog" aria-label="Project settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" id="acct" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></button></div></div><div id="acctnote" role="status"></div><div id="msg" role="status"></div></div>
 </div></header>
 <section id="questions" class="wrap" aria-label="Questions for the operator" hidden></section>
 <section id="settings" class="wrap" aria-label="Project settings" hidden><button type="button" id="back">← Back</button><h2>Project settings</h2><div id="settingsbody"></div><h3 id="modehead">How each topic reaches its base</h3><div id="modebody"></div><div id="ctlrs"></div><div id="ctlkeys"></div><div id="apikeys"></div></section>
-<section id="jobpage" class="wrap" aria-label="Job" hidden><button type="button" id="jobback">← The list</button><h2 id="jobtitle"></h2><div id="jobbody"></div></section>
+<section id="jobpage" class="wrap" aria-label="Job" hidden><button type="button" id="jobback">← Jobs</button><h2 id="jobtitle"></h2><div id="jobbody"></div></section>
 <section id="mergepage" class="wrap" aria-label="Merge" hidden><button type="button" id="mergeback">← Merge history</button><h2 id="mergetitle"></h2><div id="mergebody"></div></section>
 <section id="watching" class="wrap" aria-label="Watching" hidden></section>
 <main class="wrap" id="main">
@@ -413,12 +424,13 @@ td{min-width:0}
 <div id="leaseline" role="status"></div>
 <div id="failed" role="status"></div>
 <section id="mykeys" class="wrap" aria-label="My keys" hidden></section>
-<div class="foot" id="foot"></div>
+<div class="ctl" id="ctl" role="status" aria-live="off"></div><div class="foot" id="foot"></div>
 <div class="foot"><a href="/help/words.html">Glossary</a></div>
 </main>
 </div>
 <div id="lost" hidden style="padding:48px 16px;text-align:center;color:#a9a5bf">Page not found.</div>
 
+<script src="/vendor/msal-browser.min.js"></script>
 <script>
 (function () {
   'use strict';
@@ -446,7 +458,7 @@ function makeSignIn(env) {
     if (!available()) return Promise.resolve(false);
     if (app) return Promise.resolve(!!account);
     app = new msal.PublicClientApplication({
-      auth: { clientId: cfg.clientId, authority: cfg.authority, knownAuthorities: [host(cfg.authority)], redirectUri: cfg.redirectUri || (env.origin || '') + '/signed-in/', postLogoutRedirectUri: (env.origin || '') + '/' },
+      auth: { clientId: cfg.clientId, authority: cfg.authority, knownAuthorities: [host(cfg.authority)], redirectUri: cfg.redirectUri || (env.origin || '') + '/signed-in', postLogoutRedirectUri: (env.origin || '') + '/' },
       cache: { cacheLocation: 'sessionStorage' }
     });
     return Promise.resolve(app.initialize ? app.initialize() : null)
@@ -460,9 +472,9 @@ function makeSignIn(env) {
   }
   function signedIn() { return !!account; }
   function signIn() { return app ? app.loginRedirect({ scopes: scopes }) : Promise.resolve(); }
-  function token() {
+  function token(fresh) {
     if (!app || !account) return Promise.reject(new Error('not signed in'));
-    return app.acquireTokenSilent({ scopes: scopes, account: account }).then(function (r) { return r.accessToken; }, function (e) {
+    return app.acquireTokenSilent({ scopes: scopes, account: account, forceRefresh: !!fresh }).then(function (r) { return r.accessToken; }, function (e) {
       var code = e && e.errorCode ? String(e.errorCode) : '';
       if (/interaction_required|login_required|consent_required|no_tokens_found|invalid_grant/.test(code)) { app.acquireTokenRedirect({ scopes: scopes, account: account }); }
       throw new Error('sign-in needed');
@@ -470,24 +482,94 @@ function makeSignIn(env) {
   }
   function signOut() {
     var a = account; account = null;
-    return app && a ? app.logoutRedirect({ account: a }) : Promise.resolve();
+    // (job 140) the id token is handed to the tenant as the hint of who is signing out, so it does not ask the person to pick an account (it asks when it is not told who)
+    var req = { account: a };
+    if (a && typeof a.idToken === 'string' && a.idToken) req.idTokenHint = a.idToken;
+    return app && a ? app.logoutRedirect(req) : Promise.resolve();
   }
   return { available: available, init: init, signedIn: signedIn, signIn: signIn, token: token, signOut: signOut };
 }
+// (job 140) the browser's Back button can bring back a page exactly as it was left (the browser keeps the page in memory): after signing out that would show a person's projects again.
+// A page that comes back from the browser's memory is loaded again, so it asks the sign-in layer who is signed in, and a signed-out person sees the signed-out page.
+if (typeof window === 'object' && window && typeof window.addEventListener === 'function') window.addEventListener('pageshow', function (e) { if (e && e.persisted) window.location.reload(); });
 if (typeof module === 'object' && module && module.exports) module.exports = { makeSignIn: makeSignIn };
 
+  // How the website shows times and dates (job 174). ONE small piece of browser code, used by the project page and by the signed-in dashboard: scripts/status-page.js puts the text of this file into
+// both pages (where the page file marks it), and the tests load it as a module. Plain ES5 on purpose (it runs unchanged in the pages' own script).
+// Every time and date a person READS goes through it; times used by the controller, the logs and the command files stay ISO and never come here. Times are always in the viewer's own time zone.
+//   makeTimeFormat(env) with env = { locale } (the browser's own locale when left out) gives:
+//     set({ timeFormat, dateOrder })  the person's choice: timeFormat auto|24h|12h, dateOrder auto|day-month-year|month-day-year|year-month-day (anything else counts as auto)
+//     time(x)       the time of day: "12:40" (24h), "12:40 PM" (12h), or the browser's locale (auto)
+//     day(x, year)  the date: "26 Nov" / "Nov 26" / "11-26", with the year ("26 Nov 2026", "Nov 26, 2026", "2026-11-26") when `year` is true
+//     dateTime(x)   the date and the time: "26 Nov, 12:40"
+//     examples()    { time24, time12, dmy, mdy, ymd }: the live examples the settings show
+//   x is a time in milliseconds, an ISO text or a Date; a time that cannot be read gives ''.
+var TIME_FORMATS = ['auto', '24h', '12h'];
+var DATE_ORDERS = ['auto', 'day-month-year', 'month-day-year', 'year-month-day'];
+function makeTimeFormat(env) {
+  var locale = env && env.locale ? env.locale : undefined;
+  var pref = { timeFormat: 'auto', dateOrder: 'auto' };
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function dateOf(x) {
+    var d = x instanceof Date ? x : new Date(typeof x === 'number' ? x : Date.parse(x));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function set(p) {
+    pref = {
+      timeFormat: p && TIME_FORMATS.indexOf(p.timeFormat) >= 0 ? p.timeFormat : 'auto',
+      dateOrder: p && DATE_ORDERS.indexOf(p.dateOrder) >= 0 ? p.dateOrder : 'auto'
+    };
+  }
+  function intl(opts, d) {
+    try { return new Intl.DateTimeFormat(locale, opts).format(d); } catch (e) { return null; }
+  }
+  function time(x) {
+    var d = dateOf(x);
+    if (!d) return '';
+    if (pref.timeFormat === '24h') return pad(d.getHours()) + ':' + pad(d.getMinutes());
+    if (pref.timeFormat === '12h') return (d.getHours() % 12 || 12) + ':' + pad(d.getMinutes()) + ' ' + (d.getHours() < 12 ? 'AM' : 'PM');
+    return intl({ hour: 'numeric', minute: '2-digit' }, d) || pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function day(x, year) {
+    var d = dateOf(x);
+    if (!d) return '';
+    var dd = d.getDate(), mo = MON[d.getMonth()], y = d.getFullYear();
+    if (pref.dateOrder === 'day-month-year') return dd + ' ' + mo + (year ? ' ' + y : '');
+    if (pref.dateOrder === 'month-day-year') return mo + ' ' + dd + (year ? ', ' + y : '');
+    if (pref.dateOrder === 'year-month-day') return year ? y + '-' + pad(d.getMonth() + 1) + '-' + pad(dd) : pad(d.getMonth() + 1) + '-' + pad(dd);
+    return intl(year ? { day: 'numeric', month: 'short', year: 'numeric' } : { day: 'numeric', month: 'short' }, d) || dd + ' ' + mo + (year ? ' ' + y : '');
+  }
+  function dateTime(x) {
+    var d = dateOf(x);
+    return d ? day(d) + ', ' + time(d) : '';
+  }
+  function examples() {
+    var keep = pref, d = new Date(2026, 10, 26, 12, 40), out = {};
+    pref = { timeFormat: '24h', dateOrder: 'day-month-year' }; out.time24 = time(d); out.dmy = day(d, true);
+    pref = { timeFormat: '12h', dateOrder: 'month-day-year' }; out.time12 = time(d); out.mdy = day(d, true);
+    pref = { timeFormat: '12h', dateOrder: 'year-month-day' }; out.ymd = day(d, true);
+    pref = keep;
+    return out;
+  }
+  return { set: set, time: time, day: day, dateTime: dateTime, examples: examples, formats: { time: TIME_FORMATS, date: DATE_ORDERS } };
+}
+if (typeof module === 'object' && module && module.exports) module.exports = { makeTimeFormat: makeTimeFormat, TIME_FORMATS: TIME_FORMATS, DATE_ORDERS: DATE_ORDERS };
+
+  var TF = makeTimeFormat({}); // (job 174: every time and date a person reads goes through TF; the person's own choice is set when they are signed in, else the browser's own locale)
   // job 138: a link of the form `#p=<project id>` is a SIGNED-IN link: the person's own token is the key, and what they may do follows their role. The secret link (`#<secret>`) works as before.
   var HASH_PROJECT = (typeof location === 'object' && SIGNIN_TEXT) ? /^#p=([a-z0-9][a-z0-9-]{0,39})(&|$)/.exec(String(location.hash || '')) : null;
   if (HASH_PROJECT) API_PROJECT = HASH_PROJECT[1];
   var TOKEN_MODE = !!HASH_PROJECT;
   var API_ON = /^https:\/\/[A-Za-z0-9.-]+$/.test(API) && /^[a-z0-9][a-z0-9-]*$/.test(API_PROJECT);
   var CHECK_EVERY = 10000;
-  var CONTROLLER_QUIET_MS = 2 * 60 * 1000;
+  var CONTROLLER_QUIET_MS = 5 * 60 * 1000; // (job 683: about 10 missed 30-second beats; the API on a cold start is often slower than 2 minutes)
+  var CONTROLLER_NOTE_MS = 90 * 1000; // (job 683: a quiet controller older than this but under the limit shows only a small note in the header)
   var STALE_MS = 2 * 60 * 1000; // the crank in the header stops when the data is older than this
   var INBOX_KEY = 'crank-inbox';
   var TAB_KEY = 'crank-tab';
   var DONE_STEP = 20;
-  var TABS = [['list', 'The list'], ['merges', 'Merge history']];
+  var TABS = [['list', 'Jobs'], ['merges', 'Merge history']];
   // the words and the symbols of a state: a state is never told by colour alone
   var ST = {
     building: { sym: '▶', word: 'Building' },
@@ -500,7 +582,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   var CIRCLE_ICON = { queued: 'queued', waiting: 'waiting', built: 'built', cancelled: 'cancelled' };
   var MERGE_RES = {
     'merged': { sym: '✓', word: 'Merged', cls: 's-ok' },
-    'checks failed': { sym: '✗', word: 'Checks failed', cls: 's-bad' },
+    'checks failed': { sym: '✗', word: 'Backfire', cls: 's-bad' },
     'conflict': { sym: '⚠', word: 'Conflict', cls: 's-bad' },
     'refused': { sym: '⚑', word: 'Refused', cls: 's-bad' },
     'stopped': { sym: '❚❚', word: 'Stopped', cls: '' }
@@ -542,7 +624,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function topicCls(name) { return 'tn ' + (String(name == null ? '' : name).length <= TOPIC_NOWRAP_MAX ? 'nw' : 'tw'); }
   // ---------- job 171: Stalled: Crank stopped itself ----------
   /** The time of day in the viewer's own format and time zone ("12:40 PM"). */
-  function clockWords2(ms) { try { return new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date(ms)); } catch (e) { return clockOf(new Date(ms).toISOString()); } }
+  function clockWords2(ms) { return TF.time(ms); }
   /** The countdown in words: minutes ("in 9 minutes", "in 1 hour 5 minutes"), and seconds only in the last minute ("in 40 seconds"). */
   function countdownWords(ms) {
     var s = Math.max(0, Math.ceil(ms / 1000));
@@ -554,10 +636,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     return 'in ' + plural(h, 'hour') + (r ? ' ' + plural(r, 'minute') : '');
   }
   /** Why Crank is stalled: { reason, at (ms or NaN), since } or null. The controller says a usage limit (`stalled`); the page decides a quiet controller itself from its last-seen time. Paused and Hold all are the operator's, never this. */
-  function stalledOf(d, nowMs) {
+  function stalledOf(d, nowMs, apiDown) {
     var c = controllerOf(d);
     var seen = c && c.lastSeen ? Date.parse(c.lastSeen) : NaN;
-    if (c && !isNaN(seen) && nowMs - seen > CONTROLLER_QUIET_MS) return { reason: 'controller-offline', since: seen, at: NaN };
+    if (apiDown === undefined) apiDown = apiFails > 0; // (job 683: the page's own calls to the API are failing)
+    if (c && !isNaN(seen) && nowMs - seen > CONTROLLER_QUIET_MS) return { reason: apiDown ? 'api-unreachable' : 'controller-offline', since: seen, at: NaN };
     var s = d && d.stalled && typeof d.stalled === 'object' ? d.stalled : null;
     if (s && s.reason === 'usage-limit') return { reason: 'usage-limit', at: Date.parse(s.resumesAt || ''), auto: s.auto !== false };
     return null;
@@ -565,19 +648,34 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   /** The banner's words at this moment (the countdown moves each second). */
   function stalledWords(s, nowMs) {
     if (!s) return '';
+    if (s.reason === 'api-unreachable') return 'Can\'t reach the Crank API right now. Crank keeps building and catches up when it\'s back.';
     if (s.reason === 'controller-offline') return 'Stalled: the controller hasn\'t been heard from since ' + clockWords2(s.since) + '. Check that the PC is on and the controller is running.';
-    if (isNaN(s.at)) return 'Stalled: usage limit reached. Crank checks every minute and resumes by itself.';
-    if (nowMs >= s.at) return 'Stalled: usage limit. Resuming now\u2026';
-    return 'Stalled: usage limit reached. Auto-resuming at ' + clockWords2(s.at) + ', ' + countdownWords(s.at - nowMs) + '.';
+    if (isNaN(s.at)) return 'Out of fuel: usage limit reached. Crank checks every minute and resumes by itself.';
+    if (nowMs >= s.at) return 'Out of fuel: usage limit. Resuming now\u2026';
+    return 'Out of fuel: refuels at ' + clockWords2(s.at) + ', ' + countdownWords(s.at - nowMs) + '.';
   }
   /** What a screen reader hears, once when the banner appears or its reason or time changes (no countdown). */
   function stalledSpoken(s) {
     if (!s) return '';
+    if (s.reason === 'api-unreachable') return 'Cannot reach the Crank API right now. Crank keeps building and catches up when it is back.';
     if (s.reason === 'controller-offline') return 'Stalled: the controller has not been heard from since ' + clockWords2(s.since) + '. Check that the PC is on and the controller is running.';
-    return isNaN(s.at) ? 'Stalled: usage limit reached. Crank resumes by itself.' : 'Stalled: usage limit reached. Auto-resuming at ' + clockWords2(s.at) + '.';
+    return isNaN(s.at) ? 'Out of fuel: usage limit reached. Crank resumes by itself.' : 'Out of fuel: refuels at ' + clockWords2(s.at) + '.';
   }
   /** Job 129: a runner's name, "<topic> runner", with the topic exactly as it was spelt and never capitalised; a runner with no topic keeps its id. The same rule as scripts/runner-name.js. */
   function runnerName(r) { var t = typeof r === 'string' ? r : r && r.topic; return t ? String(t) + ' runner' : (r && typeof r === 'object' && r.id) || 'a runner'; }
+  /**
+   * Job 198: a hot-fix (it replaced the urgent topic) is a job for one base branch. The data says which topic is one and its base (`hotfixes`); the old topic 'urgent' in a file that has no `hotfixes` is a hot-fix on main.
+   * `hotfixBase` is the base of a topic, or '' when the topic is not a hot-fix. `topicWords` is what the page shows for a topic: "⚡ Hot-fix · release/1.2" for a hot-fix, the name for any other.
+   */
+  function hotfixBase(d, t) {
+    if (!t) return '';
+    var m = d && d.hotfixes && typeof d.hotfixes === 'object' ? d.hotfixes : null;
+    if (m && typeof m[t] === 'string' && m[t]) return m[t];
+    if (t === 'urgent') return 'main';
+    return t.indexOf('hotfix-') === 0 && t.length > 7 ? t.slice(7) : '';
+  }
+  function topicWords(d, t) { var b = hotfixBase(d, t); return b ? '⚡ Hot-fix · ' + b : (t || ''); }
+  function nameWords(t, d) { var b = hotfixBase(d, t); return b ? '⚡ Hot-fix runner · ' + b : runnerName(t); }
   function agoWords(ms) {
     var s = Math.max(0, Math.round(ms / 1000));
     if (s < 60) return s + ' s';
@@ -616,11 +714,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var age = nowMs - m.updatedAt;
     return head + ' · ' + (age < 0 ? 'updated just now' : 'updated ' + agoLong(age) + ' ago');
   }
-  function clockOf(iso) {
-    var d = new Date(iso);
-    if (isNaN(d.getTime())) return '';
-    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
-  }
+  function clockOf(iso) { return TF.time(iso); }
   function taskPercent(r) {
     var tasks = Array.isArray(r.tasks) ? r.tasks : [];
     if (tasks.length) return Math.round(tasks.filter(function (t) { return t && t.state === 'done'; }).length / tasks.length * 100);
@@ -739,6 +833,25 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   /** The project's squash setting as the data says it. */
   function projectSquash(d) { var s = d && d.settings; return !!s && squashOn(s.squash); }
   /** A topic's own squash setting: 'on', 'off', or 'inherit' (it has none, so the project's applies). */
+  // ---------- job 208: the tests a topic runs before it merges (job 207): full (the default), light or none ----------
+  var TESTS_CHOICES = [['full', 'Full suite'], ['light', 'Light checks only'], ['none', 'None']];
+  var TESTS_NONE_LINE = 'This topic merges with no tests if there is no conflict.';
+  var TESTS_NONE_DEFAULT_LINE = 'Topics that have not chosen merge with no tests if there is no conflict.';
+  /** A topic's choice as the controller sends it (`testsBeforeMerge`); an older controller sends none: the full suite. */
+  function testsChoiceOf(v) { return v === 'light' || v === 'none' ? v : 'full'; }
+  function topicTestsOf(t) { return testsChoiceOf(t && t.testsBeforeMerge); }
+  /** The project's default (`mergeTestsDefault`), or the full suite when the controller has not sent it. */
+  function projectTestsOf(d) { return testsChoiceOf(d && d.mergeTestsDefault); }
+  /** The mark and words a card carries when a topic does not run the full suite; null for the full suite (nothing is said). */
+  function testsSkipMark(v) { return v === 'light' ? { sym: '\u25d0', words: 'Merges with light checks' } : v === 'none' ? { sym: '\u2298', words: 'Merges without tests' } : null; }
+  function testsSkipText(v) { var m = testsSkipMark(v); return m ? m.sym + ' ' + m.words : ''; }
+  /** The merge runner card's extra words (job 208): for the topics being merged that do not run the full suite, " · ◐ Merges with light checks" (with the topic's name when more than one is going). */
+  function mergeSkipLine(d, names) {
+    var ts = (names || []).map(function (n) { var tp = ((d && d.topics) || []).filter(function (x) { return x && x.name === n; })[0]; return { name: n, v: topicTestsOf(tp) }; }).filter(function (x) { return x.v !== 'full'; });
+    if (!ts.length) return { text: '', tests: null };
+    var many = names.length > 1;
+    return { tests: ts[0].v, text: ts.map(function (x) { var m = testsSkipMark(x.v); return ' \u00b7 ' + m.sym + ' ' + (many ? clean(x.name) + ' ' + m.words.charAt(0).toLowerCase() + m.words.slice(1) : m.words); }).join('') };
+  }
   function topicSquashOf(t) { var v = t ? t.squash : null; return squashOn(v) ? 'on' : (v === false || v === 'off') ? 'off' : 'inherit'; }
   // ---------- job 74: when a topic merges: automatically, not before a time, after other topics, or held until Release; and the keep-up-to-date switch ----------
   var MERGE_KINDS = [['auto', 'Automatically'], ['not-before', 'Not before'], ['after', 'After other topics'], ['hold', 'Hold']];
@@ -781,7 +894,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (!l || typeof l !== 'object' || (l.result !== 'green' && l.result !== 'failed')) return '';
     var ms = new Date(l.at).getTime();
     var how = l.how === 'auto' ? ' (automatic)' : l.how === 'merge' ? ' (test and merge)' : '';
-    return 'Last full test' + (isNaN(ms) ? '' : ' ' + stampOf(new Date(ms))) + ': ' + (l.result === 'green' ? 'passed' : 'failed') + ', ' + (l.pulled ? 'pulled the base' : 'did not pull the base') + how;
+    return 'Last full test' + (isNaN(ms) ? '' : ' ' + TF.dateTime(ms)) + ': ' + (l.result === 'green' ? 'passed' : 'failed') + ', ' + (l.pulled ? 'pulled the base' : 'did not pull the base') + how;
   }
   /** A whole number of jobs (1 to 1000) or a number of hours (above 0, at most 2160) typed in a box; '' is empty, null is not a number. */
   function autoNumber(text, hours) {
@@ -1024,7 +1137,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var est = m ? '~' + minutesWords(m) : '';
     if (i && i.state === 'working' && i.startedAt) {
       var s0 = Date.parse(i.startedAt);
-      if (!isNaN(s0) && nowMs >= s0) return agoWords(nowMs - s0) + ' so far' + (est ? ' of ' + est : '');
+      if (!isNaN(s0) && nowMs >= s0) {
+        // job 688: past the estimate, say so (never "24 min so far of ~5 min")
+        if (m && nowMs - s0 > m * 60000) return agoWords(nowMs - s0) + ' so far (over the ' + est + ' estimate)';
+        return agoWords(nowMs - s0) + ' so far' + (est ? ' of ' + est : '');
+      }
     }
     return est;
   }
@@ -1044,6 +1161,34 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (a.withinHalfOf > 0) w += '; estimates within half: ' + a.withinHalf + ' of ' + a.withinHalfOf;
     return w;
   }
+  /**
+   * Job 195: what a job waits for and what it is holding up, each with the state it is in, and (when only its own topic holds it) the job its topic is busy with. Pure.
+   *   waits  the open jobs in its After (a Done job, a Built one and a Merged one are not open: dropped, as the engine does), in the order written
+   *   holds  the open jobs whose After names it (only while it is open itself)
+   *   busy   when nothing in its After is open and it is Queued: the topic's first open job, if that is another job (a paused topic or a scheduled job has its own words: not repeated)
+   * Each link is { n, sym, word, cls }; more than 4 are cut to 4 with `waitsMore` / `holdsMore`. A file with no `after` gives no links.
+   */
+  var LINKS_SHOWN = 4;
+  function linkOf(d, j, openSet) { var s = ROW[rowState(d, j, openSet)] || ROW.queued; return { n: j.number, sym: s.sym, word: s.word, cls: s.cls }; }
+  function linksOf(d, i, st, open, openSet) {
+    var out = { waits: [], holds: [], waitsMore: 0, holdsMore: 0, busy: null };
+    var byNum = {};
+    open.forEach(function (j) { byNum[j.number] = j; });
+    var waits = unmetOf(i, openSet).filter(function (n, k, a) { return byNum[n] && a.indexOf(n) === k; });
+    var holds = open.filter(function (j) { return j !== i && Array.isArray(j.after) && j.after.indexOf(i.number) >= 0; });
+    out.waitsMore = Math.max(0, waits.length - LINKS_SHOWN);
+    out.holdsMore = Math.max(0, holds.length - LINKS_SHOWN);
+    out.waits = waits.slice(0, LINKS_SHOWN).map(function (n) { return linkOf(d, byNum[n], openSet); });
+    out.holds = holds.slice(0, LINKS_SHOWN).map(function (j) { return linkOf(d, j, openSet); });
+    if (!waits.length && st === 'queued' && !i.jobNote) {
+      var tp = topicOfItem(d, i);
+      var first = tp ? open.filter(function (j) { return topicOfItem(d, j) === tp; })[0] : null;
+      if (first && first !== i) out.busy = { topic: topicWords(d, tp), job: linkOf(d, first, openSet) };
+    }
+    return out;
+  }
+  function hasLinks(l) { return !!(l && (l.waits.length || l.holds.length || l.busy)); }
+
   /** Everything the page shows, worked out from one progress file. Pure: the same file gives the same answer. */
   function buildModel(d, nowMs) {
     var items = Array.isArray(d.items) ? d.items : [];
@@ -1058,9 +1203,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var seen = c && c.lastSeen ? new Date(c.lastSeen).getTime() : NaN;
     if (!c) m.controller = { sym: '○', word: 'No controller data yet', ok: false, live: false };
     else if (!isNaN(seen) && nowMs - seen > CONTROLLER_QUIET_MS) m.controller = { sym: '▲', word: 'Controller quiet since ' + clockOf(c.lastSeen), ok: false, live: false };
-    else if (c.mode === 'live') m.controller = { sym: '●', word: 'Controller running', ok: true, live: true };
+    else if (c.mode === 'live') m.controller = { sym: '●', word: 'Controller running' + (!isNaN(seen) && nowMs - seen > CONTROLLER_NOTE_MS ? ' · last heard ' + Math.round((nowMs - seen) / 60000) + ' min ago' : ''), ok: true, live: true };
     else m.controller = { sym: '●', word: 'Controller watching (shadow)', ok: true, live: false };
     m.stalled = stalledOf(d, nowMs); // (job 171)
+    // (job 141: the main folder is behind main because of uncommitted changes: one plain line beside the controller's)
+    if (c && c.mainFolder && c.mainFolder.line) m.controller.word += ' · ' + String(c.mainFolder.line);
     var stamp = Date.parse(d.watcherCheckedAt || '') > Date.parse(d.updatedAt || '') ? d.watcherCheckedAt : d.updatedAt;
     m.updatedAt = Date.parse(stamp || '');
 
@@ -1086,7 +1233,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var vsHere = vsNum !== null && its.some(function (i) { return i.number === vsNum; });
       var fr = (d.fleet && Array.isArray(d.fleet.runners) ? d.fleet.runners : []).filter(function (x) { return x && x.topic === t; })[0] || null;
       var ownerJob = its.filter(function (i) { return i.number !== vsNum && (i.state === 'needs-you' || i.attended === true || i.state === 'failed' || i.state === 'blocked'); })[0];
-      var card = { key: t, name: runnerName(t) + (baseOfTopic(d, t) ? ' → ' + baseOfTopic(d, t) : ''), topic: t, state: 'waiting', num: '', title: '', detail: '', percent: 0 };
+      var card = { key: t, name: nameWords(t, d) + (baseOfTopic(d, t) && !hotfixBase(d, t) ? ' → ' + baseOfTopic(d, t) : ''), topic: t, state: 'waiting', num: '', title: '', detail: '', percent: 0 };
       var first = its[0];
       if (tp.paused) {
         card.state = 'paused';
@@ -1136,6 +1283,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         card.detail = (card.detail ? card.detail + ' · ' : '') + mcond;
       } else if (tp.mergeWords && tp.state !== 'merged') card.detail = (card.detail ? card.detail + ' · ' : '') + clean(tp.mergeWords); // (job 74: the controller's merge words, for example "Merges after api and page")
       card.detail = sentence(card.detail, d); // (job 175)
+      var skipT = testsSkipText(topicTestsOf(tp)); // (job 208: a topic that does not run the full suite before it merges says so, with its own mark)
+      if (skipT) { card.tests = topicTestsOf(tp); card.detail = (card.detail ? card.detail + ' \u00b7 ' : '') + skipT; }
       card.num = first ? String(first.number) : '';
       card.title = first ? clean(first.title) : '';
       return card;
@@ -1145,6 +1294,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (d.vscode && Number.isInteger(d.vscode.number)) {
       m.cards.push({ key: 'vscode', name: 'VS Code', topic: '', state: 'building', num: String(d.vscode.number), title: clean(d.vscode.title), detail: clean(d.vscode.doing || ''), percent: taskPercent(d.vscode) });
     }
+
+    // job 655: the mechanic (job 518): a card only while it is working; otherwise its own line ("Mechanic: last visit HH:MM"), if it has made one
+    var mc = d.mechanic && typeof d.mechanic === 'object' ? d.mechanic : null;
+    m.mechanic = mc && mc.working === true ? { working: true, line: clean(mc.found || 'Looking at what stalled'), last: clean(mc.line || '') }
+      : { working: false, line: mc && typeof mc.line === 'string' ? clean(mc.line).slice(0, 60) : '' };
 
     // the merge runner (one card; always there)
     var merging = (d.topics || []).filter(function (t) { return t && t.state === 'merging'; })[0];
@@ -1163,10 +1317,23 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         return (withWord ? (x.step === 'testing' ? 'Testing: ' : 'Merging: ') : '') + clean(x.topic) + ' into ' + clean(x.base || mainBranchOf(d)) + so;
       };
       var first = steps[0], testing = first.step === 'testing';
-      m.merge = { state: 'merging', step: first.step, sym: testing ? '◈' : '▶', word: testing ? 'Testing' : 'Merging', line: steps.map(function (x) { return stepLine(x, steps.length > 1, nowMs); }).join(' · ') + (mwLines.length ? ' · ' + mwLines.join(' · ') : ''), srLine: steps.map(function (x) { return stepLine(x, steps.length > 1, Math.floor(nowMs / 60000) * 60000); }).join(' · ') + (mwLines.length ? ' · ' + mwLines.join(' · ') : '') };
-    } else if (mrLines.length || merging) m.merge = { state: 'merging', sym: '▶', word: 'Merging', line: (mrLines.length ? mrLines.join(' · ') : 'merging ' + merging.name + ' into ' + (baseOfTopic(d, merging.name) || 'main')) + (mwLines.length ? ' · ' + mwLines.join(' · ') : '') };
+      var skipM = mergeSkipLine(d, steps.map(function (x) { return x.topic; })); // (job 208)
+      m.merge = { state: 'merging', step: first.step, sym: testing ? '◈' : '▶', word: testing ? 'Testing' : 'Merging', tests: skipM.tests, line: steps.map(function (x) { return stepLine(x, steps.length > 1, nowMs); }).join(' · ') + skipM.text + (mwLines.length ? ' · ' + mwLines.join(' · ') : ''), srLine: steps.map(function (x) { return stepLine(x, steps.length > 1, Math.floor(nowMs / 60000) * 60000); }).join(' · ') + skipM.text + (mwLines.length ? ' · ' + mwLines.join(' · ') : '') };
+    } else if (mrLines.length || merging) m.merge = { state: 'merging', sym: '▶', word: 'Merging', tests: mergeSkipLine(d, merging ? [merging.name] : []).tests, line: (mrLines.length ? mrLines.join(' · ') : 'merging ' + merging.name + ' into ' + (baseOfTopic(d, merging.name) || 'main')) + mergeSkipLine(d, merging ? [merging.name] : []).text + (mwLines.length ? ' · ' + mwLines.join(' · ') : '') };
     else if (held) m.merge = { state: 'held', sym: '▣', word: 'Held', line: 'Hold all is on: nothing new is merged' };
-    else m.merge = { state: 'idle', sym: '○', word: 'Idle', line: ((mwLines.length || waitingMerge.length) ? 'Waiting to merge' : 'Nothing to merge') + (merged.length ? ' · last: ' + merged[merged.length - 1] : '') };
+    else m.merge = { state: 'idle', sym: '○', word: 'Idling', line: ((mwLines.length || waitingMerge.length) ? 'Waiting to merge' : 'Nothing to merge') + (merged.length ? ' · last: ' + merged[merged.length - 1] : '') };
+    // job 162: how long the stage has stood ("checks, 12 minutes"), from the worker's own time; past the check limit the words turn to the warning colour (the Testing and Merging lines count their own time)
+    if (m.merge.state === 'merging' && !m.merge.step && merging) {
+      var mw = d.mergeWorker && typeof d.mergeWorker === 'object' ? d.mergeWorker : null;
+      if (mw && mw.topic === merging.name && typeof mw.stage === 'string' && mw.stage) {
+        var began = Date.parse(mw.stageSince || mw.since || '');
+        if (!isNaN(began)) {
+          var mins = Math.max(0, Math.floor((nowMs - began) / 60000));
+          m.merge.line += ' · ' + clean(mw.stage) + ', ' + mins + (mins === 1 ? ' minute' : ' minutes');
+          if (Number.isInteger(mw.limitMinutes) && mins >= mw.limitMinutes) m.merge.warn = true;
+        }
+      }
+    }
 
     m.building = m.cards.filter(function (c2) { return c2.state === 'building'; }).length;
     var counts = { building: 0, waiting: 0, owner: 0, paused: 0 };
@@ -1201,14 +1368,15 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       return b ? b.percent : 0;
     };
     function listRow(i, st, note, extra) {
+      note = withBy(note, d, i); // (job 126: "by <controller>" once a job has started)
       var tp = topicOfItem(d, i);
-      return Object.assign({ key: 'j' + i.number, num: String(i.number), title: clean(i.title), topic: tp || 'no topic', topicId: 'topic:' + tp, state: st, group: GROUP[st], note: note, onIt: st === 'building' && i.withOperator === true, after: Array.isArray(i.after) ? i.after.filter(function (x) { return openSet[x]; }) : [], est: estimateLine(i, nowMs), estWhy: typeof i.estimateWhy === 'string' ? i.estimateWhy : '', ...(st === 'building' ? { pct: pctOfBuilding(i.number) } : {}), code: codeInfoFor(d, i.number, st) }, extra || {});
+      return Object.assign({ key: 'j' + i.number, num: String(i.number), title: clean(i.title), topic: topicWords(d, tp) || 'no topic', topicId: 'topic:' + tp, state: st, group: GROUP[st], note: note, onIt: st === 'building' && i.withOperator === true, after: Array.isArray(i.after) ? i.after.filter(function (x) { return openSet[x]; }) : [], est: estimateLine(i, nowMs), estWhy: typeof i.estimateWhy === 'string' ? i.estimateWhy : '', ...(st === 'building' ? { pct: pctOfBuilding(i.number) } : {}), code: codeInfoFor(d, i.number, st) }, extra || {});
     }
     m.rows = { list: open.map(function (i) {
       var st = rowState(d, i, openSet);
       var pz = '';
-      if (st === 'waiting' || st === 'queued') pz = 'pause'; else if (st === 'paused' && !topicPaused(d, topicOfItem(d, i))) pz = 'resume';
-      return listRow(i, st, rowNote(d, i, st, openSet), { pause: pz });
+      if (st === 'building') pz = 'end'; else if (st === 'waiting' || st === 'queued') pz = 'pause'; else if (st === 'paused' && !topicPaused(d, topicOfItem(d, i))) pz = 'resume';
+      return listRow(i, st, rowNote(d, i, st, openSet), { pause: pz, links: linksOf(d, i, st, open, openSet) }); // (job 195: what it waits for and what it holds up)
     }) };
     m.rows.list = pinRows(m.rows.list); // (job 38: Needs operator first, then Building, then the queue's own order)
     // job 99: the rest of the one list: built jobs (finished, their topic not on main yet), merged jobs (what reached main, newest first) and cancelled jobs
@@ -1223,11 +1391,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (listed[e.number]) return;
       listed[e.number] = true;
       var when = e.mergedAt || e.finishedAt;
-      m.rows.list.push({ key: 'd' + e.number, num: String(e.number), title: clean(e.title), topic: e.topic ? clean(e.topic) : '', topicId: e.topic ? 'topic:' + clean(e.topic) : '', state: 'merged', group: 'done', pause: '', code: codeInfoFor(d, e.number, 'merged'), est: estimateVsActual(e), estWhy: '',
-        note: (when ? (e.mergedAt ? 'reached ' + (baseOfTopic(d, e.topic) || 'main') + ' ' : '') + clockOf(when) : '') + (typeof e.tookSec === 'number' ? ' · took ' + agoWords(e.tookSec * 1000) : '') });
+      m.rows.list.push({ key: 'd' + e.number, num: String(e.number), title: clean(e.title), topic: e.topic ? topicWords(d, clean(e.topic)) : '', topicId: e.topic ? 'topic:' + clean(e.topic) : '', state: 'merged', group: 'done', pause: '', code: codeInfoFor(d, e.number, 'merged'), est: '', estWhy: '', tip: [estimateVsActual(e) ? estimateVsActual(e).charAt(0).toUpperCase() + estimateVsActual(e).slice(1) : '', when ? 'Reached ' + (hotfixBase(d, clean(e.topic)) || baseOfTopic(d, e.topic) || 'main') + ' ' + clockOf(when) : ''].filter(Boolean).join('. '),
+        note: withBy((when ? (e.mergedAt ? 'reached ' + (hotfixBase(d, clean(e.topic)) || baseOfTopic(d, e.topic) || 'main') + ' ' : '') + clockOf(when) : '') + (typeof e.tookSec === 'number' ? ' · took ' + agoWords(e.tookSec * 1000) : '') + (hotfixBase(d, clean(e.topic)) ? ' · Applied to ' + hotfixBase(d, clean(e.topic)) + ' only' : ''), d, e) });
     });
     finishedItems.forEach(function (i) {
-      if (i.jobState === 'merged' && !listed[i.number]) { listed[i.number] = true; m.rows.list.push(listRow(i, 'merged', '', { pause: '' })); }
+      if (i.jobState === 'merged' && !listed[i.number]) { listed[i.number] = true; m.rows.list.push(listRow(i, 'merged', hotfixBase(d, topicOfItem(d, i)) ? 'Applied to ' + hotfixBase(d, topicOfItem(d, i)) + ' only' : '', { pause: '' })); }
     });
     (Array.isArray(d.cancelled) ? d.cancelled : []).forEach(function (e) {
       if (!e || listed[e.number]) return;
@@ -1251,18 +1419,18 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     known.forEach(function (t) { addChip(t.name); }); // (topics with no open job follow at the end)
     var perTopic = {};
     m.rows.list.forEach(function (r) { var id = r.topicId || ''; if (!id) return; var t = id.slice(6); addChip(t); (perTopic[id] = perTopic[id] || {})[r.group] = ((perTopic[id] || {})[r.group] || 0) + 1; });
-    var urgentFirst = chipTopics.filter(function (t) { return t === URGENT_TOPIC; }).concat(chipTopics.filter(function (t) { return t !== URGENT_TOPIC; }));
-    if (byTopic['']) urgentFirst.push('');
-    m.chips.list = urgentFirst.map(function (t) { return { id: 'topic:' + t, label: t || 'no topic', count: (byTopic[t] || []).length, state: cardBy[t] ? cardBy[t].state : '', topic: t, groups: perTopic['topic:' + t] || {} }; });
+    var hotFirst = chipTopics.filter(function (t) { return isHotTopic(t); }).concat(chipTopics.filter(function (t) { return !isHotTopic(t); }));
+    if (byTopic['']) hotFirst.push('');
+    m.chips.list = hotFirst.map(function (t) { return { id: 'topic:' + t, label: topicWords(d, t) || 'no topic', count: (byTopic[t] || []).length, state: cardBy[t] ? cardBy[t].state : '', topic: t, groups: perTopic['topic:' + t] || {} }; });
     // job 18: the merge runner's runs, newest first as they come: topic, branch, start (HH:MM, with the date when not today), run time, result, issue
     var today = new Date(nowMs);
     m.rows.merges = runs.filter(function (r) { return r && typeof r === 'object'; }).map(function (r, n) {
       var at = new Date(r.at);
-      var day = isNaN(at.getTime()) || (at.getFullYear() === today.getFullYear() && at.getMonth() === today.getMonth() && at.getDate() === today.getDate()) ? '' : at.getDate() + ' ' + MONTHS[at.getMonth()] + ' ';
+      var day = isNaN(at.getTime()) || (at.getFullYear() === today.getFullYear() && at.getMonth() === today.getMonth() && at.getDate() === today.getDate()) ? '' : TF.day(at) + ' ';
       var res = MERGE_RES[r.result] || { sym: '?', word: clean(String(r.result || 'unknown')), cls: '' };
       return { key: 'g' + n + '-' + String(r.at) + '-' + String(r.topic), topic: clean(r.topic), branch: clean(r.branch), started: day + clockOf(r.at), took: typeof r.tookSec === 'number' ? agoWords(r.tookSec * 1000) : '', sym: res.sym, word: res.word, cls: res.cls, issue: clean(r.issue || ''),
         // job 124: when it ended (the start plus the run time when an old line has no end), how many jobs it merged, and the number that opens its own page (an old line has none)
-        ended: (function () { var e = r.endedAt ? new Date(r.endedAt) : (typeof r.tookSec === 'number' && !isNaN(at.getTime()) ? new Date(at.getTime() + r.tookSec * 1000) : null); if (!e || isNaN(e.getTime())) return ''; return (e.getFullYear() === today.getFullYear() && e.getMonth() === today.getMonth() && e.getDate() === today.getDate() ? '' : e.getDate() + ' ' + MONTHS[e.getMonth()] + ' ') + clockOf(e.toISOString()); })(),
+        ended: (function () { var e = r.endedAt ? new Date(r.endedAt) : (typeof r.tookSec === 'number' && !isNaN(at.getTime()) ? new Date(at.getTime() + r.tookSec * 1000) : null); if (!e || isNaN(e.getTime())) return ''; return (e.getFullYear() === today.getFullYear() && e.getMonth() === today.getMonth() && e.getDate() === today.getDate() ? '' : TF.day(e) + ' ') + clockOf(e.toISOString()); })(),
         jobsN: Array.isArray(r.jobs) ? r.jobs.length : 0, num: Number.isInteger(r.number) && r.number > 0 ? r.number : 0 };
     });
 
@@ -1303,12 +1471,15 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   /** The job's number as the page shows it ("CB-123" when the project has a prefix). */
   function shownJob(d, n) { var c = d && d.settings && typeof d.settings === 'object' ? d.settings : null; return (c && c.prefix ? c.prefix + '-' : '') + n; }
   /** Job 122: a moment in the viewer's own time zone, like "26 Nov, 08:40". */
-  function momentOf(iso) {
-    var t = Date.parse(iso);
-    if (!isFinite(t)) return '';
-    var dt = new Date(t), pad = function (x) { return (x < 10 ? '0' : '') + x; };
-    return dt.getDate() + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][dt.getMonth()] + ', ' + pad(dt.getHours()) + ':' + pad(dt.getMinutes());
+  function momentOf(iso) { return TF.dateTime(iso); }
+  // job 126: the CURRENT name of the controller that started a job. The job keeps only the controller's id; the API sends the id-to-name list with the project's data, so a rename shows at once on every job, old ones too. Text only, never HTML.
+  function controllerNameOf(d, id) {
+    if (typeof id !== 'string' || !id || !d || !Array.isArray(d.controllers)) return '';
+    for (var k = 0; k < d.controllers.length; k++) { var c = d.controllers[k]; if (c && c.id === id && typeof c.name === 'string') return clean(c.name); }
+    return '';
   }
+  function byWords(d, e) { var n = e ? controllerNameOf(d, e.controllerId) : ''; return n ? 'by ' + n : ''; }
+  function withBy(note, d, e) { var b = byWords(d, e); return b ? (note ? note + ' · ' + b : b) : note; }
   /** Job 122: the cancelled job n of the data, or null. */
   function cancelledOf(d, n) { return (d && Array.isArray(d.cancelled) ? d.cancelled : []).filter(function (e) { return e && e.number === n; })[0] || null; }
   /** Job 122: when job n was cancelled and restored (the latest pair the upload carries), or null. */
@@ -1321,7 +1492,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (e && e.replacedBy) w += ' ' + shownJob(d, e.replacedBy) + ' replaces this job. Restoring it may do the same work twice.';
     return w;
   }
-  /** Have the runners been ended by the operator (so Start runners shows)? The controller says so in the data: no runner wanted, or a topic's reason says they were ended. */
+  /** Have the runners been ended by the operator (so Crank start shows)? The controller says so in the data: no runner wanted, or a topic's reason says they were ended. */
   function runnersEnded(d) {
     if (!d) return false;
     if (d.fleet && d.fleet.wanted === 0) return true;
@@ -1329,7 +1500,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   }
   /** What the controls of the runners are: one row for each runner building a job (End after, End task), and the row for all of them. */
   function runnerControls(d, cards) {
-    var rows = (cards || []).filter(function (c) { return c && c.topic && c.state === 'building' && /^[0-9]+$/.test(String(c.num)); }).map(function (c) { return { name: c.name, runner: runnerName(c.topic), job: Number(c.num), shown: shownJob(d, c.num) }; });
+    var rows = (cards || []).filter(function (c) { return c && c.topic && c.state === 'building' && /^[0-9]+$/.test(String(c.num)); }).map(function (c) { return { name: c.name, runner: runnerName(c.topic), topic: c.topic, job: Number(c.num), shown: shownJob(d, c.num) }; });
     return { rows: rows, all: rows.length > 0, start: runnersEnded(d) };
   }
   // ---------- job 55: the lease, in plain words ----------
@@ -1414,18 +1585,20 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   /** The order The list is shown in: every "Needs operator" row first, then every "Building" row (both pinned, each in the queue's order), then the rest in the queue's order. Pinning is only how the page shows the list. */
   /** Job 146: the number of jobs a list shows, in words: "No jobs", "1 job", "23 jobs". */
   function countWords(n) { return n === 0 ? 'No jobs' : n === 1 ? '1 job' : n + ' jobs'; }
-  var URGENT_TOPIC = 'urgent';
+  var LEGACY_TOPIC = 'urgent';
+  /** Job 198: the old urgent topic and a hot-fix's topic (hotfix-<base>) are the urgent ones: first, marked, in their own colour. */
+  function isHotTopic(t) { t = String(t || ''); return t === LEGACY_TOPIC || (t.indexOf('hotfix-') === 0 && t.length > 7); }
   /** Job 149: the one topic order: the uploaded topics by their place in the queue (`order`), the urgent topic always first. No alphabet anywhere. */
   function orderedTopics(d) {
     var list = (d && Array.isArray(d.topics) ? d.topics : []).filter(function (t) { return t && t.name; });
     var idx = list.map(function (t, k) { return { t: t, k: k }; });
-    idx.sort(function (a, b) { var ua = a.t.name === URGENT_TOPIC ? 0 : 1, ub = b.t.name === URGENT_TOPIC ? 0 : 1; return ua - ub || (a.t.order || 0) - (b.t.order || 0) || a.k - b.k; });
+    idx.sort(function (a, b) { var ua = isHotTopic(a.t.name) ? 0 : 1, ub = isHotTopic(b.t.name) ? 0 : 1; return ua - ub || (a.t.order || 0) - (b.t.order || 0) || a.k - b.k; });
     return idx.map(function (x) { return x.t; });
   }
   function pinRows(rows) {
     var owner = [], build = [], urgent = [], rest = [];
     rows.forEach(function (r) {
-      r.urgent = r.topic === URGENT_TOPIC; // (job 143: every row of the urgent topic is marked, whatever its state)
+      r.urgent = isHotTopic(r.topicId ? String(r.topicId).replace(/^topic:/, '') : r.topic); // (job 143: every row of the urgent topic is marked, whatever its state)
       if (r.state === 'owner') owner.push(r); else if (r.state === 'building') build.push(r);
       else if (r.urgent && (r.state === 'waiting' || r.state === 'queued' || r.state === 'paused')) urgent.push(r);
       else rest.push(r);
@@ -1500,6 +1673,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   // ---------- drawing: each list is kept in step with the data, so a thing that did not change is not touched ----------
   function makeDraw(document) {
     function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    var jump = function () {}; // (job 195: set by the page: a link goes to that job's row)
     function setText(e, v) { if (e.textContent !== v) e.textContent = v; }
     function setCls(e, v) { if (e.className !== v) e.className = v; }
     /** Puts `specs` ([{ key, make(), update(el) }]) into `box` in order: an element that is already there is updated in place, a new one is added at its place, one that is gone is removed. */
@@ -1559,7 +1733,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         return e;
       }, update: function (e) {
         var k = e.children;
-        setCls(e, 'card merge ' + mg.state + (mg.turn ? ' turn' : ''));
+        setCls(e, 'card merge ' + mg.state + (mg.turn ? ' turn' : '') + (mg.warn ? ' warn' : ''));
         setText(k[1], mg.sym + ' ' + mg.word);
         setText(k[2], mg.line);
         // job 168: screen readers get the same words, changed no more than once a minute (the line above changes every second)
@@ -1567,8 +1741,28 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         if (e.getAttribute('aria-label') !== sr) e.setAttribute('aria-label', sr);
       } };
     }
+    /** Job 655: the Mechanic card, drawn only while the mechanic is working. */
+    function mechanicSpec(mc) {
+      return { key: 'mechanic', make: function () {
+        var e = h('div', 'card mechanic');
+        e.append(h('div', 'nm', 'Mechanic'), h('div', 'st'), h('div', 'tt'));
+        return e;
+      }, update: function (e) {
+        var k = e.children;
+        setText(k[1], '▶ Working');
+        setText(k[2], mc.line);
+        var sr = 'Mechanic, working: ' + mc.line;
+        if (e.getAttribute('aria-label') !== sr) e.setAttribute('aria-label', sr);
+      } };
+    }
+    /** Job 655: "Mechanic: last visit HH:MM" in the runners area while the mechanic is not working. */
+    function mechLineSpec(text) {
+      return { key: 'mechline', make: function () { return h('div', 'mechline'); }, update: function (e) { setText(e, text); } };
+    }
     function drawCards(box, m) {
-      sync(box, m.cards.map(cardSpec).concat([mergeSpec(m.merge)]));
+      var mc = m.mechanic || { working: false, line: '' };
+      var extra = mc.working ? [mechanicSpec(mc)] : (mc.line ? [mechLineSpec(mc.line)] : []);
+      sync(box, m.cards.map(cardSpec).concat([mergeSpec(m.merge)], extra));
     }
     /** The hand crank of a progress bar: a ring and an arm with a knob (CSS shapes, like the cards' crank), the arm being what turns. */
     function crankEl() { var c = h('span', 'crk'); c.append(h('span', 'ring'), h('span', 'arm')); return c; }
@@ -1608,7 +1802,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         var pbEl = progressBar(); // (job 96: shown only while the job is Building)
         pbEl.hidden = true;
         tr.children[1].append(pbEl);
-        tr.addEventListener('click', function (ev) { var t = ev && ev.target; if (t && t.className && /grip|jl|wbtn/.test(String(t.className))) return; if (hooks && hooks.open && tr._row) hooks.open(tr._row.num); });
+        tr.children[1].append(h('div', 'lk')); // (job 195: under the title, what the job waits for and what it holds up)
+        tr.addEventListener('click', function (ev) { var t = ev && ev.target; if (t && t.className && /(^|\s)(grip|jl|wbtn|pz)(\s|$)/.test(String(t.className))) return; if (hooks && hooks.open && tr._row) hooks.open(tr._row.num); });
         var pz = h('button', 'pz');
         pz.type = 'button';
         pz.hidden = true;
@@ -1621,14 +1816,14 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         return tr;
       }, update: function (tr) {
         tr._row = r;
-        var sig = [r.num, r.title, r.topic, r.state, r.note, r.est || '', r.estWhy || '', typeof r.pct === 'number' ? 'b' + r.pct : '', r.pinned ? 'p' : '', r.watched ? 'w' : '', r.urgent ? 'u' : '', r.movable ? 'm' : '', r.moving ? 'g' : '', r.pause || '', r.busy || '', r.onIt ? 'o' : ''].join('\u0001');
+        var sig = [r.num, r.title, r.topic, r.state, r.note, r.est || '', r.estWhy || '', r.tip || '', typeof r.pct === 'number' ? 'b' + r.pct : '', r.pinned ? 'p' : '', r.watched ? 'w' : '', r.urgent ? 'u' : '', r.movable ? 'm' : '', r.moving ? 'g' : '', r.pause || '', r.busy || '', r.onIt ? 'o' : '', linksSig(r.links)].join('\u0001');
         if (tr._sig === sig) return;
         tr._sig = sig;
         var s = ROW[r.state];
         var t = tr.children;
         setCls(tr, (r.pinned ? 'pin pin-' + r.state : '') + (r.urgent ? ' urg' : '') + (r.moving ? ' moving' : ''));
         // job 143: an urgent job has the lightning icon after its number, with the word for a screen reader (never colour alone); other rows have nothing added
-        if (r.urgent && !tr._ug) { tr._ug = h('span', 'ug'); tr._ug.append(h('span', 'bolt', '\u26A1'), h('span', 'sr', 'Urgent')); t[0].append(tr._ug); }
+        if (r.urgent && !tr._ug) { tr._ug = h('span', 'ug'); tr._ug.append(h('span', 'bolt', '\u26A1'), h('span', 'sr', 'Hot-fix')); t[0].append(tr._ug); }
         else if (!r.urgent && tr._ug) { t[0].removeChild(tr._ug); tr._ug = null; }
         var grip = t[0].children[0];
         grip.hidden = !r.movable;
@@ -1638,6 +1833,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         var pbShown = typeof r.pct === 'number';
         t[1].children[1].hidden = !pbShown;
         if (pbShown) setProgress(t[1].children[1], r.num, r.pct);
+        drawLinks(t[1].children[2], r.links); // (job 195: what the job waits for and what it holds up)
         t[3].textContent = '';
         var w = h('span', s.cls);
         w.append(symEl(r.state, s.sym), h('span', '', ' ' + s.word)); // (job 152)
@@ -1659,12 +1855,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
             ce.setAttribute('target', '_blank');
             ce.setAttribute('rel', 'noopener noreferrer');
           } else ce = h('span', 'code', cd.text);
-          if (cd.colour) ce.className += ' ' + cd.colour;
+          if (r.tip) { ce.setAttribute('title', r.tip); w.setAttribute('title', r.tip); w.setAttribute('tabindex', '0'); }
           if (cd.kind === 'merge' && cd.mergeNum && hooks && hooks.mergeHref) {
             w.textContent = '';
             var ml = h('a', 'jl', s.word);
             ml.setAttribute('href', hooks.mergeHref(cd.mergeNum));
             ml.addEventListener('click', function (ev3) { if (ev3 && ev3.preventDefault) ev3.preventDefault(); if (hooks.openMerge) hooks.openMerge(cd.mergeNum); });
+            ml.setAttribute('class', 'jl ' + s.cls);
             w.append(h('span', '', s.sym + ' '), ml);
           }
           t[3].append(ce);
@@ -1675,7 +1872,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         if (r.moving || r.busy) { var bz = h('span', 'busy', '◔'); bz.setAttribute('aria-hidden', 'true'); note.append(bz, h('span', '', r.busy || 'Moving…')); } else setText(note, r.note);
         var pzb = t[4].children[1];
         pzb.hidden = !r.pause;
-        var pzWord = r.pause === 'resume' ? 'Resume' : r.pause === 'restore' ? 'Restore' : 'Pause';
+        var pzWord = r.pause === 'end' ? 'End task' : r.pause === 'resume' ? 'Resume' : r.pause === 'restore' ? 'Restore' : 'Pause';
         setText(pzb, pzWord);
         pzb.setAttribute('aria-label', pzWord + ' job ' + r.num);
         pzb.disabled = !!r.busy;
@@ -1684,6 +1881,39 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         wbEl.setAttribute('aria-label', (r.watched ? 'Unwatch job ' : 'Watch job ') + r.num);
         note.setAttribute('title', r.note || ''); // (job 57: the whole note on hover; the data and the upload are never shortened)
       } };
+    }
+    /** Job 195: a text of the links, to know when a row has to be drawn again. */
+    function linksSig(l) { return hasLinks(l) ? JSON.stringify(l) : ''; }
+    /** Job 195: the number of a job as a link (a real button, so a keyboard reaches it), with its state in words and a symbol: never colour alone. */
+    function linkNode(k) {
+      var b = h('button', 'joblink', String(k.n));
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Go to job ' + k.n);
+      b.addEventListener('click', function () { jump(k.n); });
+      var st = h('span', 'ls ' + (k.cls || ''), ' (' + k.sym + ' ' + k.word + ')');
+      var w = h('span', 'lj');
+      w.append(b, st);
+      return w;
+    }
+    /** Job 195: one short line under the title: "Waits for 135 (Needs operator), 136 (Building)" and/or "Holding up 137, 138, 140", or "Topic api is busy with 136 (Building)". */
+    function drawLinks(box, l) {
+      box.textContent = '';
+      box.hidden = !hasLinks(l);
+      if (!hasLinks(l)) return;
+      var part = function (label, list, more) {
+        var p = h('div', 'lkl');
+        p.append(h('span', '', label + ' '));
+        list.forEach(function (k, n) { if (n) p.append(h('span', '', ', ')); p.append(linkNode(k)); });
+        if (more) p.append(h('span', '', ' and ' + more + ' more'));
+        box.append(p);
+      };
+      if (l.waits.length) part('Waits for', l.waits, l.waitsMore);
+      if (l.holds.length) part('Holding up', l.holds, l.holdsMore);
+      if (l.busy) {
+        var p2 = h('div', 'lkl');
+        p2.append(h('span', '', 'Topic ' + l.busy.topic + ' is busy with '), linkNode(l.busy.job));
+        box.append(p2);
+      }
     }
     function mergeRowSpec(r, hooks) {
       return { key: r.key, make: function () {
@@ -1736,7 +1966,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         k[0].style.display = c.state ? '' : 'none';
         setText(k[1], c.label);
         k[1].className = 'lb' + (c.topic ? ' ' + topicCls(c.topic) : ''); // (job 134)
-        setCls(b, 'chip' + (c.topic === URGENT_TOPIC ? ' urgent-chip' : '') + (c.empty ? ' empty' : '')); // (job 143: the urgent topic's chip has its own colour and the lightning icon)
+        setCls(b, 'chip' + (isHotTopic(c.topic) ? ' urgent-chip' : '') + (c.empty ? ' empty' : '')); // (job 143: the urgent topic's chip has its own colour and the lightning icon)
         setText(k[2], String(c.count));
         setText(k[3], (c.state ? ', ' + ST[c.state].word.toLowerCase() : '') + (c.empty ? ', no jobs in this view' : ''));
         b.setAttribute('aria-pressed', picked[c.id] ? 'true' : 'false');
@@ -1782,12 +2012,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         b.setAttribute('aria-selected', current === t[0] ? 'true' : 'false');
       } };
     }
-    return { symEl: symEl, clearSpec: clearSpec, stateChipSpec: stateChipSpec, progressBar: progressBar, setProgress: setProgress, h: h, sync: sync, drawCards: drawCards, rowSpec: rowSpec, chipSpec: chipSpec, tabSpec: tabSpec, mergeRowSpec: mergeRowSpec, setText: setText, cardSpec: cardSpec, mergeSpec: mergeSpec };
+    return { symEl: symEl, clearSpec: clearSpec, stateChipSpec: stateChipSpec, progressBar: progressBar, setProgress: setProgress, h: h, sync: sync, drawCards: drawCards, rowSpec: rowSpec, chipSpec: chipSpec, tabSpec: tabSpec, mergeRowSpec: mergeRowSpec, setJump: function (f) { jump = f; }, setText: setText, cardSpec: cardSpec, mergeSpec: mergeSpec };
   }
 
   if (typeof __crankExports === 'object' && __crankExports) {
     __crankExports.makeSignIn = makeSignIn; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.topicSpans = topicSpans; __crankExports.topicPlan = topicPlan; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.makeLive = makeLive;
     __crankExports.runnerControls = runnerControls; __crankExports.shownJob = shownJob; __crankExports.runnersEnded = runnersEnded; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.estimateLine = estimateLine; __crankExports.estimateVsActual = estimateVsActual; __crankExports.accuracyWords = accuracyWords; __crankExports.routeOf = routeOf; __crankExports.waitsFor = waitsFor; __crankExports.pickable = pickable; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.topicSpans = topicSpans; __crankExports.topicPlan = topicPlan; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.makeLive = makeLive; __crankExports.quickStart = quickStart; __crankExports.stampFromInput = stampFromInput; __crankExports.windowText = windowText; __crankExports.windowCommand = windowCommand; __crankExports.windowKindOf = windowKindOf; __crankExports.startCommand = startCommand; __crankExports.clockWords = clockWords; __crankExports.baseOfTopic = baseOfTopic; __crankExports.topicSquashOf = topicSquashOf; __crankExports.projectSquash = projectSquash; __crankExports.baseNameWhy = baseNameWhy; __crankExports.mergeLines = mergeLines; __crankExports.sentence = sentence; __crankExports.stalledWords = stalledWords; __crankExports.stalledOf = stalledOf; __crankExports.countdownWords = countdownWords; __crankExports.needsWords = needsWords; __crankExports.jobNeeds = jobNeeds; __crankExports.watchState = function () { return watch; }; __crankExports.formDirty = formDirty; __crankExports.agoLong = agoLong; __crankExports.ctlLine = ctlLine; __crankExports.orderedTopics = orderedTopics; __crankExports.countWords = countWords; __crankExports.mergeConditionOf = mergeConditionOf; __crankExports.topicCls = topicCls; __crankExports.TOPIC_NOWRAP_MAX = TOPIC_NOWRAP_MAX; __crankExports.runnerName = runnerName; __crankExports.codeInfoFor = codeInfoFor; __crankExports.commitUrl = commitUrl; __crankExports.mergeColour = mergeColour; __crankExports.repoWords = repoWords; __crankExports.noRepo = noRepo; __crankExports.restoreWords = restoreWords; __crankExports.momentOf = momentOf; __crankExports.removeAtOf = removeAtOf; __crankExports.historyOf = historyOf; __crankExports.remainingWords = remainingWords;
+    __crankExports.topicTestsOf = topicTestsOf; __crankExports.projectTestsOf = projectTestsOf; __crankExports.testsSkipText = testsSkipText;
     return;
   }
 
@@ -1814,8 +2045,10 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   if (TOKEN_MODE) inbox = null;
   var tab = 'list', topicsOn = {}, doneShown = DONE_STEP, lastDragAt = 0, groupsOn = { todo: true, active: true, awaiting: true, done: false, cancelled: false };
   try { var t0 = localStorage.getItem(TAB_KEY); if (TABS.some(function (x) { return x[0] === t0; })) tab = t0; } catch (e) { /* (the choice is just not remembered) */ }
+  // job 465: a job's page is /project/{id}/job/123 with the plain number; an older link with the prefix (/job/CB-123) is rewritten to it, keeping the # part
+  (function () { var p = String(location.pathname || ''), m = /^(.*\/job\/)[A-Za-z]{1,8}-([0-9]{1,6}\/?)$/.exec(p); if (m && routeOf(p)) { try { if (history.replaceState) history.replaceState(null, '', m[1] + m[2] + (location.hash || '')); } catch (e) { /* (the page still opens) */ } } })();
   var routeNow = routeOf(location.pathname), mergeRouteNow = mergeRouteOf(location.pathname), mergeNo = mergeRouteNow ? mergeRouteNow.merge : 0, mergeSig = '';
-  var data = null, model = null, gotGood = false, lastSent = null, lastFetchAt = 0, fastTimer = null, fastTicks = 0, starts = null, wasFresh = null, topicSent = {}, topicText = {}, view = routeNow ? 'job' : mergeRouteNow ? 'merge' : 'main', wasAway = false, jobNo = routeNow ? routeNow.job : 0, routeId = routeNow ? routeNow.id : mergeRouteNow ? mergeRouteNow.id : '', jobDraft = null, afterSent = null, startSent = null, topicWin = {}, topicBaseDraft = {}, topicSquashDraft = {}, topicMergeDraft = {}, topicTestDraft = {}, jobSig = '', shownRows = [], drag = null, mvSent = {}, toastTimer = null;
+  var data = null, model = null, gotGood = false, lastSent = null, lastFetchAt = 0, fastTimer = null, fastTicks = 0, starts = null, wasFresh = null, topicSent = {}, topicText = {}, view = routeNow ? 'job' : mergeRouteNow ? 'merge' : 'main', wasAway = false, jobNo = routeNow ? routeNow.job : 0, routeId = routeNow ? routeNow.id : mergeRouteNow ? mergeRouteNow.id : '', jobDraft = null, afterSent = null, startSent = null, topicWin = {}, topicBaseDraft = {}, topicSquashDraft = {}, topicMergeDraft = {}, topicTestDraft = {}, topicMtDraft = {}, jobSig = '', shownRows = [], drag = null, mvSent = {}, toastTimer = null;
 
   function pickTab(t) { tab = t; doneShown = DONE_STEP; try { localStorage.setItem(TAB_KEY, t); } catch (e) { /* (not remembered) */ } draw(); }
   // job 120: the topic chips, any mix (tap to turn one on, tap again to turn it off; none on shows every topic); kept in this browser only
@@ -1823,6 +2056,21 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function saveTopics() { try { localStorage.setItem(TOPICS_KEY, JSON.stringify(Object.keys(topicsOn))); } catch (e) { /* (not remembered) */ } }
   function pickChip(id) { if (Date.now() - lastDragAt < 500) return; /* (the end of a drag is not a tap) */ if (topicsOn[id]) delete topicsOn[id]; else topicsOn[id] = true; saveTopics(); draw(); }
   function clearTopics() { topicsOn = {}; saveTopics(); draw(); }
+  /** Job 195: a link in a row goes to that job's row in The list: the chip and the state chip it needs are turned on, the row is scrolled to and marked for a moment. */
+  D.setJump(function (n) {
+    var row = model && model.rows && model.rows.list ? model.rows.list.filter(function (r) { return r.num === String(n); })[0] : null;
+    tab = 'list';
+    topicsOn = {}; saveTopics(); // (every topic shows, so the row is in the list)
+    if (row && row.group) { groupsOn[row.group] = true; saveGroups(); }
+    draw();
+    var wrap = $('listwrap');
+    var body = wrap && wrap.children[0] ? wrap.children[0].children[1] : null;
+    var tr = body ? Array.prototype.slice.call(body.children).filter(function (e) { return e.getAttribute('data-key') === 'j' + n; })[0] : null;
+    if (!tr) return;
+    if (tr.scrollIntoView) tr.scrollIntoView({ block: 'center' });
+    tr.className = (tr.className + ' hl').trim();
+    setTimeout(function () { tr.className = tr.className.replace(/\s*\bhl\b/, '').trim(); }, 2000);
+  });
   // job 99: the state chips (To do, Active, Done, Cancelled), any mix; the choice is kept in this browser only (the page works without it)
   try { var g0 = JSON.parse(localStorage.getItem(GROUPS_KEY) || 'null'); if (g0 && typeof g0 === 'object') GROUPS.forEach(function (g) { if (typeof g0[g[0]] === 'boolean') groupsOn[g[0]] = g0[g[0]]; }); if (typeof g0.awaiting !== 'boolean' && typeof g0.active === 'boolean') groupsOn.awaiting = g0.active; /* (job 120: an older choice: where Active was on, Awaiting merge is on too) */ } catch (e) { /* (not remembered) */ }
   function saveGroups() { try { localStorage.setItem(GROUPS_KEY, JSON.stringify(groupsOn)); } catch (e) { /* (not remembered) */ } }
@@ -1887,7 +2135,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     lastSent = { held: held, want: held ? 'release' : 'hold' };
     putCommand(held ? 'release-all' : 'hold-all', lastSent, 'Hold all could not be sent: no connection, or the link is no longer valid.');
   }
-  // ---------- job 65: End after, End task, End all after current jobs, End all tasks, Start runners ----------
+  // ---------- job 65: End after, End task, End all after current jobs, End all tasks, Crank start ----------
   /** Where a runner control is: sending, or the controller's answer (shown for 6 seconds), or nothing. */
   function rsState(k, nowMs) {
     var rec = rsSent[k];
@@ -1919,7 +2167,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var rc = runnerControls(data, model ? model.cards : []);
     var hs = holdState(data, inbox);
     var sts = {};
-    var keys = ['all-after', 'all-tasks', 'start'].concat(rc.rows.reduce(function (a, r) { return a.concat(['after:' + r.job, 'task:' + r.job]); }, []));
+    var keys = ['all-after', 'all-tasks', 'start'].concat(rc.rows.reduce(function (a, r) { return a.concat(['after:' + r.job, 'task:' + r.job, 'cancel:' + r.job]); }, []));
     keys.forEach(function (k) { sts[k] = rsState(k, nowMs); });
     var sig = JSON.stringify([rc, hs.can, sts]);
     if (sig === rsSig) return;
@@ -1939,10 +2187,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var row = D.h('div', 'rrow');
       row.append(D.h('span', 'rn', r.name));
       mk(row, 'after:' + r.job, 'End after ' + r.shown, 'Ending after…', 'End the ' + r.runner + ' after job ' + r.shown, function () { sendRs('after:' + r.job, { type: 'runner-end-after', job: r.job }, 'Ending after…', 'End after could not be sent: no connection, or the link is no longer valid.'); });
-      mk(row, 'task:' + r.job, 'End task', 'Ending…', 'End the task for job ' + r.shown + ' now', function () {
-        if (!askRs('End the task for job ' + r.shown + ' now? Its work is saved to its branch, and the job goes back Paused.')) return;
-        sendRs('task:' + r.job, { type: 'runner-end-task', job: r.job }, 'Ending…', 'End task could not be sent: no connection, or the link is no longer valid.');
-      });
+      mk(row, 'task:' + r.job, 'End task', 'Ending…', 'End the task for job ' + r.shown + ' now', function () { openEndAsk(r.job, r.shown, r.topic, false); });
+      mk(row, 'cancel:' + r.job, 'Cancel', 'Cancelling…', 'Cancel job ' + r.shown, function () { openEndAsk(r.job, r.shown, r.topic, true); });
       box.append(row);
     });
     if (rc.all || rc.start) {
@@ -1955,7 +2201,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
           sendRs('all-tasks', { type: 'runners-end-all' }, 'Ending…', 'End all tasks could not be sent: no connection, or the link is no longer valid.');
         });
       }
-      if (rc.start) mk(all, 'start', 'Start runners', 'Starting…', 'Let the controller start runners again', function () { sendRs('start', { type: 'runners-start' }, 'Starting…', 'Start runners could not be sent: no connection, or the link is no longer valid.'); });
+      if (rc.start) mk(all, 'start', 'Crank start', 'Starting…', 'Crank start: let the controller start runners again', function () { sendRs('start', { type: 'runners-start' }, 'Starting…', 'Crank start could not be sent: no connection, or the link is no longer valid.'); });
       box.append(all);
     }
   }
@@ -2125,7 +2371,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     mergeHref: function (n) { return mergeUrl(n); },
     down: function (tr, ev) { if (tr._row && tr._row.movable) gripDown('job', tr._row.num, ev); },
     step: function (tr, dir) { if (tr._row && tr._row.movable && canMove()) doMove(tr._row.num, stepPlan(shownRows, tr._row.num, dir)); },
-    pause: function (r) { if (!canMove()) return; if (r.pause === 'restore') askRestore(r.num); else sendPause(r); },
+    pause: function (r) { if (!canMove()) return; if (r.pause === 'end') openEndAsk(r.num, shownJob(data, r.num), r.topic === 'no topic' ? '' : r.topic, false); else if (r.pause === 'restore') askRestore(r.num); else sendPause(r); },
     watch: function (r) { toggleWatch(r.num); },
   };
   /** Job 122: Restore asks once, in the page (never the browser's confirm): "Restore CB-23?" with Restore and Keep cancelled. No reason is asked. */
@@ -2141,6 +2387,67 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     no.addEventListener('click', closeRestoreAsk);
     box.append(words, yes, no);
     document.body.append(box);
+  }
+  /** Job 335: ONE End task dialog (the runner card, the job row, the job page; Cancel on a Building job opens it with Throw away and Cancelled chosen). It sends one runner-end-task with work, then and pauseTopic. */
+  var endAsk = null;
+  function openEndAsk(job, shown, topic, cancel) {
+    closeEndAsk();
+    endAsk = { job: Number(job), shown: shown, topic: topic || '', work: cancel ? 'discard' : 'keep', then: cancel ? 'cancel' : 'queue-top', pause: false };
+    drawEndAsk();
+  }
+  function closeEndAsk() { var b = $('endask'); if (b && b.parentNode) b.parentNode.removeChild(b); endAsk = null; }
+  function endAskRed() { return !!endAsk && (endAsk.work === 'discard' || endAsk.then === 'cancel'); }
+  function endAskWarn() {
+    if (!endAsk) return '';
+    var w = [];
+    if (endAsk.work === 'discard') w.push("The work and the job's branch are deleted.");
+    if (endAsk.then === 'cancel') w.push('The job is cancelled.');
+    return w.length ? w.join(' ') + " This can't be undone." : '';
+  }
+  function endAskCommand() { return { type: 'runner-end-task', job: endAsk.job, work: endAsk.work, then: endAsk.then, pauseTopic: !!endAsk.pause }; }
+  function drawEndAsk() {
+    var old = $('endask');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (!endAsk) return;
+    var ea = endAsk;
+    var box = D.h('div', 'askbox endask');
+    box.id = 'endask';
+    box.setAttribute('role', 'alertdialog');
+    box.setAttribute('aria-label', 'End task on ' + ea.shown);
+    box.append(D.h('h3', '', 'End task on ' + ea.shown + '?'));
+    var group = function (title, key, opts) {
+      box.append(D.h('p', 'eg', title));
+      opts.forEach(function (o) {
+        var b = D.h('button', '', o[1]);
+        b.type = 'button';
+        b.setAttribute('aria-pressed', ea[key] === o[0] ? 'true' : 'false');
+        b.addEventListener('click', function () { ea[key] = o[0]; drawEndAsk(); });
+        box.append(b);
+      });
+    };
+    group('Work', 'work', [['keep', 'Keep'], ['discard', 'Throw away']]);
+    box.append(D.h('p', 'ed', ea.work === 'keep' ? 'The work is saved and picked up again.' : 'The changes and the job’s branch are deleted; the folder goes back to the topic branch.'));
+    group('Then the job', 'then', [['queue-top', 'Back in the queue, at the top'], ['queue-bottom', 'Back in the queue, at the bottom of its topic'], ['cancel', 'Cancelled']]);
+    if (ea.topic) {
+      var lab = D.h('label', 'ep'), cb = D.h('input');
+      cb.type = 'checkbox'; cb.checked = !!ea.pause;
+      cb.setAttribute('aria-label', 'Pause topic ' + ea.topic + ' too');
+      cb.addEventListener('click', function () { ea.pause = !ea.pause; cb.checked = ea.pause; });
+      lab.append(cb, D.h('span', '', 'Pause topic ' + ea.topic + ' too'));
+      box.append(lab);
+    }
+    var go = D.h('button', endAskRed() ? 'red' : '', 'End task'), no = D.h('button', '', 'Keep building');
+    go.type = 'button'; no.type = 'button';
+    go.addEventListener('click', function () { var cmd = endAskCommand(), j = ea.job; closeEndAsk(); sendRs('task:' + j, cmd, 'Ending…', 'End task could not be sent: no connection, or the link is no longer valid.'); toast(endAskDone(cmd, ea), 6000); });
+    no.addEventListener('click', closeEndAsk);
+    box.append(go, no);
+    if (endAskWarn()) box.append(D.h('p', 'ew', endAskWarn()));
+    document.body.append(box);
+  }
+  /** What the toast says after End task: where the job went. */
+  function endAskDone(cmd, ea) {
+    var where = cmd.then === 'cancel' ? 'is cancelled' : cmd.then === 'queue-bottom' ? 'goes back in the queue, at the bottom of its topic' : 'goes back in the queue, at the top';
+    return 'Task ended: ' + ea.shown + ' ' + where + (cmd.pauseTopic ? '; topic ' + ea.topic + ' is paused' : '');
   }
   function closeRestoreAsk() { var b = $('restoreask'); if (b && b.parentNode) b.parentNode.removeChild(b); }
   /** Job 122: the restore command, sent like a pause (the pressed look of job 20; a refusal puts the row back and the toast says why). */
@@ -2159,7 +2466,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   var chipHooks = { down: function (b, ev) { if (b._topic) gripDown('topic', b._topic, ev); } };
   // ---------- job 39: a page for each job, at /project/{projectId}/job/{number}; the secret stays in the # part and is carried along ----------
   /** The job and the project named by a path, or null. */
-  function routeOf(p) { var m = /\/project\/([0-9a-f-]{36})\/job\/([0-9]{1,6})\/?$/.exec(String(p || '')); return m ? { id: m[1], job: Number(m[2]) } : null; }
+  function routeOf(p) { var m = /\/project\/([0-9a-f-]{36})\/job\/(?:[A-Za-z]{1,8}-)?([0-9]{1,6})\/?$/.exec(String(p || '')); return m ? { id: m[1], job: Number(m[2]) } : null; }
   function projectBase() { var m = /^(.*\/project\/)/.exec(String(location.pathname || '')); var b = m ? m[1] : String(location.pathname || '/').replace(/[^/]*$/, ''); return b || '/'; }
   function projectIdOf(d) { var c = settingsOf(d); return c && c.projectId ? c.projectId : ''; }
   /** The address of a job's page (or of the list when the project has no id yet), with the # part as it is. */
@@ -2196,7 +2503,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var ml = D.h('a', 'jl', 'Merged in merge ' + j.merge.number);
       ml.setAttribute('href', mergeUrl(j.merge.number));
       ml.addEventListener('click', function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); openMerge(j.merge.number); });
-      mr.append(ml, codeEl(j.merge.sha, mergeColour(j.merge.number)), D.h('span', 'jv', clean(j.merge.msg || '')));
+      mr.append(ml, codeEl(j.merge.sha), D.h('span', 'jv', clean(j.merge.msg || '')));
       box.append(mr);
     }
     var cr = row('Commits');
@@ -2243,7 +2550,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     box.append(jr);
   }
   /** A moment as "26 Nov, 08:40", in the viewer's own time zone. */
-  function moment2(dt) { return isNaN(dt.getTime()) ? '' : dt.getDate() + ' ' + MONTHS[dt.getMonth()] + ', ' + clockOf(dt.toISOString()); }
+  function moment2(dt) { return TF.dateTime(dt); }
   /** Does job a wait for job b, directly or through others? (from the jobs' After lists) */
   function waitsFor(items, a, b) {
     var seen = {}, stack = [a];
@@ -2409,6 +2716,10 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var dn = (data && Array.isArray(data.doneList) ? data.doneList : []).filter(function (e) { return e && e.number === jobNo; })[0] || null;
       if (dn) D.setText($('jobtitle'), 'Job ' + jobNo + ': ' + clean(dn.title));
       var dr = row('State'); dr.append(D.h('span', 'jv', ROW.merged.sym + ' ' + ROW.merged.word)); box.append(dr);
+      var dby = dn ? byWords(data, dn) : ''; // (job 126)
+      if (dby) { var dbr = row('Controller'); dbr.append(D.h('span', 'jv', dby.replace(/^by /, ''))); box.append(dbr); }
+      var evaw = dn ? estimateVsActual(dn) : ''; // (job 671: the estimate against the actual time lives here, and in the list row's tooltip)
+      if (evaw) { var evr = row('Estimate'); evr.append(D.h('span', 'jv', evaw.charAt(0).toUpperCase() + evaw.slice(1))); box.append(evr); }
       commitRows(box, row, jobNo);
       var bi = (data && Array.isArray(data.items) ? data.items : []).filter(function (e) { return e && e.number === jobNo; })[0]; // (job 144: a Built job shows its topic's merge condition, the same words as the topic's line)
       var mc = bi && bi.jobState === 'built' && topicOfItem(data, bi) ? mergeConditionOf(data, topicOfItem(data, bi)) : '';
@@ -2417,9 +2728,22 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     }
     if (!it) { box.append(D.h('p', 'jnote', 'There is no open job ' + jobNo + ' in this project (it may be Done, or the number is wrong).')); return; }
     var st = rowState(data, it, openSet);
+    if (st === 'building' && API_ON && hs.can) {
+      var erow = row('End task'), tpc = topicOfItem(data, it) || '';
+      [['End task', false], ['Cancel', true]].forEach(function (o) {
+        var eb = D.h('button', '', o[0]);
+        eb.type = 'button';
+        eb.setAttribute('aria-label', o[0] + ' job ' + shownJob(data, jobNo));
+        eb.addEventListener('click', function () { openEndAsk(jobNo, shownJob(data, jobNo), tpc, o[1]); });
+        erow.append(eb);
+      });
+      box.append(erow);
+    }
     var hx = historyOf(data, jobNo);
     if (hx) { var hr = row('Cancelled'); hr.append(D.h('span', 'jv', 'Cancelled on ' + momentOf(hx.cancelledAt) + '; restored on ' + momentOf(hx.restoredAt))); box.append(hr); }
     var r1 = row('State'); var r1v = D.h('span', 'jv'); r1v.append(D.symEl(st, ROW[st].sym), D.h('span', '', ' ' + ROW[st].word + (rowNote(data, it, st, openSet) ? ' · ' + rowNote(data, it, st, openSet) : ''))); r1.append(r1v); box.append(r1);
+    var cby = controllerNameOf(data, it.controllerId); // (job 126: the controller that started it, with the start time; the current name, as text)
+    if (cby) { var cbr = row('Controller'); cbr.append(D.h('span', 'jv', cby + (it.startedAt ? ' · started ' + momentOf(it.startedAt) : ''))); box.append(cbr); }
     if (mvInfo.row && st !== 'building') {
       // job 121: Move (for anyone who does not drag): the same move command and rules as a drop, with the pressed look and the toast
       var mrow = row('Move');
@@ -2523,6 +2847,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   /** Job 27: the settings of the project as the data says them, or null. */
   function settingsOf(d) { return d && d.settings && typeof d.settings === 'object' && Number.isInteger(d.settings.maxRunners) ? d.settings : null; }
   /** Job 27: how many runners are going now (building or about to end). */
+  /** Job 649: " · Firing on all cylinders" when every allowed runner is busy (needs the controller's settings and fleet; else nothing). */
+  function firingWords() { var cfg = settingsOf(data); var n = liveRunnerCount(data); return cfg && cfg.maxRunners > 0 && n >= cfg.maxRunners ? ' · Firing on all cylinders' : ''; }
   function liveRunnerCount(d) { return (d && d.fleet && Array.isArray(d.fleet.runners) ? d.fleet.runners : []).filter(function (r) { return r && (r.state === 'running' || r.state === 'ending'); }).length; }
   /** Job 27: what a lower number of runners says until it is true: "5 → 3: 2 will end after their jobs". */
   function stopHint(live, max) { return live > max ? live + ' → ' + max + ': ' + (live - max) + ' will end after their jobs' : ''; }
@@ -2543,13 +2869,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   var formFields = [], formSent = null, formMsg = '', formLoaded = null, formBar = null, formCollect = null, setDraft = {}, topicKeepDraft = {}, leaveBox = null;
   /** What the form shows, as loaded: every setting in it. A change since the form was opened (by another page or the app) makes the form stale. */
   function settingsSnapshot() {
-    return JSON.stringify([settingsOf(data), repoOf(data) ? 1 : 0, orderedTopics(data).map(function (t) { return [t.name, t.window || '', t.base || '', topicSquashOf(t), mergeRuleOf(t), !!t.keepUp, t.autotest || null]; }), projectSquash(data), maxMergeOf(data)]);
+    return JSON.stringify([settingsOf(data), repoOf(data) ? 1 : 0, orderedTopics(data).map(function (t) { return [t.name, t.window || '', t.base || '', topicSquashOf(t), mergeRuleOf(t), !!t.keepUp, t.autotest || null, topicTestsOf(t)]; }), projectSquash(data), maxMergeOf(data), projectTestsOf(data)]);
   }
   function formDirty() { return formFields.some(function (f) { return f.dirty(); }); }
   function formStale() { return !!formLoaded && formDirty() && formLoaded !== settingsSnapshot(); }
   /** Puts every field back as loaded. */
   function formReset() {
-    prefixText = null; setDraft = {}; topicKeepDraft = {}; topicWin = {}; topicBaseDraft = {}; topicSquashDraft = {}; topicMergeDraft = {}; topicTestDraft = {};
+    prefixText = null; setDraft = {}; topicKeepDraft = {}; topicWin = {}; topicBaseDraft = {}; topicSquashDraft = {}; topicMergeDraft = {}; topicTestDraft = {}; topicMtDraft = {};
     formMsg = ''; formLoaded = null; setSig = '';
   }
   /** The form's own signature, so the view is drawn again when a draft, the message or the sending state changes. */
@@ -2749,9 +3075,10 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var hs = holdState(data, inbox);
     var run = settingState('runners', nowMs), pre = settingState('prefix', nowMs), mrg = settingState('mergers', nowMs), sqz = settingState('squash', nowMs);
     var live = liveRunnerCount(data);
+    var rs = restartView(nowMs);
     var topicsNow = orderedTopics(data); // (job 149: the same topic order as the chips, the urgent topic first)
     var tstates = topicsNow.map(function (t) { return topicState(t.name, nowMs); });
-    var sig = JSON.stringify([formSig(), cfg, live, hs.can, projectTitles(data).heading, topicsNow.map(function (t) { return [t.name, t.total, t.done, t.paused ? t.paused.why || '' : null, t.window || '', t.scheduled || '', t.base || '', topicSquashOf(t), t.mergeRule || '', t.mergeAt || '', t.mergeAfter || [], !!t.keepUp, t.state || '', !!t.mergeAsked, t.mergeWords || '', t.lastTest || null, t.autotest || null]; }), topicsNow.map(function (t) { return t.name; }), baseChoices(data), projectSquash(data), sqz.ps.phase + ':' + (sqz.ps.phase === 'sending' ? String(sqz.rec.target) : sqz.ps.words), mrg.ps.phase + ':' + (mrg.ps.phase === 'sending' ? mrg.rec.target : mrg.ps.words), tstates.map(function (x) { return x.ps.phase + ':' + (x.ps.phase === 'sending' ? '' : x.ps.words); })]) + '|' + run.ps.phase + ':' + (run.ps.phase === 'sending' ? run.rec.target : run.ps.words) + '|' + pre.ps.phase + ':' + (pre.ps.phase === 'sending' ? '' : pre.ps.words) + '|' + (view === 'settings' ? 's' : '');
+    var sig = JSON.stringify([formSig(), cfg, live, hs.can, projectTitles(data).heading, topicsNow.map(function (t) { return [t.name, t.total, t.done, t.paused ? t.paused.why || '' : null, t.window || '', t.scheduled || '', t.base || '', topicSquashOf(t), t.mergeRule || '', t.mergeAt || '', t.mergeAfter || [], !!t.keepUp, t.state || '', !!t.mergeAsked, t.mergeWords || '', t.lastTest || null, t.autotest || null, topicTestsOf(t)]; }), projectTestsOf(data), topicsNow.map(function (t) { return t.name; }), baseChoices(data), projectSquash(data), sqz.ps.phase + ':' + (sqz.ps.phase === 'sending' ? String(sqz.rec.target) : sqz.ps.words), mrg.ps.phase + ':' + (mrg.ps.phase === 'sending' ? mrg.rec.target : mrg.ps.words), tstates.map(function (x) { return x.ps.phase + ':' + (x.ps.phase === 'sending' ? '' : x.ps.words); })]) + '|' + run.ps.phase + ':' + (run.ps.phase === 'sending' ? run.rec.target : run.ps.words) + '|' + pre.ps.phase + ':' + (pre.ps.phase === 'sending' ? '' : pre.ps.words) + '|' + (view === 'settings' ? 's' : '') + '|' + rs.key;
     if (sig === setSig) return;
     setSig = sig;
     box.textContent = '';
@@ -2782,13 +3109,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var step = function (label, aria, to) {
       var b = D.h('button', '', label);
       b.type = 'button';
-      b.setAttribute('aria-label', aria);
+      b.setAttribute('aria-label', aria); b.title = aria;
       b.disabled = !hs.can || !cfg || sending1 || to < 1 || to > 10;
       b.addEventListener('click', function () { setDraft.runners = to; formRedraw(); });
       return b;
     };
     if (API_ON) r1.append(D.h('span', 'sh', 'Set for each controller, under Controllers below (' + live + ' in use now)'));
-    else r1.append(step('−', 'Fewer runners', shown - 1), D.h('span', 'sn', cfg ? String(shown) : '–'), step('+', 'More runners', shown + 1));
+    else r1.append(step('Crank it down', 'Crank it down: one fewer runner', shown - 1), D.h('span', 'sn', cfg ? String(shown) : '–'), step('Crank it up', 'Crank it up: one more runner', shown + 1));
     if (API_ON) { /* (the number is the controller's own: nothing is sent from here) */ } else if (sending1) { var bz = D.h('span', 'sh'); var mk = D.h('span', 'busy', '◔'); mk.setAttribute('aria-hidden', 'true'); bz.append(mk, D.h('span', '', 'Setting the most runners to ' + run.rec.target + '…')); r1.append(bz); }
     else r1.append(D.h('span', 'sh', cfg ? (stopHint(live, cfg.maxRunners) || (live + ' in use now')) : 'The controller has not sent the settings yet.'));
     if (!API_ON && run.ps.words && run.ps.phase !== 'sending') r1.append(D.h('span', 'sm', run.ps.words));
@@ -2859,6 +3186,22 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (mrg.ps.words && mrg.ps.phase !== 'sending') r3.append(D.h('span', 'sm', mrg.ps.words));
     if (curMerge) formFields.push({ el: r3.children[1], dirty: function () { return setDraft.mergers !== undefined && setDraft.mergers !== curMerge; }, run: function () { return { cmds: [{ type: 'set-max-merge-runners', n: setDraft.mergers }] }; } });
     box.append(r3);
+    // job 692: the gap between two runner starts, in seconds (0 to 600, 30 by default)
+    var rg = row('Gap between runner starts');
+    var curGap = data && data.settings && Number.isInteger(data.settings.runnerStartGap) && data.settings.runnerStartGap >= 0 && data.settings.runnerStartGap <= 600 ? data.settings.runnerStartGap : -1;
+    var shownG = setDraft.gap !== undefined ? setDraft.gap : curGap;
+    var stepG = function (label, aria, to) {
+      var b = D.h('button', '', label);
+      b.type = 'button';
+      b.setAttribute('aria-label', aria);
+      b.disabled = !hs.can || curGap < 0 || to < 0 || to > 600;
+      b.addEventListener('click', function () { setDraft.gap = to; formRedraw(); });
+      return b;
+    };
+    rg.append(stepG('−', 'Shorter gap between runner starts', shownG - 10), D.h('span', 'sn', curGap >= 0 ? shownG + ' s' : '–'), stepG('+', 'Longer gap between runner starts', shownG + 10));
+    rg.append(D.h('span', 'sh', curGap >= 0 ? 'Runners start at least this far apart, so the controller is never asked to carry several starts at once.' : 'The controller has not sent this setting yet.'));
+    if (curGap >= 0) formFields.push({ el: rg.children[1], dirty: function () { return setDraft.gap !== undefined && setDraft.gap !== curGap; }, run: function () { return { cmds: [{ type: 'set-runner-start-gap', n: setDraft.gap }] }; } });
+    box.append(rg);
     // job 80: the project's squash switch (off by default)
     var r4 = row('Squash merges');
     var sending4 = sqz.ps.phase === 'sending';
@@ -2875,6 +3218,20 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (sqz.ps.words && sqz.ps.phase !== 'sending') r4.append(D.h('span', 'sm', sqz.ps.words));
     if (cfg) formFields.push({ el: sw, dirty: function () { return setDraft.squash !== undefined && (setDraft.squash === 'on') !== projectSquash(data); }, run: function () { return { cmds: [{ type: 'set-squash', value: setDraft.squash }] }; } });
     box.append(r4);
+    // job 208: the project's default for the tests before a merge (a topic that has not chosen follows it)
+    var rt = row('Tests before merge');
+    var curMt = projectTestsOf(data);
+    var mtPick = setDraft.mtDefault !== undefined ? setDraft.mtDefault : curMt;
+    var mtSel = D.h('select');
+    mtSel.setAttribute('aria-label', 'Default for topics: tests before merge');
+    TESTS_CHOICES.forEach(function (o) { var op = D.h('option', '', 'Default for topics: ' + o[1]); op.value = o[0]; mtSel.append(op); });
+    mtSel.value = mtPick;
+    mtSel.disabled = !hs.can || !cfg;
+    mtSel.addEventListener('change', function () { setDraft.mtDefault = mtSel.value; formRedraw(); });
+    rt.append(mtSel);
+    rt.append(D.h('p', 'jnote mtline', mtPick === 'none' ? TESTS_NONE_DEFAULT_LINE : 'The full suite runs before every merge unless a topic chooses otherwise.'));
+    if (cfg) formFields.push({ el: mtSel, dirty: function () { return setDraft.mtDefault !== undefined && setDraft.mtDefault !== curMt; }, run: function () { return { cmds: [{ type: 'set-merge-tests-default', tests: setDraft.mtDefault }] }; } });
+    box.append(rt);
     // job 50: every topic of the project with Pause (and an optional reason), Restart and Remove (only with no open job)
     var th = D.h('div', 'srow');
     th.append(D.h('span', 'sl', 'Topics'));
@@ -3013,6 +3370,29 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       qr.append(qsel);
       qr.append(D.h('p', 'jnote', SQUASH_SENTENCE));
       box.append(qr);
+      // job 208: the topic's own tests before it merges: full suite, light checks only or none
+      var curMtT = topicTestsOf(t);
+      var mtd = topicMtDraft[t.name];
+      if (!mtd || mtd.was !== curMtT) mtd = topicMtDraft[t.name] = { was: curMtT, pick: curMtT };
+      var mtr = D.h('div', 'srow mtrow');
+      mtr.append(D.h('span', 'sl', 'Tests before merge'));
+      var mtsel = D.h('select');
+      mtsel.setAttribute('aria-label', 'Tests before merge for topic ' + t.name);
+      TESTS_CHOICES.forEach(function (o) { var op = D.h('option', '', o[1]); op.value = o[0]; mtsel.append(op); });
+      mtsel.value = mtd.pick;
+      var mtsave = D.h('button', '', 'Save');
+      mtsave.type = 'button';
+      mtsave.setAttribute('aria-label', 'Save tests before merge for topic ' + t.name);
+      var mtline = D.h('p', 'jnote mtline', mtd.pick === 'none' ? TESTS_NONE_LINE : '');
+      mtline.hidden = mtd.pick !== 'none';
+      var mtpaint = function () { var off = !hs.can || sendingT; mtsel.disabled = off; mtsave.disabled = off || mtd.pick === curMtT; D.setText(mtline, mtd.pick === 'none' ? TESTS_NONE_LINE : ''); mtline.hidden = mtd.pick !== 'none'; formPaint(); };
+      mtsel.addEventListener('change', function () { mtd.pick = mtsel.value; mtpaint(); });
+      if (sendingT && ts.rec && ts.rec.sending === 'Saving tests…') { mtsave.className = 'sending'; mtsave.textContent = ''; var bz8 = D.h('span', 'busy', '\u25d4'); bz8.setAttribute('aria-hidden', 'true'); mtsave.append(bz8, D.h('span', '', 'Saving tests…')); }
+      mtpaint();
+      onSave(mtsave, mtsel, function () { sendTopic(t.name, [{ type: 'set-merge-tests', topic: t.name, tests: mtd.pick }], 'Saving tests…'); });
+      mtr.append(mtsel);
+      mtr.append(mtline);
+      box.append(mtr);
       // job 74: when the topic merges, and whether it is kept tested against main while it waits
       var cm = mergeRuleOf(t);
       var mkey = cm.kind + '|' + cm.at + '|' + cm.after.join(',');
@@ -3153,7 +3533,56 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       ar.append(D.h('p', 'jnote', AUTOTEST_SENTENCE + ' ' + (at0 ? 'Leave both boxes empty and Save to turn it off.' : 'It is off until a number is saved.')));
       box.append(ar);
     });
+    // job 154: restart the controller (the runners keep going); the time it started, and what it was last restarted for
+    var r3 = row('Controller');
+    var rb = D.h('button', '', 'Restart controller');
+    rb.type = 'button';
+    rb.setAttribute('aria-label', 'Restart controller');
+    rb.disabled = !hs.can || rs.sending;
+    if (rs.sending) {
+      rb.className = 'sending';
+      rb.textContent = '';
+      var bz3 = D.h('span', 'busy', '◔');
+      bz3.setAttribute('aria-hidden', 'true');
+      rb.append(bz3, D.h('span', '', 'Restarting…'));
+    }
+    rb.addEventListener('click', function () { restartController(); });
+    r3.append(rb, D.h('span', 'sh', rs.line));
+    if (rs.words) r3.append(D.h('span', 'sm', rs.words));
+    box.append(r3);
     formPaint();
+  }
+  /** Job 154: the controller's own words: the time it started, and the last restart (who asked and why). Plain text from the data: no computer name, folder or process id is ever in it. */
+  function controllerOf(d) { return d && d.controller && typeof d.controller === 'object' ? d.controller : null; }
+  /** Job 154: where a restart is: sending (sent, and the controller has not started again yet), back (its start time changed), refused, not confirmed (2 minutes), failed. { sending, line, words, key }. */
+  function restartView(nowMs) {
+    var k = controllerOf(data);
+    var start = k && typeof k.startedAt === 'string' ? k.startedAt : '';
+    var last = k && Array.isArray(k.restarts) && k.restarts.length ? k.restarts[k.restarts.length - 1] : null;
+    var line = start ? 'The controller started at ' + clockOf(start) + (last ? '. Last restart at ' + clockOf(last.at) + ' (' + clean(last.by) + '): ' + clean(last.why) : '') : 'The controller has not said when it started.';
+    var rec = setSent.restart || null;
+    if (!rec) return { sending: false, line: line, words: '', key: line };
+    var res = (data && Array.isArray(data.results) ? data.results : []).filter(function (x) { return x && x.id === String(rec.id).slice(0, 36); })[0];
+    var words = '', sending = false;
+    if (rec.failed) words = rec.failed;
+    else if (res && !res.ok) words = 'Refused: ' + (res.why || 'no reason given');
+    else if (start && start !== rec.prevStart) words = 'Restarted: the controller started again at ' + clockOf(start) + '. The runners kept going.';
+    else if (nowMs - rec.at >= PENDING_MS) words = 'Not confirmed yet: the controller has not started again. The operator can press again.';
+    else sending = true;
+    if (!sending) {
+      if (!rec.shownAt) { rec.shownAt = nowMs; setTimeout(draw, SHOW_ANSWER_MS + 100); }
+      if (nowMs - rec.shownAt >= SHOW_ANSWER_MS) { delete setSent.restart; words = ''; }
+    }
+    return { sending: sending, line: line, words: words, key: line + '|' + (sending ? 'sending' : words) };
+  }
+  /** Job 154: the button: it asks first ("Restart the controller now? Runners keep going."), then sends `restart-controller` with the reason "Restarted from the page by the operator". An operator's restart is never limited or delayed. */
+  function restartController() {
+    if (setSent.restart && !setSent.restart.shownAt) return; // (one is on its way)
+    if (typeof confirm === 'function' && !confirm('Restart the controller now? Runners keep going.')) return;
+    var k = controllerOf(data);
+    var prev = k && typeof k.startedAt === 'string' ? k.startedAt : '';
+    setSent.restart = { want: 'setting', sending: 'Restarting…', prevStart: prev };
+    putCommand({ type: 'restart-controller', why: 'Restarted from the page by the operator' }, setSent.restart, 'The restart could not be sent: no connection, or the link is no longer valid.');
   }
   /** Job 59: the box of questions at the top. Drawn again only when the questions or a button's state change, so a half-typed answer is never lost on the page's own refresh (and what is typed is kept when it is drawn again). */
   function drawQuestions(nowMs) {
@@ -3365,7 +3794,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       e.style.transform = '';
     });
     wrap.children[0].hidden = !rows.length;
-    D.setText(wrap.children[1], rows.length ? '' : 'Nothing here.');
+    D.setText(wrap.children[1], rows.length ? '' : (data && Array.isArray(data.items) && !data.items.length ? 'Get cranking: add your first job.' : 'Nothing here.'));
     wrap.children[1].hidden = !!rows.length;
     wrap.children[2].hidden = !(tab === 'list' && total > rows.length);
     tick();
@@ -3386,16 +3815,18 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (!data || !model) return;
     var nowMs = Date.now();
     D.setText($('ctl'), ctlLine(model, nowMs, !!(live && live.isOpen())));
+    live.check(nowMs - (model.updatedAt || 0));
+    model.stalled = stalledOf(data, nowMs); // (job 683: the banner comes and goes by the clock and by the API's state, not only when new data is drawn)
     drawStalled(nowMs);
     if (dataFresh(model, nowMs) !== wasFresh) draw(); // (job 21: the cards' cranks stop when the data goes stale while the page stays open)
-    D.setText($('foot'), 'Checked ' + clockOf(new Date(nowMs).toISOString()) + ' · refreshes every ' + CHECK_EVERY / 1000 + ' s');
+    D.setText($('foot'), 'Keep it cranking' + firingWords() + ' · Checked ' + clockOf(new Date(nowMs).toISOString()) + ' · refreshes every ' + CHECK_EVERY / 1000 + ' s');
   }
   // ---- live updates (job 11): a signal from the project's Web PubSub hub means "the data changed: fetch it now". The message is never read for its contents, and the address and its token are kept in this
   // one variable only (never written to the page, the console, localStorage or a link). Polling stays as it is; with the socket open it slows to once a minute, and any failure falls back to it.
   function makeLive(d) {
     var LIVE_GAPS = [5000, 15000, 60000, 300000]; // (growing gaps between tries; the last one then repeats)
     var LIVE_MIN_FETCH = 2000; // (at most one fetch for a signal in this time)
-    var url = '', expires = 0, sock = null, isOpen = false, hidden = false, tries = 0, retryT = null, trailT = null, lastFetch = -1e12;
+    var url = '', expires = 0, sock = null, isOpen = false, hidden = false, tries = 0, retryT = null, trailT = null, lastFetch = -1e12, heardAt = 0;
     function closeSock() { var s = sock; sock = null; isOpen = false; if (s) { s.onopen = s.onmessage = s.onclose = s.onerror = null; try { s.close(); } catch (e) { /* (already closed) */ } } }
     function retry() { if (retryT !== null || hidden || !url) return; var gap = LIVE_GAPS[Math.min(tries, LIVE_GAPS.length - 1)]; tries++; retryT = d.setTimer(function () { retryT = null; connect(); }, gap); }
     function lost() { closeSock(); retry(); }
@@ -3409,8 +3840,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (sock || hidden || !url) return;
       if (expires && d.now() >= expires) { retry(); return; } // (the token ended: wait for a fresh address in the polled data)
       try { sock = d.open(url); } catch (e) { sock = null; retry(); return; }
-      sock.onopen = function () { isOpen = true; tries = 0; };
-      sock.onmessage = function (ev) { try { var m = JSON.parse(ev.data); if (m && m.type === 'message') signal(); } catch (e) { /* (not a message: ignored) */ } };
+      sock.onopen = function () { isOpen = true; tries = 0; heardAt = d.now(); };
+      sock.onmessage = function (ev) { heardAt = d.now(); try { var m = JSON.parse(ev.data); if (m && m.type === 'message') signal(); } catch (e) { /* (not a message: ignored) */ } };
       sock.onclose = lost;
       sock.onerror = lost;
     }
@@ -3422,6 +3853,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       },
       hide: function () { hidden = true; if (retryT !== null) { d.clearTimer(retryT); retryT = null; } if (trailT !== null) { d.clearTimer(trailT); trailT = null; } closeSock(); },
       show: function () { hidden = false; tries = 0; connect(); },
+      /** Job 683: a socket that is open but silent (no message and no close for 2 minutes while the data is older than that) is dropped and opened again, so polling never stays at once a minute for ever. */
+      check: function (dataAgeMs) { if (isOpen && d.now() - heardAt > 120000 && dataAgeMs > 120000) { heardAt = d.now(); tries = 0; lost(); return true; } return false; },
       isOpen: function () { return isOpen; },
       hasSocket: function () { return !!sock; }
     };
@@ -3441,7 +3874,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       return fetch(API + '/v1/projects/' + API_PROJECT + path, o);
     }
     if (!TOKEN_MODE) return go(name); // (the secret link: the key goes in the Authorization header, as in job 55)
-    return signin.token().then(go, function () { return { status: 401, ok: false, headers: { get: function () { return null; } }, json: function () { return Promise.resolve({}); } }; }); // (a signed-in link: the person's own token, never kept anywhere)
+    var fake401 = function () { return { status: 401, ok: false, headers: { get: function () { return null; } }, json: function () { return Promise.resolve({}); } }; };
+    return signin.token().then(go, fake401).then(function (r) { // (job 683: a 401 first gets a fresh token and one more try; only a second 401 counts)
+      if (r.status !== 401) return r;
+      return signin.token(true).then(go, fake401);
+    }); // (a signed-in link: the person's own token, never kept anywhere)
   }
   /** job 138: a call to the API about the person (not about this project): always the person's token, in the Authorization header and nowhere else. */
   function meCall(method, path, body, extra) {
@@ -3452,6 +3889,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (body !== undefined) { hd['Content-Type'] = 'application/json'; o.body = JSON.stringify(body); }
       return fetch(API + path, o);
     }).then(function (r) { return (r.json ? r.json() : Promise.resolve({})).catch(function () { return {}; }).then(function (j) { return { status: r.status, ok: r.ok, json: j || {} }; }); }, function () { return { status: 401, ok: false, json: {} }; });
+  }
+  /** job 174: the signed-in person's clock and date order, read once the page knows they are signed in; a failed call leaves the browser's own locale (never an error on the page). */
+  function loadFormat() {
+    if (!API_ON || !signin.available() || !signin.signedIn()) return Promise.resolve();
+    return meCall('GET', '/v1/me/format').then(function (r) { return r.ok ? r.json() : null; }, function () { return null; }).then(function (j) { if (j && j.timeFormat) TF.set(j); }, function () { /* (the browser's locale) */ });
   }
   /** job 138: registers the person (once), then finds their role on this project: 'owner', 'operator', 'viewer', or '' (not a member). */
   function findRole() {
@@ -3472,29 +3914,19 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     drawControllers();
     keysLoad();
   }
-  /** job 138: a signed-in person opened the secret link of a project that is not theirs: offer to make it theirs (the API refuses it when the project already has an owner). */
-  function offerClaim() {
+  /** A signed-in person opened a project's secret link: their role (if any) decides which keys they see. Nobody claims a project from its link (job 663): a project that is not theirs shows nothing about it. */
+  function offerRole() {
     findRole().then(function (r) {
       if (r.status !== 200) return;
-      myRole = r.role; // (a signed-in person on a secret link: their role decides which keys they see)
+      myRole = r.role;
       keysLoad();
-      if (!r.role) $('claim').hidden = false;
-    });
-  }
-  function claimIt() {
-    if (typeof confirm !== 'function' || !confirm('Make this project yours? Your account becomes its owner. This only works for a project that has no owner yet.')) return;
-    $('claimgo').disabled = true;
-    meCall('POST', '/v1/projects/' + API_PROJECT + '/claim', {}, { 'X-Crank-Page-Key': name }).then(function (r) {
-      $('claimgo').disabled = false;
-      if (r.ok) { D.setText($('claimtext'), 'This project is yours now.'); $('claimgo').hidden = true; return; }
-      if (r.status === 409) { D.setText($('claimtext'), 'This project already has an owner.'); $('claimgo').hidden = true; return; }
-      D.setText($('claimtext'), apiProblem(r.status));
     });
   }
   function apiFail(status, r) {
     apiFails++;
     var words = apiProblem(status);
-    if (status === 401) { linkDead = true; if (!gotGood) { $('lost').textContent = words + '.'; $('lost').hidden = false; $('page').hidden = true; } }
+    if (status === 401 && TOKEN_MODE) { apiWaitUntil = Date.now() + 60000; if (!gotGood) { $('lost').textContent = words + '.'; $('lost').hidden = false; $('page').hidden = true; } } // (job 683: signed in: never frozen for good; try again every minute)
+    else if (status === 401) { linkDead = true; if (!gotGood) { $('lost').textContent = words + '.'; $('lost').hidden = false; $('page').hidden = true; } }
     else if (status === 429) { var ra = Number(r && r.headers && r.headers.get && r.headers.get('Retry-After')); apiWaitUntil = Date.now() + (ra > 0 ? ra * 1000 : apiBackoff(apiFails)); }
     else apiWaitUntil = Date.now() + apiBackoff(apiFails);
     $('failed').textContent = words + (status === 401 ? '.' : '');
@@ -3534,16 +3966,28 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         .catch(function () { /* (the next poll tries again) */ });
     });
   }
+  /** Job 693: the settings list first the controllers that are active, taking over, or heard from in the last 30 days; the rest are folded under "N older controllers". Nothing is removed by this. */
+  var CTL_OLD_DAYS = 30, ctlFoldOpen = false;
+  function splitControllers(list, nowMs) {
+    var current = [], older = [];
+    list.forEach(function (c) {
+      var seen = Date.parse(c.lastSeen);
+      var recent = isFinite(seen) && nowMs - seen < CTL_OLD_DAYS * 86400000;
+      if (c.state === 'active' || c.state === 'taking-over' || recent) current.push(c); else older.push(c);
+    });
+    return { current: current, older: older };
+  }
   function drawControllers() {
     var box = $('ctlrs');
     if (!box || !API_ON) return;
     var list = Array.isArray(ctls) ? ctls : [];
-    var sig = JSON.stringify([list.map(function (c) { return [c.id, c.name, c.state, c.leaseLive, c.lastSeen, ctlSet[c.id] || null, ctlMsg[c.id] || '', !!ctlBusy[c.id]]; }), takeNote]);
+    var sig = JSON.stringify([ctlFoldOpen, list.map(function (c) { return [c.id, c.name, c.state, c.leaseLive, c.lastSeen, ctlSet[c.id] || null, ctlMsg[c.id] || '', !!ctlBusy[c.id]]; }), takeNote]);
     if (sig === ctlSig) return;
     ctlSig = sig;
     box.textContent = '';
     box.append(D.h('h3', '', 'Controllers'));
-    list.forEach(function (c) {
+    var split = splitControllers(list, Date.now());
+    var drawOne = function (c, into) {
       var blk = D.h('div', 'ctlblock');
       var r = D.h('div', 'srow');
       r.append(D.h('span', 'sl', c.name || 'Controller'));
@@ -3585,8 +4029,18 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         paint();
         blk.append(fr);
       }
-      box.append(blk);
-    });
+      into.append(blk);
+    };
+    split.current.forEach(function (c) { drawOne(c, box); });
+    if (split.older.length) {
+      var fold = D.h('div', 'ctlfold');
+      var tog = D.h('button', 'ctlfoldbtn', (ctlFoldOpen ? 'Hide ' : 'Show ') + split.older.length + (split.older.length === 1 ? ' older controller' : ' older controllers') + ' (not heard from in ' + CTL_OLD_DAYS + ' days)');
+      tog.setAttribute('aria-expanded', ctlFoldOpen ? 'true' : 'false');
+      tog.addEventListener('click', function () { ctlFoldOpen = !ctlFoldOpen; ctlSig = ''; drawControllers(); });
+      fold.append(tog);
+      if (ctlFoldOpen) split.older.forEach(function (c) { drawOne(c, fold); });
+      box.append(fold);
+    }
     box.append(D.h('div', 'cnote', takeNote));
   }
   /** Saves the fields that changed, through PUT controllers/{id}. The API checks them; its reason is shown beside the fields when it refuses. "Saved" shows in place (no pop-up). */
@@ -3831,7 +4285,6 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   if (typeof addEventListener === 'function') addEventListener('popstate', onPop);
   $('back').addEventListener('click', closeSettings);
   $('acct').addEventListener('click', accountSoon);
-  $('claimgo').addEventListener('click', claimIt);
   $('signinbtn').addEventListener('click', function () { signin.signIn(); });
   if (TOKEN_MODE) {
     signin.init().then(function (ok) {
@@ -3839,12 +4292,12 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       return findRole().then(function (r) {
         if (r.status === 401) { $('signintext').textContent = apiProblem(401); $('signinbox').hidden = false; return; }
         if (!r.role) { $('lost').textContent = r.status === 200 ? 'This project is not one of yours.' : apiProblem(r.status); $('lost').hidden = false; return; }
-        applyRole(r.role); tokenReady = true; load();
+        applyRole(r.role); tokenReady = true; loadFormat().then(function () { load(); });
       });
     }, function () { $('signintext').textContent = "Sign-in didn't finish. Try again."; $('signinbox').hidden = false; });
   } else {
     load();
-    if (API_ON && signin.available()) signin.init().then(function (ok) { if (ok) offerClaim(); }, function () { /* (the secret link works without it) */ });
+    if (API_ON && signin.available()) signin.init().then(function (ok) { if (ok) { offerRole(); loadFormat().then(function () { load(); }); } }, function () { /* (the secret link works without it) */ });
   }
   var pollTick = 0;
   setInterval(function () { if (live.isOpen() && ++pollTick % 6 !== 0) return; load(); }, CHECK_EVERY); // (with the socket open, a poll once a minute only)
