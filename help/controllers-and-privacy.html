@@ -55,8 +55,8 @@ code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88e
 <p>Runners never use the network to talk to the API or to their controller. They talk only through files on your computer (see <a href="runners.html#how-a-runner-and-its-controller-keep-in-touch">Runners</a>). <em>Why:</em> a runner can't leak anything or be reached from outside, and it keeps working the same way whether you're online or not.</p>
 <p><em>Source: CB-158.</em></p>
 <h2 id="the-status-pages-link">The status page's link</h2>
-<p>Until sign-in arrives, your project's status page link has a secret part after the <code>#</code>. That part is sent only in a request header, never in an address, a log or anything others can see. Treat the link like a password: anyone with it can see and steer your queue.</p>
-<p><em>Source: CB-39, CB-55.</em></p>
+<p>Your project's status page is at <code>https://crankbuild.com/project/&lt;id&gt;/</code>. There is no secret in that address: the page opens only for people who are signed in and are members of the project, and your sign-in goes only in a request header, never in an address, a log or anything others can see. (Older links with a secret part after the <code>#</code> no longer work.)</p>
+<p><em>Source: CB-39, CB-55, CB-466.</em></p>
 <h2 id="accounts">Accounts</h2>
 <ol><li><strong>No passwords, ever.</strong> Sign in with an emailed one-time code, Google or Microsoft. GitHub later.</li><li>Personal details (email, name) are stored encrypted with a key of your own. <strong>When you ask to be forgotten, that key is thrown away</strong>, so your details can never be read again. Forgetting is complete within 7 days, when the last backup of the keys expires.</li></ol>
 <p><em>Source: CB-135, CB-136, CB-137, CB-138.</em></p>

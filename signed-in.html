@@ -30,6 +30,12 @@ main{padding:16px 0 48px}
 .danger-zone{background:var(--surface);border:1px solid #8a3a33;border-radius:14px;padding:14px 16px;margin:32px 0 0}
 .danger-zone h2{margin:0 0 6px;font-size:18px;font-weight:700;color:#ff8a7a}
 .danger-zone p{margin:0 0 12px}
+.handover{margin:0 0 14px;padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+.handover h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.handover .proj{padding:8px 0;border-top:1px solid var(--border)}
+.handover .proj b{overflow-wrap:anywhere}
+.handover .row{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 0}
+.handover select{flex:1;min-width:200px;min-height:44px;padding:6px 10px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;font-size:16px}
 .btn:disabled{color:var(--muted);border-style:dashed}
 .card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:0 0 12px}
 .card.needs{border-color:var(--amber);box-shadow:inset 3px 0 0 var(--amber)}
@@ -44,10 +50,17 @@ main{padding:16px 0 48px}
 .cnt.needs b{color:var(--amber);font-weight:800}
 .cnt.needs span{color:var(--amber);font-weight:700}
 .muted{color:var(--muted);font-size:13px}
-.alerts{margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
-.alerts h3{margin:0 0 4px;font-size:14px;font-weight:600}
-.alerts label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
-.alerts input{width:22px;height:22px;accent-color:var(--accent)}
+.alerts{margin-top:10px;border-top:1px solid var(--border);padding-top:8px;display:flex;align-items:center;gap:10px}
+.alerts .line{flex:1;min-width:0;font-size:14px;overflow-wrap:anywhere}
+.cog{flex:none;width:44px;height:44px;padding:0;font-size:22px;line-height:1}
+.backdrop{position:fixed;inset:0;background:rgba(10,9,20,.72);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.dialog{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:16px;width:100%;max-width:440px;max-height:90vh;overflow:auto}
+.dialog h2{margin:0 0 6px;font-size:18px;font-weight:700;overflow-wrap:anywhere}
+.dialog label{display:flex;align-items:center;gap:10px;min-height:44px;font-size:15px}
+.dialog input{width:22px;height:22px;accent-color:var(--accent)}
+.dialog .say{min-height:20px;margin:6px 0;font-size:14px;color:var(--amber)}
+.dialog .say:empty{display:none}
+.dialog .row{display:flex;justify-content:flex-end;margin-top:8px}
 .acct{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:0 0 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .acct .who{flex:1;min-width:180px;overflow-wrap:anywhere}
 #msg{min-height:20px;margin:8px 0;font-size:14px;color:var(--amber)}
@@ -63,6 +76,16 @@ main{padding:16px 0 48px}
 .opt small{display:block;color:var(--muted);font-weight:400;font-size:12px}
 #toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(92vw,520px);padding:10px 14px;background:var(--surface);color:var(--text);border:1px solid var(--accent);border-radius:10px;font-size:14px;z-index:5}
 #toast:empty{display:none}
+.create{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:0 0 16px}
+.create h2{margin:0 0 4px;font-size:18px;font-weight:700}
+.create .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.create input{flex:1;min-width:200px;min-height:44px;padding:6px 12px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;font-size:16px}
+.invites{margin-top:10px;border-top:1px solid var(--border);padding-top:8px}
+.invites h3{margin:0 0 4px;font-size:14px;font-weight:600}
+.invites .row{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.invites input[type=email]{flex:1;min-width:200px;min-height:44px;padding:6px 12px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;font-size:16px}
+.invites .pend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:44px;font-size:14px}
+.invites .pend span{flex:1;min-width:160px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -74,10 +97,12 @@ main{padding:16px 0 48px}
 <div class="acct" id="acct"><div class="who"><span class="muted">Signed in as</span> <strong id="email"></strong></div><button type="button" class="btn" id="signout">Sign out</button></div>
 <div class="fmt" id="fmt"><h2>Date and time</h2><h3 id="clockh">Clock</h3><div class="opts" id="clockopts" role="group" aria-labelledby="clockh"></div><h3 id="orderh">Date order</h3><div class="opts" id="orderopts" role="group" aria-labelledby="orderh"></div><div class="muted" id="fmtnow"></div></div>
 <div id="projects"></div>
-<div id="empty" hidden><p class="muted" id="emptytext">You have no projects yet.</p><!-- Job 663: the place for "Create a project" (job 664) and for invitations (job 665). Nothing is built here yet. --><div id="emptyactions"></div></div>
-<section class="danger-zone" id="danger" aria-labelledby="dangerh"><h2 id="dangerh">Delete your account</h2><p class="muted">Sign out above only ends your session in this browser. Deleting your account is permanent.</p><button type="button" class="btn danger" id="forget">Permanently delete my account</button></section>
+<div id="empty" hidden><p class="muted" id="emptytext">You have no projects yet.</p><!-- Job 663 left this place; job 664 put "Create a project" below, shown always. Invitations are job 665. --><div id="emptyactions"></div></div>
+<section class="create" id="create" aria-labelledby="createh"><h2 id="createh">Create a project</h2><p class="muted">A project is one place for your jobs. You become its owner.</p><form id="createform"><label for="createname" class="muted">Project name (one line, at most 60 characters)</label><div class="row"><input type="text" id="createname" maxlength="60" autocomplete="off" required><button type="submit" class="btn main" id="createbtn">Create a project</button></div></form></section>
+<section class="danger-zone" id="danger" aria-labelledby="dangerh"><h2 id="dangerh">Delete your account</h2><p class="muted">Sign out above only ends your session in this browser. Deleting your account is permanent.</p><div class="handover" id="handover" hidden></div><button type="button" class="btn danger" id="forget">Permanently delete my account</button></section>
 </section>
 </main>
+<div id="dlg"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="/vendor/msal-browser.min.js"></script>
 <script>
@@ -88,6 +113,7 @@ main{padding:16px 0 48px}
   // the alert kinds a person may choose (the same list, in the same order, as api/src/alert-kinds.js: scripts/test-dashboard-page.js checks it)
   var KINDS = [['needs-you', 'Needs operator'], ['built', 'Job built'], ['merged', 'Job merged'], ['failed', 'Job failed or blocked'], ['usage-limit', 'Usage limit hold'], ['merge-failed', 'Merge failed']];
   var FORGET_ASK1 = 'This permanently deletes your account. You will lose all access to your projects, their jobs and everything in them, and it cannot be undone. Crank deletes your email and the key that reads what you wrote, and takes you out of every project. Your name will show as "Former user" in old records. To leave this browser only, use Sign out.';
+  var ORPHAN_WORDS = 'These projects will be orphaned: no one will own them';
   var FORGET_ASK2 = 'Really delete your account for good? There is no way back.';
 
   // Sign-in for the website's pages (job 138). ONE small piece of browser code, used by the dashboard page and by the project page: scripts/status-page.js puts this file's text into
@@ -230,6 +256,18 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       .sort(function (a, b) { return (b.p.needsOperator > 0 ? 1 : 0) - (a.p.needsOperator > 0 ? 1 : 0) || a.i - b.i; })
       .map(function (x) { return x.p; });
   }
+  // job 660: the states a project's jobs are counted in, Needs operator first, then the order of the status page (the same words)
+  var STATE_WORDS = [['needs-operator', 'Needs operator'], ['building', 'Building'], ['queued', 'Queued'], ['waiting', 'Waiting'], ['paused', 'On hold'], ['built', 'Built'], ['merged', 'Merged'], ['cancelled', 'Cancelled']];
+  /** The counts to show for a project: [state, word, number] for each state that has jobs (a state with none is left out). An older API gave only building, needsOperator and queued. */
+  function stateCounts(p) {
+    var st = p && p.states && typeof p.states === 'object' ? p.states : { building: p && p.building, 'needs-operator': p && p.needsOperator, queued: p && p.queued };
+    return STATE_WORDS.map(function (w) { return [w[0], w[1], Number(st[w[0]]) || 0]; }).filter(function (c) { return c[2] > 0; });
+  }
+  /** job 669: the read-only line of a project's chosen alerts, in the order of the list: "Alerts: Needs operator, Merged" or "Alerts: None". */
+  function alertsLine(kinds) {
+    var words = KINDS.filter(function (k) { return Array.isArray(kinds) && kinds.indexOf(k[0]) >= 0; }).map(function (k) { return k[1]; });
+    return 'Alerts: ' + (words.length ? words.join(', ') : 'None');
+  }
   function apiProblem(status) {
     if (status === 401) return 'Your sign-in has ended. Sign in again.';
     if (status === 403) return 'That is not allowed for your account.';
@@ -239,7 +277,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   }
 
   if (typeof __crankExports === 'object' && __crankExports) {
-    __crankExports.heardText = heardText; __crankExports.sortProjects = sortProjects; __crankExports.KINDS = KINDS; __crankExports.apiProblem = apiProblem; __crankExports.makeSignIn = makeSignIn;
+    __crankExports.heardText = heardText; __crankExports.sortProjects = sortProjects; __crankExports.KINDS = KINDS; __crankExports.alertsLine = alertsLine; __crankExports.stateCounts = stateCounts; __crankExports.STATE_WORDS = STATE_WORDS; __crankExports.apiProblem = apiProblem; __crankExports.makeSignIn = makeSignIn;
     return;
   }
 
@@ -249,7 +287,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   var cfg = null;
   try { cfg = SIGNIN_TEXT ? JSON.parse(SIGNIN_TEXT) : null; } catch (e) { cfg = null; }
   var signin = makeSignIn({ msal: typeof msal === 'undefined' ? null : msal, cfg: cfg, origin: (typeof location === 'object' && location.origin) || '' });
-  var rows = [], chosen = {}, timer = null;
+  var rows = [], chosen = {}, versions = {}, pending = {}, timer = null, cogs = {}, dlgState = null, liveSock = null, liveTimer = null, liveTries = 0, liveOn = false;
 
   function say(words) { $('msg').textContent = words || ''; }
   function showOut(words) {
@@ -277,26 +315,78 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var card = h('div', 'card' + (needs ? ' needs' : ''));
     var title = h('h2');
     var a = h('a', '', p.name || p.projectId);
-    a.setAttribute('href', '/project/' + encodeURIComponent(p.projectId) + '/#p=' + encodeURIComponent(p.projectId));
+    a.setAttribute('href', '/project/' + encodeURIComponent(p.projectId) + '/');
     title.append(a, h('span', 'role', p.role || ''));
     card.append(title);
     var counts = h('div', 'counts');
-    [['Building', p.building, p.building > 0 ? 'on' : ''], ['Needs operator', p.needsOperator, needs ? 'needs' : ''], ['Queued', p.queued, '']].forEach(function (c) {
-      var d = h('div', 'cnt ' + c[2]); d.append(h('b', '', String(c[1] || 0)), h('span', '', c[0])); counts.append(d);
+    var shown = stateCounts(p);
+    shown.forEach(function (c) {
+      var d = h('div', 'cnt ' + (c[0] === 'needs-operator' ? 'needs' : c[0] === 'building' ? 'on' : '')); d.append(h('b', '', String(c[2])), h('span', '', c[1])); counts.append(d);
     });
+    if (!shown.length) counts.append(h('span', 'muted', 'No jobs yet'));
     card.append(counts, h('div', 'muted', 'Last heard ' + heardText(p.lastHeard, Date.now())));
     var box = h('div', 'alerts');
-    box.append(h('h3', '', 'Alerts'));
-    var inputs = {};
-    KINDS.forEach(function (k) {
-      var lab = h('label'); var inp = h('input'); inp.setAttribute('type', 'checkbox'); inp.checked = !!(chosen[p.projectId] && chosen[p.projectId].indexOf(k[0]) >= 0);
-      inp.setAttribute('aria-label', k[1] + ' alerts for ' + (p.name || p.projectId)); inputs[k[0]] = inp;
-      inp.addEventListener('change', function () { saveAlerts(p.projectId, inputs, k[0]); });
-      lab.append(inp, h('span', '', k[1])); box.append(lab);
-    });
-    box.append(h('div', 'muted', "Alerts go to the Crank app on each phone you're signed in on."));
+    var line = h('div', 'line', alertsLine(chosen[p.projectId]));
+    var cog = h('button', 'btn cog', '\u2699\uFE0E'); cog.setAttribute('type', 'button');
+    cog.setAttribute('aria-label', 'Alert settings for ' + (p.name || p.projectId));
+    cog.setAttribute('aria-haspopup', 'dialog');
+    cog.addEventListener('click', function () { openAlerts(p, cog); });
+    cogs[p.projectId] = cog;
+    box.append(line, cog);
     card.append(box);
+    if (p.role === 'owner') card.append(drawInvites(p));
     return card;
+  }
+  // job 665: Invite someone (an owner types an email; the API sends the one email; pending invites show with Cancel)
+  function drawInvites(p) {
+    var box = h('div', 'invites');
+    box.append(h('h3', '', 'Invite someone'));
+    var form = h('form'); form.setAttribute('data-project', p.projectId);
+    var row = h('div', 'row');
+    var inp = h('input'); inp.setAttribute('type', 'email'); inp.setAttribute('maxlength', '254'); inp.setAttribute('autocomplete', 'off'); inp.setAttribute('placeholder', 'name@example.com');
+    inp.setAttribute('aria-label', 'Email address to invite to ' + (p.name || p.projectId));
+    var btn = h('button', 'btn main', 'Send invite'); btn.setAttribute('type', 'submit');
+    row.append(inp, btn); form.append(row);
+    form.addEventListener('submit', function (ev) { ev.preventDefault(); sendInvite(p, inp, btn); });
+    box.append(form, h('div', 'muted', 'They get one email with a link that works once for 14 days. They join as a member (not an owner).'));
+    (pending[p.projectId] || []).forEach(function (i) {
+      var line = h('div', 'pend');
+      var cancel = h('button', 'btn', 'Cancel'); cancel.setAttribute('type', 'button');
+      cancel.setAttribute('aria-label', 'Cancel the invite to ' + i.to);
+      cancel.addEventListener('click', function () { cancelInvite(p, i, cancel); });
+      line.append(h('span', '', 'Waiting: ' + i.to + ' (until ' + TF.dateTime(Date.parse(i.expiresAt)) + ')'), cancel);
+      box.append(line);
+    });
+    return box;
+  }
+  /** The API's own plain reason for an invite it refuses (a bad address, already a member, the daily limit); anything else gets the usual line. */
+  function inviteWords(r) {
+    if (r.json && r.json.reason) return String(r.json.reason) + '.';
+    if (r.status === 400 && r.json && r.json.error) return String(r.json.error) + '.';
+    if (r.status === 403) return 'Only an owner can invite people.';
+    return failWords(r);
+  }
+  function loadInvites(p) {
+    if (p.role !== 'owner') return Promise.resolve();
+    return call('GET', '/v1/projects/' + encodeURIComponent(p.projectId) + '/invites').then(function (r) { if (r.ok && Array.isArray(r.json.invites)) pending[p.projectId] = r.json.invites; });
+  }
+  function sendInvite(p, inp, btn) {
+    var email = String(inp.value || '').trim();
+    if (!email) { say('Type the email address to invite.'); return; }
+    btn.disabled = true;
+    call('POST', '/v1/projects/' + encodeURIComponent(p.projectId) + '/invites', { email: email }).then(function (r) {
+      btn.disabled = false;
+      if (r.ok) { inp.value = ''; say(''); toast('Invite sent.'); return loadInvites(p).then(draw); }
+      say(inviteWords(r));
+    });
+  }
+  function cancelInvite(p, i, btn) {
+    btn.disabled = true;
+    call('DELETE', '/v1/projects/' + encodeURIComponent(p.projectId) + '/invites/' + encodeURIComponent(i.ref)).then(function (r) {
+      btn.disabled = false;
+      if (r.ok) { toast('Invite cancelled.'); return loadInvites(p).then(draw); }
+      say(r.status === 404 ? 'That invite is already gone.' : inviteWords(r));
+    });
   }
   // ---------- job 174: Date and time (the clock and the date order, kept for the person and used by every page of the website) ----------
   var format = { timeFormat: 'auto', dateOrder: 'auto' }, toastTimer = null;
@@ -343,18 +433,120 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function draw() {
     var box = $('projects');
     box.textContent = '';
+    cogs = {};
     sortProjects(rows).forEach(function (p) { box.append(drawProject(p)); });
     $('empty').hidden = rows.length > 0;
   }
-  function saveAlerts(project, inputs, which) {
-    var kinds = KINDS.map(function (k) { return k[0]; }).filter(function (id) { return inputs[id].checked; });
-    var before = chosen[project] || [];
-    Object.keys(inputs).forEach(function (id) { inputs[id].disabled = true; });
-    call('PUT', '/v1/me/projects/' + encodeURIComponent(project) + '/alerts', { kinds: kinds }).then(function (r) {
-      Object.keys(inputs).forEach(function (id) { inputs[id].disabled = false; });
-      if (r.ok) { chosen[project] = kinds; say(''); return; }
-      inputs[which].checked = before.indexOf(which) >= 0; // (the switch goes back: the choice was not saved)
-      say(failWords(r));
+  // ---------- job 669: the alert settings dialog of one project (the dashboard itself only reads the choices) ----------
+  function focusOf(e) { if (e && typeof e.focus === 'function') e.focus(); }
+  function openAlerts(p, cog) {
+    if (dlgState) closeAlerts();
+    var name = p.name || p.projectId;
+    var back = h('div', 'backdrop'), dlg = h('div', 'dialog');
+    dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'alertsh');
+    var title = h('h2', '', 'Alerts for ' + name); title.setAttribute('id', 'alertsh');
+    var say2 = h('div', 'say'); say2.setAttribute('role', 'status'); say2.setAttribute('aria-live', 'polite');
+    var st = { project: p.projectId, name: name, cog: cog, inputs: {}, say: say2, saving: false, dirty: false, back: back };
+    dlg.append(title, h('div', 'muted', "These are your alerts for this project, on every phone you're signed in on."));
+    KINDS.forEach(function (k) {
+      var lab = h('label'), inp = h('input'); inp.setAttribute('type', 'checkbox');
+      inp.setAttribute('aria-label', k[1] + ' alerts for ' + name);
+      inp.addEventListener('change', function () { saveAlerts(st); });
+      st.inputs[k[0]] = inp; lab.append(inp, h('span', '', k[1])); dlg.append(lab);
+    });
+    var close = h('button', 'btn main', 'Done'); close.setAttribute('type', 'button'); close.addEventListener('click', closeAlerts);
+    var row = h('div', 'row'); row.append(close);
+    dlg.append(say2, row); back.append(dlg);
+    st.first = st.inputs[KINDS[0][0]]; st.last = close;
+    dlg.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') { if (ev.preventDefault) ev.preventDefault(); closeAlerts(); return; }
+      if (ev.key === 'Tab') {
+        if (ev.shiftKey && ev.target === st.first) { if (ev.preventDefault) ev.preventDefault(); focusOf(st.last); }
+        else if (!ev.shiftKey && ev.target === st.last) { if (ev.preventDefault) ev.preventDefault(); focusOf(st.first); }
+      }
+    });
+    back.addEventListener('click', function (ev) { if (ev.target === back) closeAlerts(); });
+    dlgState = st; showChoices(st);
+    $('dlg').append(back); focusOf(st.first);
+  }
+  function closeAlerts() {
+    var st = dlgState; if (!st) return;
+    dlgState = null; $('dlg').textContent = '';
+    draw(); // (the read-only line shows what was chosen)
+    focusOf(cogs[st.project] || st.cog);
+  }
+  /** The switches show the confirmed choices of the dialog's project. */
+  function showChoices(st) {
+    var now = chosen[st.project] || [];
+    KINDS.forEach(function (k) { st.inputs[k[0]].checked = now.indexOf(k[0]) >= 0; });
+  }
+  /** A switch changed: save everything now showing, in the background. One save is on its way at a time; a change made meanwhile is sent right after (so a quick second change is never lost). */
+  function saveAlerts(st) {
+    if (st.saving) { st.dirty = true; return; }
+    var kinds = KINDS.map(function (k) { return k[0]; }).filter(function (id) { return st.inputs[id].checked; });
+    st.saving = true; st.dirty = false;
+    var body = { kinds: kinds };
+    if (versions[st.project] !== undefined) body.version = versions[st.project];
+    call('PUT', '/v1/me/projects/' + encodeURIComponent(st.project) + '/alerts', body).then(function (r) {
+      st.saving = false;
+      if (r.ok) {
+        var got = r.json && Array.isArray(r.json.kinds) ? r.json.kinds : kinds;
+        var v = r.json ? Number(r.json.version) : 0;
+        if (!(v > 0 && v < (versions[st.project] || 0))) { chosen[st.project] = got; if (v > 0) versions[st.project] = v; }
+        if (dlgState === st) st.say.textContent = '';
+        if (st.dirty && dlgState === st) saveAlerts(st); else if (dlgState === st) showChoices(st);
+        return;
+      }
+      if (st.dirty && dlgState === st) { saveAlerts(st); return; } // (the later change holds this one too: try that)
+      st.dirty = false;
+      if (dlgState === st) { showChoices(st); st.say.textContent = 'That change was not saved, so the switch is back. ' + failWords(r); }
+    });
+  }
+  /** One person's alert choices from the API or from a live event: the newest version wins, an older one is ignored. */
+  function applyAlerts(project, kinds, version) {
+    var v = Number(version) || 0;
+    if (!Array.isArray(kinds) || v <= (versions[project] === undefined ? -1 : versions[project])) return false;
+    versions[project] = v; chosen[project] = kinds.filter(function (k) { return typeof k === 'string'; });
+    if (dlgState && dlgState.project === project && !dlgState.saving && !dlgState.dirty) showChoices(dlgState);
+    draw();
+    return true;
+  }
+  // live: the person's own listen-only address (Web PubSub). Nothing here polls; a closed socket is opened again after a growing gap, and the current choices come with the new address.
+  var LIVE_GAPS = [5000, 15000, 60000, 300000];
+  function liveStop() { liveOn = false; if (liveTimer !== null) { clearTimeout(liveTimer); liveTimer = null; } var s = liveSock; liveSock = null; if (s) { s.onopen = s.onmessage = s.onclose = s.onerror = null; try { s.close(); } catch (e) { /* (already closed) */ } } }
+  function liveRetry() { if (!liveOn || liveTimer !== null) return; var gap = LIVE_GAPS[Math.min(liveTries, LIVE_GAPS.length - 1)]; liveTries++; liveTimer = setTimeout(function () { liveTimer = null; liveStart(); }, gap); }
+  function liveLost() { var s = liveSock; liveSock = null; if (s) { s.onopen = s.onmessage = s.onclose = s.onerror = null; try { s.close(); } catch (e) { /* (already closed) */ } } liveRetry(); }
+  function liveStart() {
+    if (typeof WebSocket !== 'function' || liveSock) return;
+    liveOn = true;
+    call('GET', '/v1/me/live').then(function (r) {
+      if (!liveOn || liveSock) return;
+      if (!r.ok || !r.json || typeof r.json.url !== 'string' || !/^wss:\/\//.test(r.json.url)) { if (r.status !== 404 && r.status !== 503) liveRetry(); return; }
+      (Array.isArray(r.json.alerts) ? r.json.alerts : []).forEach(function (a) { if (a && typeof a.project === 'string') applyAlerts(a.project, a.kinds, a.version); });
+      var sock;
+      try { sock = new WebSocket(r.json.url, 'json.webpubsub.azure.v1'); } catch (e) { liveRetry(); return; }
+      liveSock = sock;
+      sock.onopen = function () { liveTries = 0; };
+      sock.onmessage = function (ev) {
+        var m; try { m = JSON.parse(ev.data); } catch (e) { return; }
+        var d = m && m.type === 'message' ? m.data : m;
+        if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
+        if (d && d.type === 'alerts' && typeof d.project === 'string') applyAlerts(d.project, d.kinds, d.version);
+      };
+      sock.onclose = liveLost; sock.onerror = liveLost;
+    });
+  }
+  // job 664: Create a project (the person becomes its owner; it then shows in the list and links to /project/{id}/)
+  function createProject(ev) {
+    ev.preventDefault();
+    var name = $('createname').value.replace(/\s+/g, ' ').trim();
+    if (!name) { say('Give the project a name.'); return; }
+    $('createbtn').disabled = true;
+    call('POST', '/v1/projects', { name: name }).then(function (r) {
+      $('createbtn').disabled = false;
+      if (r.ok) { $('createname').value = ''; toast('Created: ' + name + '.'); return load(); }
+      // the API's own plain words for a name it refuses or the limit; anything else gets the usual line
+      say((r.status === 400 || r.status === 409) && r.json && (r.json.reason || r.json.error) ? String(r.json.reason || r.json.error) + '.' : failWords(r));
     });
   }
   function load() {
@@ -364,8 +556,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var list = Array.isArray(r.json.projects) ? r.json.projects : [];
       return Promise.all(list.map(function (p) {
         if (chosen[p.projectId]) return null;
-        return call('GET', '/v1/me/projects/' + encodeURIComponent(p.projectId) + '/alerts').then(function (a) { chosen[p.projectId] = a.ok && Array.isArray(a.json.kinds) ? a.json.kinds : []; });
-      })).then(function () { rows = list; say(''); draw(); });
+        return call('GET', '/v1/me/projects/' + encodeURIComponent(p.projectId) + '/alerts').then(function (a) { chosen[p.projectId] = a.ok && Array.isArray(a.json.kinds) ? a.json.kinds : []; if (a.ok && a.json.version !== undefined) versions[p.projectId] = Number(a.json.version) || 0; });
+      })).then(function () { return Promise.all(list.map(loadInvites)); }).then(function () { rows = list; say(''); draw(); });
     });
   }
   function start() {
@@ -376,23 +568,97 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     }).then(function (r) {
       if (!r) return null;
       if (r.ok) $('email').textContent = String(r.json.email || '');
-      return loadFormat().then(function () { return load(); });
+      return loadFormat().then(function () { return load(); }).then(function () { liveStart(); });
     }).then(function () { if (!timer) timer = setInterval(function () { if (!document.hidden) load(); }, CHECK_EVERY); });
   }
+  // job 662: before the delete, each project the person is the only owner of is handed to another member, or named as one that will be orphaned
+  var handover = null;
+  function projectName(p) { return p.name || p.projectId; }
+  function memberWords(m) { return (m.name || 'A member') + ' (' + m.role + ')'; }
+  function closeHandover() { handover = null; drawHandover(); }
+  function drawHandover() {
+    var box = $('handover');
+    box.textContent = '';
+    box.hidden = !(handover && handover.length);
+    if (box.hidden) return;
+    box.append(h('h3', '', 'You are the only owner of ' + (handover.length === 1 ? 'this project' : 'these projects')));
+    box.append(h('div', 'muted', 'Hand each one to another member, who becomes its owner. What you do not hand over will have no owner after you go.'));
+    handover.forEach(function (p) {
+      var line = h('div', 'proj');
+      line.append(h('b', '', projectName(p)));
+      var others = Array.isArray(p.members) ? p.members : [];
+      if (!others.length) { line.append(h('div', 'muted', 'No one else is a member, so it will be orphaned: no one will own it. Invite someone to it first if you want to hand it over.')); box.append(line); return; }
+      var row = h('div', 'row');
+      var sel = h('select'); sel.setAttribute('aria-label', 'Who to hand ' + projectName(p) + ' to');
+      others.forEach(function (m) { var o = h('option', '', memberWords(m)); o.setAttribute('value', m.userId); sel.append(o); });
+      sel.value = others[0].userId;
+      var go = h('button', 'btn main', 'Hand over'); go.setAttribute('type', 'button');
+      go.setAttribute('aria-label', 'Hand ' + projectName(p) + ' to the member chosen');
+      go.addEventListener('click', function () { handOver(p, sel.value, go); });
+      row.append(sel, go); line.append(row);
+      box.append(line);
+    });
+    var end = h('div', 'row');
+    var on = h('button', 'btn danger', 'Continue to delete'); on.setAttribute('type', 'button'); on.setAttribute('id', 'handovergo');
+    on.addEventListener('click', function () { askAndDelete(handover); });
+    var off = h('button', 'btn', 'Cancel'); off.setAttribute('type', 'button');
+    off.addEventListener('click', closeHandover);
+    end.append(on, off); box.append(end);
+  }
+  function handOver(p, userId, btn) {
+    btn.disabled = true;
+    call('POST', '/v1/projects/' + encodeURIComponent(p.projectId) + '/owner', { userId: userId }).then(function (r) {
+      btn.disabled = false;
+      if (!r.ok) { say(r.json && r.json.reason ? String(r.json.reason) + '.' : failWords(r)); return; }
+      say(''); toast(projectName(p) + ' is handed over.');
+      return loadHandover(true);
+    });
+  }
+  /** The projects the person solely owns; null when the call could not be made (the API still refuses the delete itself). */
+  function loadHandover(afterHandOver) {
+    return call('GET', '/v1/me/handover').then(function (r) {
+      var list = r.ok && Array.isArray(r.json.projects) ? r.json.projects : null;
+      handover = list && list.length ? list : null;
+      drawHandover();
+      if (afterHandOver && list && !list.length) say('Nothing is left to hand over. Press "Permanently delete my account" when you are ready.');
+      return list;
+    });
+  }
   function forgetMe() {
-    if (typeof confirm !== 'function' || !confirm(FORGET_ASK1)) return;
+    $('forget').disabled = true;
+    loadHandover(false).then(function (list) {
+      $('forget').disabled = false;
+      if (list && list.length) { say('Hand over what you can first, then continue.'); return; }
+      askAndDelete([]);
+    });
+  }
+  function askAndDelete(orphans) {
+    var words = FORGET_ASK1;
+    if (orphans.length) words += ' ' + ORPHAN_WORDS + ': ' + orphans.map(projectName).join(', ') + '.';
+    if (typeof confirm !== 'function' || !confirm(words)) return;
     if (!confirm(FORGET_ASK2)) return;
     $('forget').disabled = true;
-    call('DELETE', '/v1/me', { confirm: 'forget me' }).then(function (r) {
+    var body = { confirm: 'forget me' };
+    if (orphans.length) body.orphan = orphans.map(function (p) { return p.projectId; });
+    call('DELETE', '/v1/me', body).then(function (r) {
       $('forget').disabled = false;
-      if (r.ok) { rows = []; chosen = {}; signin.signOut(); showOut('Your account has been deleted. Your email and the key to what you wrote are gone.'); return; }
+      if (r.ok) { liveStop(); dlgState = null; $('dlg').textContent = ''; rows = []; chosen = {}; versions = {}; handover = null; drawHandover(); signin.signOut(); showOut('Your account has been deleted. Your email and the key to what you wrote are gone.'); return; }
+      if (r.status === 409 && r.json && r.json.error === 'sole-owner') { var why = r.json.reason ? 'Not yet: ' + r.json.reason + '.' : failWords(r); loadHandover(false).then(function (list) { say(list && list.length ? 'A project you own has changed: look at the list and try again.' : why); }); return; }
       say(r.status === 409 && r.json && r.json.reason ? 'Not yet: ' + r.json.reason + '.' : failWords(r));
     });
   }
   $('signin').addEventListener('click', function () { signin.signIn(); });
-  $('signout').addEventListener('click', function () { rows = []; chosen = {}; $('email').textContent = ''; showOut('You have signed out.'); signin.signOut(); });
+  $('signout').addEventListener('click', function () { liveStop(); dlgState = null; $('dlg').textContent = ''; rows = []; chosen = {}; versions = {}; $('email').textContent = ''; showOut('You have signed out.'); signin.signOut(); });
   $('forget').addEventListener('click', forgetMe);
-  signin.init().then(function (ok) { if (ok) start(); else showOut(); }, function () { showOut("Sign-in didn't finish. Try again."); });
+  $('createform').addEventListener('submit', createProject);
+  // job 466: a project page that found nobody signed in sent the visitor here and remembered its address (only the path, in this tab's session storage): once signed in, they go back to it.
+  function goBack() {
+    var back = '';
+    try { back = String(sessionStorage.getItem('crank-return') || ''); sessionStorage.removeItem('crank-return'); } catch (e) { back = ''; }
+    if ((/^\/project\/[a-z0-9][a-z0-9-]{0,39}\/(?:(?:job\/[0-9]{1,6}|merge\/[0-9]{1,9})\/?)?$/.test(back) || /^\/invite\/[A-Za-z0-9_-]{32,64}\/?$/.test(back)) && typeof location === 'object' && location.replace) { location.replace(back); return true; }
+    return false;
+  }
+  signin.init().then(function (ok) { if (ok && goBack()) return; if (ok) start(); else showOut(); }, function () { showOut("Sign-in didn't finish. Try again."); });
 })();
 </script>
 </body>
