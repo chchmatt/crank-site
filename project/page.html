@@ -46,6 +46,15 @@ header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .grip[hidden]{display:inline-block;visibility:hidden;pointer-events:none}
 .grip:hover,.grip:focus-visible,.cgrip:hover{color:var(--accent)}
 td.num{white-space:nowrap}
+/* job 685: a merge row is a thin row attached to the job above it; its gripper shows on hover or focus (and always on a touch screen, where it is a press and hold) */
+tr.mrg td{padding:2px 8px;font-size:12px;color:var(--muted);border-top:1px dashed var(--border);background:transparent}
+tr.mrg .mgl{display:flex;align-items:center;flex-wrap:wrap;gap:2px 10px;min-height:28px}
+tr.mrg .grip{min-height:28px;width:24px;margin:0;font-size:13px;opacity:0}
+tr.mrg:hover .grip,tr.mrg .grip:focus-visible{opacity:1}
+@media (hover:none){tr.mrg .grip{opacity:1;min-height:44px}}
+tr.mrg .mlv{font-weight:600;color:var(--text)}
+tr.mrg.mtimed .mlv::before{content:"\23F0\00a0"}
+tr.mrg.dragging td{background:var(--warm)}
 .lk{font-size:12px;color:var(--muted);margin-top:2px}
 .lk .lkl{line-height:1.5}
 .joblink{background:none;border:0;padding:0 1px;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
@@ -113,6 +122,7 @@ td.issue{overflow-wrap:anywhere}
 .tw{overflow-wrap:anywhere}
 .code{display:inline-block;margin:2px 0 0 6px;padding:0 6px;border-radius:6px;border:1px solid var(--border);font-family:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:12px;color:var(--text);text-decoration:none}
 a.code{text-decoration:underline}
+.cids{display:flex;flex-wrap:wrap;gap:2px 0;margin-top:2px}.cids .code{margin:2px 6px 0 0}.mtag{font-weight:400}
 .mc0{background:hsla(210,70%,50%,.22);border-color:hsla(210,70%,45%,.7)}
 .mc1{background:hsla(30,85%,50%,.22);border-color:hsla(30,85%,45%,.7)}
 .mc2{background:hsla(130,55%,45%,.22);border-color:hsla(130,55%,40%,.7)}
@@ -207,7 +217,7 @@ tbody tr{cursor:pointer}
 .sec{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px 0 8px}
 .sec h2{margin:0;font-size:15px;font-weight:600}
 .sec span{font-size:13px;color:var(--muted)}
-/* job 90: Hold all sits on the Runners heading line, at the right (the title bar keeps its space for the cog and the account) */
+/* job 90: Pause all sits on the Runners heading line, at the right (the title bar keeps its space for the cog and the account) */
 .sec #runsum{flex:1;min-width:0}
 .sec #hold{margin-left:auto;align-self:center}
 #cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
@@ -411,7 +421,7 @@ td{min-width:0}
 <section id="mergepage" class="wrap" aria-label="Merge" hidden><button type="button" id="mergeback">← Merge history</button><h2 id="mergetitle"></h2><div id="mergebody"></div></section>
 <section id="watching" class="wrap" aria-label="Watching" hidden></section>
 <main class="wrap" id="main">
-<div class="sec"><h2>Runners</h2><span id="runsum"></span><button id="hold" type="button" aria-pressed="false">Hold all</button></div>
+<div class="sec"><h2>Runners</h2><span id="runsum"></span><button id="hold" type="button" aria-pressed="false">Pause all</button></div>
 <div id="holdwhy"></div>
 <div id="cards"></div><div id="reachbox"></div>
 <div id="runnerctl"></div>
@@ -585,7 +595,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     building: { sym: '▶', word: 'Building' },
     owner: { sym: '⚑', word: 'Needs operator' },
     waiting: { sym: '◔', word: 'Waiting for a runner' },
-    paused: { sym: '❚❚', word: 'Paused' }
+    paused: { sym: '❚❚', word: 'On hold' }
   };
   // job 18: how a merge run's result is told (a word and a symbol, never colour alone)
   // job 152: the circle states (Queued, Waiting, Built, Cancelled) are DRAWN by one rule (`.sy[data-ic]`: one size, one stroke), so no glyph can come out bigger than the others; the glyph stays as the text and is hidden by the style
@@ -603,22 +613,22 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     owner: { sym: '⚑', word: 'Needs operator', cls: 's-owner' },
     waiting: { sym: '◔', word: 'Waiting', cls: '' },
     queued: { sym: '○', word: 'Queued', cls: '' },
-    paused: { sym: '❚❚', word: 'Paused', cls: '' },
+    paused: { sym: '❚❚', word: 'On hold', cls: '' },
     failed: { sym: '✕', word: 'Failed', cls: 's-failed' },
     blocked: { sym: '■', word: 'Blocked', cls: 's-failed' },
-    done: { sym: '✓', word: 'Done', cls: '' },
+    done: { sym: '✓', word: 'Done', cls: 's-merged' }, // (job 20495: Done is the one end state: the tick and the Done colour, with or without the Merged tag)
     part: { sym: '✓', word: 'Done', cls: '' }, // (job 66: no more "Done in part"; an old progress file that still says part shows as Done)
     built: { sym: '◐', word: 'Built', cls: 's-built' },
-    merged: { sym: '✓', word: 'Merged', cls: 's-merged' },
+    merged: { sym: '✓', word: 'Done', cls: 's-merged' }, // (job 20495: a Done job that carries the Merged tag; the row shows the tag and its commit ids below)
     cancelled: { sym: '⊘', word: 'Cancelled', cls: 's-cancelled' } // (job 152: drawn as a circle with a slash, by the same CSS as the other circle icons)
   };
   // job 99: the one state of a row in the words of the progress file's jobState, and the state chip it counts under (To do, Active, Done, Cancelled)
-  var JOB_STATE = { waiting: 'waiting', queued: 'queued', paused: 'paused', building: 'building', 'needs-operator': 'owner', built: 'built', merged: 'merged', cancelled: 'cancelled' };
-  var GROUP = { waiting: 'todo', queued: 'todo', paused: 'todo', building: 'active', owner: 'active', built: 'awaiting', merged: 'done', cancelled: 'cancelled' };
+  var JOB_STATE = { waiting: 'waiting', queued: 'queued', paused: 'paused', 'on-hold': 'paused', building: 'building', 'needs-operator': 'owner', built: 'built', merged: 'merged', cancelled: 'cancelled' };
+  var GROUP = { waiting: 'todo', queued: 'todo', paused: 'todo', building: 'active', owner: 'active', built: 'awaiting', merged: 'done', done: 'done', cancelled: 'cancelled' };
   var GROUPS = [['todo', 'To do'], ['active', 'Active'], ['awaiting', 'Awaiting merge'], ['done', 'Done'], ['cancelled', 'Cancelled']];
   var GROUPS_KEY = 'crank-states';
   var TOPICS_KEY = 'crank-topics';
-  var BUILDING_LINE = "A job being built can't be paused. End task ends its build.";
+  var BUILDING_LINE = "A job being built can't be put on hold. End task ends its build.";
   var RUNNER_STOPPED = { 'closed-by-hand': 1, 'waiting-limit': 1, 'needs-you': 1, 'finished': 1, 'retry': 1 };
   var FINISHED = { done: 1, part: 1 };
 
@@ -645,7 +655,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var h = Math.floor(m / 60), r = m % 60;
     return 'in ' + plural(h, 'hour') + (r ? ' ' + plural(r, 'minute') : '');
   }
-  /** Why Crank is stalled: { reason, at (ms or NaN), since } or null. The controller says a usage limit (`stalled`); the page decides a quiet controller itself from its last-seen time. Paused and Hold all are the operator's, never this. */
+  /** Why Crank is stalled: { reason, at (ms or NaN), since } or null. The controller says a usage limit (`stalled`); the page decides a quiet controller itself from its last-seen time. On hold and Pause all are the operator's, never this. */
   function stalledOf(d, nowMs, apiDown) {
     var c = controllerOf(d);
     var seen = c && c.lastSeen ? Date.parse(c.lastSeen) : NaN;
@@ -753,6 +763,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     return out;
   }
   function unmetOf(i, openSet) { return (Array.isArray(i.after) ? i.after : []).filter(function (n) { return openSet[n]; }); }
+  /** A job's own state says On hold: the new word, or the old one an older file still holds. */
+  function isOnHold(s) { return s === 'paused' || s === 'on-hold'; }
   function topicPaused(d, name) {
     var t = (d.topics || []).filter(function (x) { return x && x.name === name; })[0];
     return !!(t && t.paused);
@@ -763,7 +775,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (!i || FINISHED[i.state]) return false;
     if (hasQuestion) return true;
     if (i.jobState) return i.jobState === 'needs-operator';
-    if (i.state === 'working' || i.state === 'paused') return false;
+    if (i.state === 'working' || isOnHold(i.state)) return false;
     return i.state === 'needs-you' || i.attended === true || i.state === 'failed' || i.state === 'blocked';
   }
   /** Job 165: the banner's words: "5 jobs and 1 topic need the operator: 74 Title and 5 more", "5 jobs need the operator", "Nothing needs the operator". */
@@ -799,10 +811,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function rowState(d, i, openSet) {
     if (i.state === 'working') return 'building';
     if (questionOf(d, i.number)) return 'owner';
+    if (i.jobState === 'done') return i.merged === true ? 'merged' : 'done'; // (job 20495: Done, with the Merged tag or without)
     var js = JOB_STATE[i.jobState];
     if (js) return (js === 'waiting' || js === 'queued') && topicPaused(d, topicOfItem(d, i)) ? 'paused' : js; // (job 99: a file from job 31 on says the one state itself)
     if (i.state === 'failed' || i.state === 'blocked') return 'owner';
-    if (i.state === 'paused' || topicPaused(d, topicOfItem(d, i))) return 'paused';
+    if (isOnHold(i.state) || topicPaused(d, topicOfItem(d, i))) return 'paused';
     if (i.state === 'needs-you' || i.attended === true) return 'owner';
     return unmetOf(i, openSet).length ? 'waiting' : 'queued';
   }
@@ -861,7 +874,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var ms = modelsOf(d);
     var none = { tag: '', note: '' };
     if (!ms || !i) return none;
-    if (st === 'building' || st === 'built' || st === 'merged') {
+    if (st === 'building' || st === 'built' || st === 'merged' || st === 'done') {
       if (!i.builtOn) return none;
       var tag = modelName(ms, i.builtOn);
       if (i.model && i.model !== i.builtOn) return { tag: tag, note: 'Built on ' + tag + '; its choice was ' + modelName(ms, i.model) + (/fable/i.test(i.model) ? ' (the Fable limit was reached)' : '') };
@@ -1096,6 +1109,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     }
     return null;
   }
+  /** Job 20495: the short commit ids of a Done job (each with its link when the project has one): the job's own commits when they were kept, else the ones its progress entry carries. */
+  function codesOf(d, n, i) {
+    var j = commitsOf(d, n), out = [];
+    if (j && Array.isArray(j.commits)) j.commits.forEach(function (c) { if (c && codeOf(c.sha)) out.push({ text: codeOf(c.sha), url: commitUrl(d, c.sha) }); });
+    if (!out.length && i && Array.isArray(i.commits)) i.commits.forEach(function (c) { var t = String(c || '').slice(0, 7); if (/^[0-9a-f]{4,7}$/i.test(t)) out.push({ text: t, url: '' }); });
+    return out;
+  }
   /** Job 123: the project's repository as the controller found it (host, web link, where it came from), or null. Never an address with a name in it, never a path. */
   function repoOf(d) { var r = d && d.repo && typeof d.repo === 'object' && !Array.isArray(d.repo) ? d.repo : null; return r; }
   function noRepo(d) { var r = repoOf(d); return !!(r && r.noGit === true); }
@@ -1141,7 +1161,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function rowNote0(d, i, st, openSet) { return sentence(rowNoteRaw(d, i, st, openSet), d); }
   function rowNoteRaw(d, i, st, openSet) {
     if ((st === 'queued' || st === 'waiting') && noRepo(d)) return 'Waiting for repo';
-    if (st === 'paused') return i.state === 'paused' ? clean(i.reason || 'Paused') : 'Topic paused';
+    if (st === 'paused') return isOnHold(i.state) ? clean(i.reason || 'On hold') : 'Topic paused';
     if (st === 'owner') return clean((questionOf(d, i.number) || {}).say || i.needs || i.jobNote || (i.state === 'failed' || i.state === 'blocked' ? (i.state === 'failed' ? 'Failed' : 'Blocked') + (i.reason ? ': ' + i.reason : '') : ''));
     if (st === 'building') return i.withOperator === true ? onItWords(i) : BUILDING_LINE; // (job 230: the operator is on it in VS Code)
     if (st === 'built' && !i.jobNote && awaitingOfTopic(d, topicOfItem(d, i))) return 'Awaiting merge'; // (job 147: its topic waits on a pull request or a push)
@@ -1293,14 +1313,14 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         card.state = 'waiting';
         first = null;
         card.detail = fr.state === 'waiting-limit' ? clockWords(clean(fr.reason || 'Waiting: Claude usage limit')) : 'Ended: ' + clean(fr.reason || (fr.state === 'retry' ? 'the run failed; trying again' : 'its window was closed'));
-      } else if (vsHere && !runnable && !its.every(function (i) { return i.state === 'paused'; })) {
+      } else if (vsHere && !runnable && !its.every(function (i) { return isOnHold(i.state); })) {
         // (job 145: the rest of the topic waits on a job VS Code holds: the card says so, and shows no job number of its own)
         card.state = 'waiting';
         first = null;
         card.detail = 'Waiting for VS Code: ' + shownJob(d, vsNum);
-      } else if (its.every(function (i) { return i.state === 'paused'; })) {
+      } else if (its.every(function (i) { return isOnHold(i.state); })) {
         card.state = 'paused';
-        card.detail = tp.why ? clockWords(clean(tp.why)) : 'Every open job is paused';
+        card.detail = tp.why ? clockWords(clean(tp.why)) : 'Every open job is on hold';
       } else if (runnable) {
         card.state = 'waiting';
         first = runnable;
@@ -1357,7 +1377,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var skipM = mergeSkipLine(d, steps.map(function (x) { return x.topic; })); // (job 208)
       m.merge = { state: 'merging', step: first.step, sym: testing ? '◈' : '▶', word: testing ? 'Testing' : 'Merging', tests: skipM.tests, line: steps.map(function (x) { return stepLine(x, steps.length > 1, nowMs); }).join(' · ') + skipM.text + (mwLines.length ? ' · ' + mwLines.join(' · ') : ''), srLine: steps.map(function (x) { return stepLine(x, steps.length > 1, Math.floor(nowMs / 60000) * 60000); }).join(' · ') + skipM.text + (mwLines.length ? ' · ' + mwLines.join(' · ') : '') };
     } else if (mrLines.length || merging) m.merge = { state: 'merging', sym: '▶', word: 'Merging', tests: mergeSkipLine(d, merging ? [merging.name] : []).tests, line: (mrLines.length ? mrLines.join(' · ') : 'merging ' + merging.name + ' into ' + (baseOfTopic(d, merging.name) || 'main')) + mergeSkipLine(d, merging ? [merging.name] : []).text + (mwLines.length ? ' · ' + mwLines.join(' · ') : '') };
-    else if (held) m.merge = { state: 'held', sym: '▣', word: 'Held', line: 'Hold all is on: nothing new is merged' };
+    else if (held) m.merge = { state: 'held', sym: '▣', word: 'Held', line: 'Pause all is on: nothing new is merged' };
     else m.merge = { state: 'idle', sym: '○', word: 'Idling', line: ((mwLines.length || waitingMerge.length) ? 'Waiting to merge' : 'Nothing to merge') + (merged.length ? ' · last: ' + merged[merged.length - 1] : '') };
     // job 162: how long the stage has stood ("checks, 12 minutes"), from the worker's own time; past the check limit the words turn to the warning colour (the Testing and Merging lines count their own time)
     if (m.merge.state === 'merging' && !m.merge.step && merging) {
@@ -1379,7 +1399,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (counts.building) parts.push(counts.building + ' building');
     if (ownerList.length) parts.push(ownerList.length + ' need the operator');
     if (counts.waiting) parts.push(counts.waiting + ' waiting for a runner');
-    if (counts.paused) parts.push(counts.paused + ' paused');
+    if (counts.paused) parts.push(counts.paused + ' on hold');
     m.runSummary = noRepo(d) ? NO_REPO_WORDS : m.cards.length ? parts.join(' · ') : 'No topic has open jobs';
 
     // the needs-the-operator strip
@@ -1408,7 +1428,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       note = withBy(note, d, i); // (job 126: "by <controller>" once a job has started)
       var tp = topicOfItem(d, i);
       var mi = modelInfoFor(d, i, st); // (job 218)
-      return Object.assign({ key: 'j' + i.number, num: String(i.number), title: clean(i.title), topic: topicWords(d, tp) || 'no topic', topicId: 'topic:' + tp, state: st, group: GROUP[st], note: note, model: mi.tag, modelNote: mi.note, onIt: st === 'building' && i.withOperator === true, after: Array.isArray(i.after) ? i.after.filter(function (x) { return openSet[x]; }) : [], est: estimateLine(i, nowMs), estWhy: typeof i.estimateWhy === 'string' ? i.estimateWhy : '', ...(st === 'building' ? { pct: pctOfBuilding(i.number) } : {}), code: codeInfoFor(d, i.number, st) }, extra || {});
+      return Object.assign({ key: 'j' + i.number, num: String(i.number), title: clean(i.title), topic: topicWords(d, tp) || 'no topic', topicId: 'topic:' + tp, state: st, group: GROUP[st], note: note, model: mi.tag, modelNote: mi.note, onIt: st === 'building' && i.withOperator === true, after: Array.isArray(i.after) ? i.after.filter(function (x) { return openSet[x]; }) : [], est: estimateLine(i, nowMs), estWhy: typeof i.estimateWhy === 'string' ? i.estimateWhy : '', ...(st === 'building' ? { pct: pctOfBuilding(i.number) } : {}), code: codeInfoFor(d, i.number, st), ...(st === 'merged' ? { tag: 'Merged', codes: codesOf(d, i.number, i) } : {}) }, extra || {});
     }
     m.rows = { list: open.map(function (i) {
       var st = rowState(d, i, openSet);
@@ -1424,16 +1444,19 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     finishedItems.forEach(function (i) {
       if (i.jobState === 'built') { listed[i.number] = true; m.rows.list.push(listRow(i, 'built', rowNote(d, i, 'built', openSet), { pause: '' })); }
     });
-    var mergedSrc = doneList.length ? doneList : finishedItems.filter(function (i) { return i.jobState !== 'built'; }).map(function (i) { return { number: i.number, title: i.title, result: i.state, finishedAt: i.finishedAt, tookSec: null, topic: i.topic }; });
+    finishedItems.forEach(function (i) {
+      if (i.jobState === 'done' && i.merged !== true && !listed[i.number]) { listed[i.number] = true; m.rows.list.push(listRow(i, 'done', clean(i.jobNote || 'Nothing to merge'), { pause: '' })); } // (job 20495: Done with nothing to merge: no tag, no commit ids)
+    });
+    var mergedSrc = doneList.length ? doneList : finishedItems.filter(function (i) { return i.jobState !== 'built' && !(i.jobState === 'done' && i.merged !== true); }).map(function (i) { return { number: i.number, title: i.title, result: i.state, finishedAt: i.finishedAt, tookSec: null, topic: i.topic }; });
     mergedSrc.forEach(function (e) {
       if (listed[e.number]) return;
       listed[e.number] = true;
       var when = e.mergedAt || e.finishedAt;
-      m.rows.list.push({ key: 'd' + e.number, num: String(e.number), title: clean(e.title), topic: e.topic ? topicWords(d, clean(e.topic)) : '', topicId: e.topic ? 'topic:' + clean(e.topic) : '', state: 'merged', group: 'done', pause: '', code: codeInfoFor(d, e.number, 'merged'), est: '', estWhy: '', model: modelInfoFor(d, e, 'merged').tag, tip: [estimateVsActual(e) ? estimateVsActual(e).charAt(0).toUpperCase() + estimateVsActual(e).slice(1) : '', when ? 'Reached ' + (hotfixBase(d, clean(e.topic)) || baseOfTopic(d, e.topic) || 'main') + ' ' + clockOf(when) : ''].filter(Boolean).join('. '),
+      m.rows.list.push({ key: 'd' + e.number, num: String(e.number), title: clean(e.title), topic: e.topic ? topicWords(d, clean(e.topic)) : '', topicId: e.topic ? 'topic:' + clean(e.topic) : '', state: 'merged', group: 'done', pause: '', code: codeInfoFor(d, e.number, 'merged'), tag: 'Merged', codes: codesOf(d, e.number, null), est: '', estWhy: '', model: modelInfoFor(d, e, 'merged').tag, tip: [estimateVsActual(e) ? estimateVsActual(e).charAt(0).toUpperCase() + estimateVsActual(e).slice(1) : '', when ? 'Reached ' + (hotfixBase(d, clean(e.topic)) || baseOfTopic(d, e.topic) || 'main') + ' ' + clockOf(when) : ''].filter(Boolean).join('. '),
         note: withBy((when ? (e.mergedAt ? 'reached ' + (hotfixBase(d, clean(e.topic)) || baseOfTopic(d, e.topic) || 'main') + ' ' : '') + clockOf(when) : '') + (typeof e.tookSec === 'number' ? ' · took ' + agoWords(e.tookSec * 1000) : '') + (hotfixBase(d, clean(e.topic)) ? ' · Applied to ' + hotfixBase(d, clean(e.topic)) + ' only' : ''), d, e) });
     });
     finishedItems.forEach(function (i) {
-      if (i.jobState === 'merged' && !listed[i.number]) { listed[i.number] = true; m.rows.list.push(listRow(i, 'merged', hotfixBase(d, topicOfItem(d, i)) ? 'Applied to ' + hotfixBase(d, topicOfItem(d, i)) + ' only' : '', { pause: '' })); }
+      if ((i.jobState === 'merged' || (i.jobState === 'done' && i.merged)) && !listed[i.number]) { listed[i.number] = true; m.rows.list.push(listRow(i, 'merged', hotfixBase(d, topicOfItem(d, i)) ? 'Applied to ' + hotfixBase(d, topicOfItem(d, i)) + ' only' : '', { pause: '' })); }
     });
     (Array.isArray(d.cancelled) ? d.cancelled : []).forEach(function (e) {
       if (!e || listed[e.number]) return;
@@ -1592,7 +1615,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     });
     return out;
   }
-  /** Can the Hold all button send, and if not, the one line that says why. */
+  /** Can the Pause all button send, and if not, the one line that says why. */
   function holdState(d, inbox) {
     var c = controllerOf(d);
     if (!inbox) return { can: false, why: 'This page has no key to send commands with.' };
@@ -1611,7 +1634,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (res) return res.ok ? { phase: 'confirmed', words: '' } : { phase: 'refused', words: 'Refused: ' + (res.why || 'no reason given') };
     if (sent.failed) return { phase: 'failed', words: sent.failed };
     if (nowMs - sent.at >= PENDING_MS) return { phase: 'timeout', words: 'Not confirmed yet: the controller has not answered. The operator can press again.' };
-    return { phase: 'sending', words: sent.sending || (sent.want === 'release' ? 'Releasing…' : 'Holding…') };
+    return { phase: 'sending', words: sent.sending || (sent.want === 'release' ? 'Resuming…' : 'Pausing…') };
   }
   /** Should the page fetch its data again now: only while a command waits for its answer, at most every 3 seconds, for at most 2 minutes. */
   function fastFetchDue(sent, d, nowMs, lastFetchMs) {
@@ -1623,6 +1646,75 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   /** The order The list is shown in: every "Needs operator" row first, then every "Building" row (both pinned, each in the queue's order), then the rest in the queue's order. Pinning is only how the page shows the list. */
   /** Job 146: the number of jobs a list shows, in words: "No jobs", "1 job", "23 jobs". */
   function countWords(n) { return n === 0 ? 'No jobs' : n === 1 ? '1 job' : n + ' jobs'; }
+  // ---------- job 685: merge rows (the merge points of job 684 shown in the job list) ----------
+  var MERGE_LEVELS = [['merge-only', 'Merge only'], ['light', 'Light test and merge'], ['full', 'Full test and merge']];
+  var MERGE_IF_PAST = [['merge-first', 'Merge first'], ['merge-after', 'Merge after']];
+  function mergeLevelWords(l) { var f = MERGE_LEVELS.filter(function (x) { return x[0] === l; })[0]; return f ? f[1] : 'Full test and merge'; }
+  /** A topic's merge plan as the controller uploads it (`mergePlan`), or null (an older controller sends none). */
+  function mergePlanOf(d, name) { var t = (d && Array.isArray(d.topics) ? d.topics : []).filter(function (x) { return x && x.name === name; })[0]; var p = t && t.mergePlan; return p && typeof p === 'object' ? p : null; }
+  /** The steady part of a topic's plan (its level and its timed merge): what the settings view redraws on; the expected times move with the clock and are left out. */
+  function mergePlanKey(d, name) { var p = mergePlanOf(d, name); return p ? [p.level, p.levelOwn !== false, p.timed ? p.timed.time : null, p.timed ? p.timed.ifNextRunsPast : null] : null; }
+  function mergePointsOf(plan) { return plan && Array.isArray(plan.points) ? plan.points.filter(function (p) { return p && Number.isInteger(p.after); }) : []; }
+  /** "14:30", with the day when it is not today ("Tue 14:30"): the time a merge is expected, in the PC's own zone. */
+  function mergeClock(iso, nowMs) {
+    var ms = new Date(iso).getTime();
+    if (!iso || isNaN(ms)) return '';
+    var x = new Date(ms), p = function (n) { return (n < 10 ? '0' : '') + n; }, n0 = new Date(nowMs || Date.now());
+    var same = x.getFullYear() === n0.getFullYear() && x.getMonth() === n0.getMonth() && x.getDate() === n0.getDate();
+    return (same ? '' : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][x.getDay()] + ' ') + p(x.getHours()) + ':' + p(x.getMinutes());
+  }
+  /** The words of a merge row's tooltip: the reason of the topic's last merge or skip (why it ran), and when this merge is expected. */
+  function mergeTip(plan, est) {
+    var last = plan && plan.last && typeof plan.last === 'object' ? plan.last : null;
+    return [last && last.reason ? 'Last time: ' + clean(last.reason) : '', est ? 'Expected about ' + est : ''].filter(Boolean).join(' · ');
+  }
+  /**
+   * The job rows with the merge rows put in (job 685): under the job a merge point follows, a thin row with the level, the topic and the time it is expected; a topic's timed merge as a clock row under the job it is placed after (above the topic's first row when it is placed before every job).
+   * A point after a job that is Merged (or cancelled) is not drawn. `kind` is 'merge' or 'timed'. `can` says whether the operator may move merge rows (a timed row never moves).
+   */
+  function withMergeRows(d, rows, can, nowMs) {
+    var plans = {}, out = [], timedDone = {};
+    rows.forEach(function (r) { var t = String(r.topicId || '').replace(/^topic:/, ''); if (t && !(t in plans)) plans[t] = mergePlanOf(d, t); });
+    var timedRow = function (t, plan) {
+      var tm = plan.timed, est = mergeClock(tm.at, nowMs);
+      var words = 'Merge by ' + clean(tm.time) + ' · ' + mergeLevelWords(tm.level) + (tm.ifNextRunsPast === 'merge-after' ? ' · a job that runs past it finishes first' : '');
+      return { kind: 'timed', key: 'mt:' + t, topic: t, topicWords: t, words: words, est: est ? 'about ' + est : '', tip: mergeTip(plan, est), movable: false };
+    };
+    rows.forEach(function (r) {
+      var t = String(r.topicId || '').replace(/^topic:/, ''), plan = t ? plans[t] : null;
+      var live = !!plan && r.state !== 'merged' && r.state !== 'done' && r.state !== 'cancelled';
+      if (live && plan.timed && !Number.isInteger(plan.timed.after) && !timedDone[t]) { timedDone[t] = true; out.push(timedRow(t, plan)); }
+      out.push(r);
+      if (!live) return;
+      mergePointsOf(plan).forEach(function (p) {
+        if (String(p.after) !== r.num) return;
+        var est = p.estimatedAt ? mergeClock(p.estimatedAt, nowMs) : '';
+        out.push({ kind: 'merge', key: 'm:' + t + ':' + p.after, topic: t, topicWords: r.topic, after: p.after, level: p.level, words: mergeLevelWords(p.level), end: !!p.end, est: est ? 'about ' + est : '', tip: mergeTip(plan, est), movable: !!can });
+      });
+      if (plan.timed && plan.timed.after === Number(r.num) && !timedDone[t]) { timedDone[t] = true; out.push(timedRow(t, plan)); }
+    });
+    return out;
+  }
+  /**
+   * Where a merge row dropped before job row `i` (0 to rows.length) goes: under the job directly above the drop, which must be a job of the same topic. `rows` are the job rows as shown.
+   * Returns { none: true, toast? } or { cmd: { type: 'move-merge-point', topic, from, to } }.
+   */
+  function mergeDropPlan(rows, topic, from, i) {
+    var above = i > 0 ? rows[i - 1] : null;
+    if (!above) return { none: true, toast: 'A merge goes under a job of its own topic.' };
+    if (above.num === String(from)) return { none: true }; // (it is already under that job)
+    var aboveTopic = String(above.topicId || '').replace(/^topic:/, '');
+    if (aboveTopic !== topic) return { none: true, toast: 'A merge stays in its own topic: it cannot go under a job of ' + clean(above.topic || 'another topic') + '.' };
+    if (above.state === 'merged' || above.state === 'done') return { none: true, toast: 'A merge cannot go under a job that has merged.' };
+    return { cmd: { type: 'move-merge-point', topic: topic, from: Number(from), to: Number(above.num) } };
+  }
+  /** One job up or down for a merge row (the gripper's arrow keys): the same rules as a drop. */
+  function mergeStepPlan(rows, topic, from, dir) {
+    var k = -1;
+    rows.forEach(function (r, j) { if (r.num === String(from)) k = j; });
+    if (k < 0) return { none: true };
+    return mergeDropPlan(rows, topic, from, dir < 0 ? k : k + 2);
+  }
   var LEGACY_TOPIC = 'urgent';
   /** Job 198: the old urgent topic and a hot-fix's topic (hotfix-<base>) are the urgent ones: first, marked, in their own colour. */
   function isHotTopic(t) { t = String(t || ''); return t === LEGACY_TOPIC || (t.indexOf('hotfix-') === 0 && t.length > 7); }
@@ -1884,6 +1976,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         if (r.model) { var mt = h('span', 'mdl', r.model); mt.setAttribute('title', r.modelNote || 'Claude model: ' + r.model); t[3].append(mt); }
         if (r.modelNote) t[3].append(h('span', 'est', r.modelNote));
         // job 125: a merged row's code (coloured by merge, and "Merged" opens the merge page), a built row's one code or "N commits"; every code is also text, and opens its commit in a new tab when the project has a link
+        var mergeCe = null;
         if (r.code && r.code.text) {
           var cd = r.code, ce;
           if (cd.kind === 'count') {
@@ -1899,13 +1992,27 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
           if (r.tip) { ce.setAttribute('title', r.tip); w.setAttribute('title', r.tip); w.setAttribute('tabindex', '0'); }
           if (cd.kind === 'merge' && cd.mergeNum && hooks && hooks.mergeHref) {
             w.textContent = '';
-            var ml = h('a', 'jl', s.word);
+            w.append(h('span', '', s.sym + ' ' + s.word + ' \u00b7 '));
+            var ml = h('a', 'jl', 'Merged');
             ml.setAttribute('href', hooks.mergeHref(cd.mergeNum));
             ml.addEventListener('click', function (ev3) { if (ev3 && ev3.preventDefault) ev3.preventDefault(); if (hooks.openMerge) hooks.openMerge(cd.mergeNum); });
             ml.setAttribute('class', 'jl ' + s.cls);
-            w.append(h('span', '', s.sym + ' '), ml);
+            w.append(ml);
           }
-          t[3].append(ce);
+          if (r.tag) mergeCe = ce; else t[3].append(ce);
+        }
+        // job 20495: a Done job with the Merged tag says so next to Done, and its commit ids sit below (each links to its commit when the project has a link, plain text otherwise)
+        if (r.tag && !(r.code && r.code.kind === 'merge' && r.code.mergeNum && hooks && hooks.mergeHref)) w.append(h('span', 'mtag', ' \u00b7 ' + r.tag));
+        if (mergeCe || (r.codes && r.codes.length)) {
+          var cids = h('div', 'cids');
+          if (mergeCe) cids.append(mergeCe);
+          (r.codes || []).forEach(function (c2) {
+            if (mergeCe && r.code && c2.text === r.code.text) return; // (the same id is shown once)
+            var e2;
+            if (c2.url) { e2 = h('a', 'code', c2.text); e2.setAttribute('href', c2.url); e2.setAttribute('target', '_blank'); e2.setAttribute('rel', 'noopener noreferrer'); } else e2 = h('span', 'code', c2.text);
+            cids.append(e2);
+          });
+          t[3].append(cids);
         }
         if (r.onIt) { var pi = h('span', 'on-it', '👤'); pi.setAttribute('aria-hidden', 'true'); t[3].append(' ', pi); } // (job 230: a small person icon: the operator is on it)
         var note = t[4].children[0];
@@ -1913,7 +2020,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         if (r.moving || r.busy) { var bz = h('span', 'busy', '◔'); bz.setAttribute('aria-hidden', 'true'); note.append(bz, h('span', '', r.busy || 'Moving…')); } else setText(note, r.note);
         var pzb = t[4].children[1];
         pzb.hidden = !r.pause;
-        var pzWord = r.pause === 'end' ? 'End task' : r.pause === 'resume' ? 'Resume' : r.pause === 'restore' ? 'Restore' : 'Pause';
+        var pzWord = r.pause === 'end' ? 'End task' : r.pause === 'resume' ? 'Take off hold' : r.pause === 'restore' ? 'Restore' : 'Put on hold';
         setText(pzb, pzWord);
         pzb.setAttribute('aria-label', pzWord + ' job ' + r.num);
         pzb.disabled = !!r.busy;
@@ -1921,6 +2028,40 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         wbEl.setAttribute('aria-pressed', r.watched ? 'true' : 'false');
         wbEl.setAttribute('aria-label', (r.watched ? 'Unwatch job ' : 'Watch job ') + r.num);
         note.setAttribute('title', r.note || ''); // (job 57: the whole note on hover; the data and the upload are never shortened)
+      } };
+    }
+    /**
+     * Job 685: a merge row (or a timed merge's clock row): one thin cell across the table with the level, the topic and the expected time. A merge row has its own gripper (hidden unless the operator may move it); a timed row has none.
+     * The tooltip is the reason of the topic's last merge or skip. No delete control: removing a merge is done on the job's page.
+     */
+    function mergePointRowSpec(r, hooks) {
+      return { key: r.key, make: function () {
+        var tr = h('tr'), td = h('td');
+        td.setAttribute('colspan', '5');
+        var box = h('div', 'mgl');
+        var grip = h('button', 'grip');
+        grip.type = 'button';
+        grip.addEventListener('pointerdown', function (ev) { if (hooks && hooks.mdown && tr._row && tr._row.kind === 'merge' && tr._row.movable) hooks.mdown(tr._row, ev); });
+        grip.addEventListener('keydown', function (ev) { if (ev && hooks && hooks.mstep && tr._row && tr._row.movable && (ev.key === 'ArrowUp' || ev.key === 'ArrowDown')) { if (ev.preventDefault) ev.preventDefault(); hooks.mstep(tr._row, ev.key === 'ArrowUp' ? -1 : 1); } });
+        box.append(grip, h('span', 'mlv'), h('span', 'mtp'), h('span', 'mest'));
+        td.append(box);
+        tr.append(td);
+        return tr;
+      }, update: function (tr) {
+        tr._row = r;
+        var sig = [r.kind, r.key, r.words, r.topicWords, r.est, r.tip, r.movable ? 'm' : '', r.moving ? 'g' : ''].join('\u0001');
+        if (tr._sig === sig) return;
+        tr._sig = sig;
+        setCls(tr, 'mrg ' + (r.kind === 'timed' ? 'mtimed' : 'mpoint') + (r.moving ? ' moving' : ''));
+        var b = tr.children[0].children[0], c = b.children;
+        c[0].hidden = r.kind !== 'merge' || !r.movable;
+        c[0].setAttribute('aria-label', 'Move the merge after job ' + r.after + ' (drag it, or press the up and down arrow keys; on a phone press and hold)');
+        setText(c[1], r.words);
+        setText(c[2], r.kind === 'timed' ? '' : r.topicWords);
+        c[2].className = 'mtp topic ' + topicCls(r.topicWords);
+        setText(c[3], r.est);
+        if (r.tip) tr.setAttribute('title', r.tip); else if (tr.attrs && tr.attrs.title !== undefined) tr.setAttribute('title', '');
+        tr.setAttribute('aria-label', (r.kind === 'timed' ? 'Timed merge: ' : 'Merge: ') + r.words + (r.topicWords ? ', topic ' + r.topicWords : '') + (r.est ? ', ' + r.est : ''));
       } };
     }
     /** Job 195: a text of the links, to know when a row has to be drawn again. */
@@ -2053,14 +2194,14 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         b.setAttribute('aria-selected', current === t[0] ? 'true' : 'false');
       } };
     }
-    return { symEl: symEl, clearSpec: clearSpec, stateChipSpec: stateChipSpec, progressBar: progressBar, setProgress: setProgress, h: h, sync: sync, drawCards: drawCards, rowSpec: rowSpec, chipSpec: chipSpec, tabSpec: tabSpec, mergeRowSpec: mergeRowSpec, setJump: function (f) { jump = f; }, setText: setText, cardSpec: cardSpec, mergeSpec: mergeSpec };
+    return { symEl: symEl, clearSpec: clearSpec, stateChipSpec: stateChipSpec, progressBar: progressBar, setProgress: setProgress, h: h, sync: sync, drawCards: drawCards, rowSpec: rowSpec, mergePointRowSpec: mergePointRowSpec, chipSpec: chipSpec, tabSpec: tabSpec, mergeRowSpec: mergeRowSpec, setJump: function (f) { jump = f; }, setText: setText, cardSpec: cardSpec, mergeSpec: mergeSpec };
   }
 
   if (typeof __crankExports === 'object' && __crankExports) {
     __crankExports.makeSignIn = makeSignIn; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.topicSpans = topicSpans; __crankExports.topicPlan = topicPlan; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.makeLive = makeLive;
     __crankExports.runnerControls = runnerControls; __crankExports.shownJob = shownJob; __crankExports.runnersEnded = runnersEnded; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.estimateLine = estimateLine; __crankExports.estimateVsActual = estimateVsActual; __crankExports.accuracyWords = accuracyWords; __crankExports.routeOf = routeOf; __crankExports.waitsFor = waitsFor; __crankExports.pickable = pickable; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.topicSpans = topicSpans; __crankExports.topicPlan = topicPlan; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.makeLive = makeLive; __crankExports.quickStart = quickStart; __crankExports.stampFromInput = stampFromInput; __crankExports.windowText = windowText; __crankExports.windowCommand = windowCommand; __crankExports.windowKindOf = windowKindOf; __crankExports.startCommand = startCommand; __crankExports.clockWords = clockWords; __crankExports.baseOfTopic = baseOfTopic; __crankExports.topicSquashOf = topicSquashOf; __crankExports.projectSquash = projectSquash; __crankExports.baseNameWhy = baseNameWhy; __crankExports.mergeLines = mergeLines; __crankExports.sentence = sentence; __crankExports.stalledWords = stalledWords; __crankExports.stalledOf = stalledOf; __crankExports.countdownWords = countdownWords; __crankExports.needsWords = needsWords; __crankExports.jobNeeds = jobNeeds; __crankExports.watchState = function () { return watch; }; __crankExports.formDirty = formDirty; __crankExports.agoLong = agoLong; __crankExports.ctlLine = ctlLine; __crankExports.orderedTopics = orderedTopics; __crankExports.countWords = countWords; __crankExports.mergeConditionOf = mergeConditionOf; __crankExports.topicCls = topicCls; __crankExports.TOPIC_NOWRAP_MAX = TOPIC_NOWRAP_MAX; __crankExports.runnerName = runnerName; __crankExports.codeInfoFor = codeInfoFor; __crankExports.commitUrl = commitUrl; __crankExports.mergeColour = mergeColour; __crankExports.repoWords = repoWords; __crankExports.noRepo = noRepo; __crankExports.restoreWords = restoreWords; __crankExports.momentOf = momentOf; __crankExports.removeAtOf = removeAtOf; __crankExports.historyOf = historyOf; __crankExports.remainingWords = remainingWords;
     __crankExports.modelsOf = modelsOf; __crankExports.modelInfoFor = modelInfoFor;
-    __crankExports.topicTestsOf = topicTestsOf; __crankExports.projectTestsOf = projectTestsOf; __crankExports.testsSkipText = testsSkipText;
+    __crankExports.topicTestsOf = topicTestsOf; __crankExports.withMergeRows = withMergeRows; __crankExports.mergeDropPlan = mergeDropPlan; __crankExports.mergeStepPlan = mergeStepPlan; __crankExports.mergeClock = mergeClock; __crankExports.projectTestsOf = projectTestsOf; __crankExports.testsSkipText = testsSkipText;
     return;
   }
 
@@ -2090,7 +2231,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   // job 465: a job's page is /project/{id}/job/123 with the plain number; an older link with the prefix (/job/CB-123) is rewritten to it, keeping the # part
   (function () { var p = String(location.pathname || ''), m = /^(.*\/job\/)[A-Za-z]{1,8}-([0-9]{1,6}\/?)$/.exec(p); if (m && routeOf(p)) { try { if (history.replaceState) history.replaceState(null, '', m[1] + m[2] + (location.hash || '')); } catch (e) { /* (the page still opens) */ } } })();
   var routeNow = routeOf(location.pathname), mergeRouteNow = mergeRouteOf(location.pathname), mergeNo = mergeRouteNow ? mergeRouteNow.merge : 0, mergeSig = '';
-  var data = null, model = null, gotGood = false, lastSent = null, lastFetchAt = 0, fastTimer = null, fastTicks = 0, starts = null, wasFresh = null, topicSent = {}, topicText = {}, view = routeNow ? 'job' : mergeRouteNow ? 'merge' : 'main', wasAway = false, jobNo = routeNow ? routeNow.job : 0, routeId = routeNow ? routeNow.id : mergeRouteNow ? mergeRouteNow.id : '', jobDraft = null, afterSent = null, startSent = null, topicWin = {}, topicBaseDraft = {}, topicSquashDraft = {}, topicMergeDraft = {}, topicTestDraft = {}, topicMtDraft = {}, jobSig = '', shownRows = [], drag = null, mvSent = {}, toastTimer = null;
+  var topicPlanDraft = {}, data = null, model = null, gotGood = false, lastSent = null, lastFetchAt = 0, fastTimer = null, fastTicks = 0, starts = null, wasFresh = null, topicSent = {}, topicText = {}, view = routeNow ? 'job' : mergeRouteNow ? 'merge' : 'main', wasAway = false, jobNo = routeNow ? routeNow.job : 0, routeId = routeNow ? routeNow.id : mergeRouteNow ? mergeRouteNow.id : '', jobDraft = null, afterSent = null, startSent = null, topicWin = {}, topicBaseDraft = {}, topicSquashDraft = {}, topicMergeDraft = {}, topicTestDraft = {}, topicMtDraft = {}, jobSig = '', shownRows = [], shownMerges = [], drag = null, mvSent = {}, toastTimer = null;
 
   function pickTab(t) { tab = t; doneShown = DONE_STEP; try { localStorage.setItem(TAB_KEY, t); } catch (e) { /* (not remembered) */ } draw(); }
   // job 120: the topic chips, any mix (tap to turn one on, tap again to turn it off; none on shows every topic); kept in this browser only
@@ -2144,9 +2285,9 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (acctTimer) clearTimeout(acctTimer);
     acctTimer = setTimeout(function () { acctTimer = null; D.setText($('acctnote'), ''); }, 4000);
   }
-  // job 59: every command goes the same way: one small file put into the inbox; the record of it (lastSent for Hold all, qSent[id] for a question) says where it is until the controller answers (job 20)
+  // job 59: every command goes the same way: one small file put into the inbox; the record of it (lastSent for Pause all, qSent[id] for a question) says where it is until the controller answers (job 20)
   var rsSent = {}, rsShown = {}, rsSig = '';
-  var qSent = {}, qText = {}, qSig = '', setSent = {}, setSig = '', prefixText = null;
+  var qSent = {}, qText = {}, qSig = '', setSent = {}, setSig = '', prefixText = null, usageText = {};
   function sentRecords() { var out = []; if (lastSent) out.push(lastSent); if (formSent) out.push(formSent); Object.keys(qSent).forEach(function (k) { out.push(qSent[k]); }); Object.keys(setSent).forEach(function (k) { out.push(setSent[k]); }); Object.keys(mvSent).forEach(function (k) { out.push(mvSent[k]); }); if (afterSent) out.push(afterSent); if (startSent) out.push(startSent); if (modelSent) out.push(modelSent); Object.keys(rsSent).forEach(function (k) { out.push(rsSent[k]); }); Object.keys(topicSent).forEach(function (k) { out.push(topicSent[k]); }); return out; }
   function waitingForAnswer() { var now = Date.now(); return sentRecords().some(function (r) { return pendingState(r, data, now).phase === 'sending'; }); }
   function putCommand(cmd, rec, failedWords) {
@@ -2175,7 +2316,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (lastSent && pendingState(lastSent, data, Date.now()).phase === 'sending') return; // (it cannot be sent twice while it waits)
     var held = !!(data && data.hold);
     lastSent = { held: held, want: held ? 'release' : 'hold' };
-    putCommand(held ? 'release-all' : 'hold-all', lastSent, 'Hold all could not be sent: no connection, or the link is no longer valid.');
+    putCommand(held ? 'release-all' : 'hold-all', lastSent, 'Pause all could not be sent: no connection, or the link is no longer valid.');
   }
   // ---------- job 65: End after, End task, End all after current jobs, End all tasks, Crank start ----------
   /** Where a runner control is: sending, or the controller's answer (shown for 6 seconds), or nothing. */
@@ -2239,7 +2380,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (rc.all) {
         mk(all, 'all-after', 'End all after current jobs', 'Ending after…', 'Every runner ends after its job', function () { sendRs('all-after', { type: 'runners-end-all-after' }, 'Ending after…', 'End all after current jobs could not be sent: no connection, or the link is no longer valid.'); });
         mk(all, 'all-tasks', 'End all tasks', 'Ending…', 'End every task now', function () {
-          if (!askRs('End every task now? Their work is saved to the job branches, and the jobs go back Paused.')) return;
+          if (!askRs('End every task now? Their work is saved to the job branches, and the jobs go back On hold.')) return;
           sendRs('all-tasks', { type: 'runners-end-all' }, 'Ending…', 'End all tasks could not be sent: no connection, or the link is no longer valid.');
         });
       }
@@ -2321,12 +2462,21 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       return;
     }
     var by = rowEls();
+    if (drag.kind === 'merge') {
+      // job 685: a merge row being dragged: it follows the pointer and the job row it would go under (the one above the drop) is marked; a drop under another topic's job is refused when it lands
+      var mkey = 'm:' + drag.topic + ':' + drag.name, me = by[mkey], still2 = reducedMotion();
+      shownMerges.forEach(function (m) { var e2 = by[m.key]; if (e2) { e2.className = 'mrg mpoint' + (m.key === mkey ? ' dragging' : '') + (m.moving ? ' moving' : ''); if (e2.style) e2.style.transform = ''; } });
+      if (me && me.style && !still2) me.style.transform = 'translateY(' + Math.round((drag.y || 0) - drag.y0) + 'px)';
+      shownRows.forEach(function (r, k) { var e3 = by[r.key]; if (e3) e3.className = (r.pinned ? 'pin pin-' + r.state : '') + (r.urgent ? ' urg' : '') + (k === drag.target ? ' drop-before' : ''); });
+      return;
+    }
     var from = -1;
     shownRows.forEach(function (r, k) { if (r.num === drag.name) from = k; });
     var fe = from >= 0 ? by[shownRows[from].key] : null;
     var frect = rectOf(fe), hgt = (frect.bottom - frect.top) || 40;
     var dy = (drag.y || 0) - drag.y0;
     var still = reducedMotion(); // (reduced motion: the rows do not slide or follow: the row just jumps when it is dropped)
+    var tfOf = {};
     shownRows.forEach(function (r, k) {
       var e = by[r.key];
       if (!e) return;
@@ -2340,12 +2490,16 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         }
       }
       if (e.style) e.style.transform = tf;
+      tfOf[r.num] = tf;
     });
+    // (job 685: a job's merge row moves with it)
+    shownMerges.forEach(function (m) { var e4 = by[m.key]; if (e4 && e4.style) e4.style.transform = tfOf[String(m.after)] || ''; });
   }
   function reducedMotion() { try { return typeof matchMedia === 'function' && !!matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
   function clearDropMark() {
     var by = rowEls();
     shownRows.forEach(function (r) { var e = by[r.key]; if (e) { e.className = (r.pinned ? 'pin pin-' + r.state : '') + (r.moving ? ' moving' : ''); if (e.style) e.style.transform = ''; } });
+    shownMerges.forEach(function (m) { var e5 = by[m.key]; if (e5) { e5.className = 'mrg mpoint' + (m.moving ? ' moving' : ''); if (e5.style) e5.style.transform = ''; } });
     Array.prototype.slice.call($('chips').children).forEach(function (c) { if (c._topic) c.className = 'chip'; });
   }
   function endDrag(drop) {
@@ -2366,7 +2520,15 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (!tp.none) sendMove('t:' + d.name, tp.cmd, 'Moving…');
       return;
     }
+    if (d.kind === 'merge') { doMergeMove(d.topic, d.name, mergeDropPlan(shownRows, d.topic, d.name, d.target)); return; }
     doMove(d.name, dropPlan(shownRows, d.name, d.target));
+  }
+  /** Job 685: sends one planned move of a merge row, with the toast when the drop was refused (another topic's job, or a merged job). The controller's own refusal comes back as a toast too. */
+  function doMergeMove(topic, from, plan) {
+    if (plan.toast) toast(plan.toast);
+    if (plan.none) return;
+    sendMove('m' + topic + ':' + from, plan.cmd, 'Moving…');
+    draw();
   }
   /** Sends a planned move of one job: with the toast for a snap to a job it waits for, and a short slide so the row is seen to land. */
   function doMove(n, plan) {
@@ -2394,9 +2556,9 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     drag = d;
     showDropMark();
   }
-  function gripDown(kind, name, ev) {
+  function gripDown(kind, name, ev, topic) {
     if (!canMove() || drag) return;
-    var d = { kind: kind, name: name, x0: ev.clientX || 0, y0: ev.clientY || 0, active: false, target: -1, timer: null };
+    var d = { kind: kind, name: name, topic: topic || '', x0: ev.clientX || 0, y0: ev.clientY || 0, active: false, target: -1, timer: null };
     drag = d;
     document.addEventListener('pointermove', onDragMove);
     document.addEventListener('pointerup', onDragUp);
@@ -2413,6 +2575,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     mergeHref: function (n) { return mergeUrl(n); },
     down: function (tr, ev) { if (tr._row && tr._row.movable) gripDown('job', tr._row.num, ev); },
     step: function (tr, dir) { if (tr._row && tr._row.movable && canMove()) doMove(tr._row.num, stepPlan(shownRows, tr._row.num, dir)); },
+    mdown: function (r, ev) { gripDown('merge', String(r.after), ev, r.topic); },
+    mstep: function (r, dir) { if (canMove()) doMergeMove(r.topic, r.after, mergeStepPlan(shownRows, r.topic, r.after, dir)); },
     pause: function (r) { if (!canMove()) return; if (r.pause === 'end') openEndAsk(r.num, shownJob(data, r.num), r.topic === 'no topic' ? '' : r.topic, false); else if (r.pause === 'restore') askRestore(r.num); else sendPause(r); },
     watch: function (r) { toggleWatch(r.num); },
   };
@@ -2498,12 +2662,12 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (mvSent[key] && pendingState(mvSent[key], data, Date.now()).phase === 'sending') return;
     sendMove(key, { type: 'restore', id: Number(n) }, 'Restoring…');
   }
-  /** Job 99: Pause or Resume one job: the page's pause and unpause commands, sent like a move (job 20's pressed feedback; a refusal puts the row back and the toast says why). */
+  /** Job 99: Put one job on hold or take it off hold: the page's pause and unpause commands, sent like a move (job 20's pressed feedback; a refusal puts the row back and the toast says why). */
   function sendPause(r) {
     var key = 'p' + r.num;
     if (mvSent[key] && pendingState(mvSent[key], data, Date.now()).phase === 'sending') return;
     var pausing = r.pause === 'pause';
-    sendMove(key, pausing ? { type: 'pause', id: Number(r.num), why: 'paused from the status page' } : { type: 'unpause', id: Number(r.num) }, pausing ? 'Pausing…' : 'Resuming…');
+    sendMove(key, pausing ? { type: 'pause', id: Number(r.num), why: 'put on hold from the status page' } : { type: 'unpause', id: Number(r.num) }, pausing ? 'Putting on hold…' : 'Taking off hold…');
   }
   var chipHooks = { down: function (b, ev) { if (b._topic) gripDown('topic', b._topic, ev); } };
   // ---------- job 39: a page for each job, at /project/{projectId}/job/{number}; the secret stays in the # part and is carried along ----------
@@ -2537,6 +2701,20 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (url) { e = D.h('a', 'code', t); e.setAttribute('href', url); e.setAttribute('target', '_blank'); e.setAttribute('rel', 'noopener noreferrer'); } else e = D.h('span', 'code', t);
     if (extraClass) e.className += ' ' + extraClass;
     return e;
+  }
+  /** Job 20495: under the state Done, the job page says where it went: "Merged to <base branch>", or "Nothing to merge" in plain words with the cranker's summary. Other states add nothing. */
+  function doneRows(box, row, n, it, st) {
+    if (st !== 'merged' && st !== 'done') return;
+    var x = row('Merged');
+    if (st === 'merged') {
+      var tp = it ? topicOfItem(data, it) : '';
+      if (!tp) { var dn = (data && Array.isArray(data.doneList) ? data.doneList : []).filter(function (e) { return e && e.number === n; })[0]; tp = dn && dn.topic ? clean(dn.topic) : ''; }
+      x.append(D.h('span', 'jv', 'Merged to ' + ((tp && (hotfixBase(data, tp) || baseOfTopic(data, tp))) || 'main')));
+    } else {
+      var sum = it ? clean(it.summary || it.jobNote || '') : '';
+      x.append(D.h('span', 'jv', 'Nothing to merge' + (sum && sum !== 'Nothing to merge' ? ' · ' + sum : '')));
+    }
+    box.append(x);
   }
   /** Job 125: the job page's "Merged in merge N" (linking to that merge's page, with the merge commit's code and message) and its "Commits" (each commit's code and message). */
   function commitRows(box, row, n) {
@@ -2705,6 +2883,96 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     else toast(ps.words);
     return { rec: null, ps: pendingState(null, data, nowMs) };
   }
+  // ---------- job 685: the merge on the job's own page ----------
+  var mergeJobSent = null;
+  function settleMergeJob(nowMs) {
+    var rec = mergeJobSent;
+    if (!rec) return { rec: null, ps: pendingState(null, data, nowMs) };
+    var ps = pendingState(rec, data, nowMs);
+    if (ps.phase === 'sending') return { rec: rec, ps: ps };
+    mergeJobSent = null;
+    jobSig = '';
+    if (ps.phase === 'confirmed') toast('Saved: ' + rec.done);
+    else toast(ps.words);
+    return { rec: null, ps: pendingState(null, data, nowMs) };
+  }
+  function sendMergeJob(cmd, sending, done) {
+    if (mergeJobSent && pendingState(mergeJobSent, data, Date.now()).phase === 'sending') return;
+    mergeJobSent = { want: 'merge', sending: sending, done: done };
+    putCommand(cmd, mergeJobSent, 'The change could not be sent: no connection, or the link is no longer valid.');
+  }
+  /** What makes the job's merge part of the page draw again. */
+  function jobMergeSig(n, sv4) {
+    var tp = topicOfItem(data, queueEntry(data, n) || { number: n }) || '';
+    var mergesOf = model && model.rows && Array.isArray(model.rows.merges) ? model.rows.merges.filter(function (r) { return r.topic === tp; }).slice(0, 3) : [];
+    var pl = tp ? mergePlanOf(data, tp) : null; /* (the expected times move with the clock: they are left out, so the page is not drawn again every poll) */
+    return [pl ? [mergePlanKey(data, tp), mergePointsOf(pl).map(function (x) { return [x.after, x.level, !!x.end]; }), pl.last ? pl.last.reason : null] : null, mergesOf, sv4.ps.phase];
+  }
+  /**
+   * Job 685: the job page's Merge section: whether the topic merges after this job and at which level, the buttons "Merge after this job", "Remove merge after this job" (never for the one at the end of the topic's jobs) and "Move the merge here",
+   * the level of this merge, and why the last merge or skip ran (the reason in plain words) with the topic's latest merges. Nothing shows when the controller sends no plan for the topic.
+   */
+  function jobMergeRows(box, row, it, hs, sv4) {
+    var tp = topicOfItem(data, it) || '';
+    var plan = tp ? mergePlanOf(data, tp) : null;
+    if (!plan) return;
+    var sending = sv4.ps.phase === 'sending', pts = mergePointsOf(plan);
+    var mine = pts.filter(function (p) { return p.after === it.number; })[0] || null;
+    var mr = row('Merge');
+    var est = mine && mine.estimatedAt ? mergeClock(mine.estimatedAt, Date.now()) : '';
+    mr.append(D.h('span', 'jv', mine ? 'Topic ' + clean(tp) + ' merges after this job: ' + mergeLevelWords(mine.level) + (mine.end ? ' (the end of the topic’s jobs)' : '') + (est ? ', expected about ' + est : '') : 'No merge after this job. The topic’s level is ' + mergeLevelWords(plan.level) + '.'));
+    var bx = D.h('span', 'jmove');
+    var btn = function (label, aria, cmd, busy, done) {
+      var b = D.h('button', '', sending ? busy : label);
+      b.type = 'button';
+      b.setAttribute('aria-label', aria);
+      b.disabled = sending || !hs.can;
+      b.addEventListener('click', function () { sendMergeJob(cmd, busy, done); });
+      bx.append(b);
+    };
+    var shown = shownJob(data, it.number);
+    if (!mine) btn('Merge after this job', 'Merge topic ' + tp + ' after job ' + shown, { type: 'set-merge-point', topic: tp, after: it.number }, 'Saving…', 'the topic merges after job ' + shown);
+    if (mine && mine !== pts[pts.length - 1]) btn('Remove merge after this job', 'Remove the merge after job ' + shown, { type: 'remove-merge-point', topic: tp, after: it.number }, 'Saving…', 'no merge after job ' + shown);
+    if (!mine && pts.length === 1) btn('Move the merge here', 'Move the merge of topic ' + tp + ' to after job ' + shown, { type: 'move-merge-point', topic: tp, from: pts[0].after, to: it.number }, 'Moving…', 'the merge is after job ' + shown);
+    mr.append(bx);
+    if (mine) {
+      var sel = D.h('select');
+      sel.setAttribute('aria-label', 'Test level of the merge after job ' + shown);
+      var op0 = D.h('option', '', 'The topic’s level (' + mergeLevelWords(plan.level) + ')'); op0.value = ''; sel.append(op0);
+      MERGE_LEVELS.forEach(function (o) { var op = D.h('option', '', o[1]); op.value = o[0]; sel.append(op); });
+      var cur = mine.level === plan.level ? '' : mine.level;
+      sel.value = cur;
+      sel.disabled = sending || !hs.can;
+      var sv = D.h('button', '', 'Save level');
+      sv.type = 'button';
+      sv.disabled = true;
+      sel.addEventListener('change', function () { sv.disabled = sending || !hs.can || sel.value === cur; });
+      sv.addEventListener('click', function () { sendMergeJob({ type: 'set-merge-point', topic: tp, after: it.number, level: sel.value === '' ? null : sel.value }, 'Saving…', 'the merge after job ' + shown + ' is ' + (sel.value ? mergeLevelWords(sel.value) : 'at the topic’s level')); });
+      mr.append(sel, sv);
+    }
+    if (sending) mr.append(D.h('span', 'sm', sv4.rec && sv4.rec.sending ? sv4.rec.sending : 'Saving…'));
+    box.append(mr);
+    // why it ran: the reason of the last merge or skip, then the topic's latest merges (each opens its own page)
+    var last = plan.last && typeof plan.last === 'object' && plan.last.reason ? plan.last : null;
+    var runs = model && model.rows && Array.isArray(model.rows.merges) ? model.rows.merges.filter(function (r) { return r.topic === tp; }).slice(0, 3) : [];
+    if (last || runs.length) {
+      var wr = row('Why it ran');
+      if (last) wr.append(D.h('span', 'jv', (last.at ? momentOf(last.at) + ': ' : '') + clean(last.reason)));
+      runs.forEach(function (r) {
+        var ln = D.h('div', 'jv');
+        var text = r.started + ' · ' + r.word + (r.jobsN ? ' · ' + countWords(r.jobsN) : '') + (r.issue ? ' · ' + r.issue : '');
+        if (r.num) ln.append(mergeHistoryLink(r, text)); else ln.append(D.h('span', '', text));
+        wr.append(ln);
+      });
+      box.append(wr);
+    }
+  }
+  function mergeHistoryLink(r, text) {
+    var a = D.h('a', 'jl', text);
+    a.setAttribute('href', mergeUrl(r.num));
+    a.addEventListener('click', function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); openMerge(r.num); });
+    return a;
+  }
   function sendAfter(n, list) {
     if (afterSent && pendingState(afterSent, data, Date.now()).phase === 'sending') return;
     afterSent = { want: 'after', sending: 'Saving…', n: n, list: list.slice() };
@@ -2738,10 +3006,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var sv = settleAfter(nowMs);
     var sv2 = settleStart(nowMs);
     var sv3 = settleModel(nowMs);
+    var sv4 = settleMergeJob(nowMs);
     var entry = queueEntry(data, jobNo);
     var sendingNow = sv.ps.phase === 'sending', sendingStart = sv2.ps.phase === 'sending';
     var mvInfo = moveInfoFor(jobNo, nowMs);
-    var sig = mvInfo.sig + JSON.stringify([jobNo, isWatched(jobNo), commitsOf(data, jobNo), repoOf(data), cancelledOf(data, jobNo), historyOf(data, jobNo), other, hs.can, sendingNow, sendingStart, entry ? [entry.start, entry.scheduled] : null, it ? [it.title, it.state, it.after, it.size, it.sizeMin, it.topic, it.attended, it.needs] : null, entry ? [entry.body, entry.topic] : null, items.map(function (i) { return [i.number, i.title, i.after]; }), modelsOf(data), it ? [it.model, it.modelChosen] : null, sv3.ps.phase]);
+    var sig = mvInfo.sig + JSON.stringify([jobMergeSig(jobNo, sv4), jobNo, isWatched(jobNo), commitsOf(data, jobNo), repoOf(data), cancelledOf(data, jobNo), historyOf(data, jobNo), other, hs.can, sendingNow, sendingStart, entry ? [entry.start, entry.scheduled] : null, it ? [it.title, it.state, it.after, it.size, it.sizeMin, it.topic, it.attended, it.needs] : null, entry ? [entry.body, entry.topic] : null, items.map(function (i) { return [i.number, i.title, i.after]; }), modelsOf(data), it ? [it.model, it.modelChosen] : null, sv3.ps.phase]);
     if (sig === jobSig) return;
     jobSig = sig;
     if (!jobDraft || jobDraft.n !== jobNo) { jobDraft = { n: jobNo, set: {}, mode: entry && entry.start ? 'before' : 'any', at: entry && entry.start ? String(entry.start).replace(' ', 'T') : '' }; (it && Array.isArray(it.after) ? it.after : []).forEach(function (a) { if (openSet[a]) jobDraft.set[a] = true; }); }
@@ -2783,11 +3052,25 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (dby) { var dbr = row('Controller'); dbr.append(D.h('span', 'jv', dby.replace(/^by /, ''))); box.append(dbr); }
       var evaw = dn ? estimateVsActual(dn) : ''; // (job 671: the estimate against the actual time lives here, and in the list row's tooltip)
       if (evaw) { var evr = row('Estimate'); evr.append(D.h('span', 'jv', evaw.charAt(0).toUpperCase() + evaw.slice(1))); box.append(evr); }
+      doneRows(box, row, jobNo, null, 'merged'); // (job 20495)
       commitRows(box, row, jobNo);
       var bi = (data && Array.isArray(data.items) ? data.items : []).filter(function (e) { return e && e.number === jobNo; })[0]; // (job 144: a Built job shows its topic's merge condition, the same words as the topic's line)
       var mc = bi && bi.jobState === 'built' && topicOfItem(data, bi) ? mergeConditionOf(data, topicOfItem(data, bi)) : '';
       if (mc) { var mcr = row('Merge'); mcr.append(D.h('span', 'jv', mc)); box.append(mcr); }
       return;
+    }
+    if (!it) {
+      // job 20495: a finished job still in the progress file (Done with the Merged tag but no kept commits, or Done with nothing to merge) has a page too: Done, and where it went
+      var fin = (data && Array.isArray(data.items) ? data.items : []).filter(function (e) { return e && e.number === jobNo && e.jobState === 'done'; })[0] || null;
+      if (fin) {
+        var fst = fin.merged === true ? 'merged' : 'done';
+        D.setText($('jobtitle'), 'Job ' + jobNo + ': ' + clean(fin.title));
+        var fr = row('State'); fr.append(D.h('span', 'jv', ROW[fst].sym + ' ' + ROW[fst].word)); box.append(fr);
+        doneRows(box, row, jobNo, fin, fst);
+        commitRows(box, row, jobNo);
+        var ftp = topicOfItem(data, fin); var fr2 = row('Topic'); fr2.append(D.h('span', 'jv ' + topicCls(ftp || 'no topic'), ftp || 'no topic')); box.append(fr2);
+        return;
+      }
     }
     if (!it) { box.append(D.h('p', 'jnote', 'There is no open job ' + jobNo + ' in this project (it may be Done, or the number is wrong).')); return; }
     var st = rowState(data, it, openSet);
@@ -2829,8 +3112,10 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       D.setProgress(pbj, it.number, data.vscode && data.vscode.number === it.number ? taskPercent(data.vscode) : (bd ? bd.percent : 0));
       r1.append(pbj);
     }
+    doneRows(box, row, it.number, it, st); // (job 20495)
     commitRows(box, row, it.number);
     var r2 = row('Topic'); r2.append(D.h('span', 'jv ' + topicCls(topicOfItem(data, it) || 'no topic'), topicOfItem(data, it) || 'no topic')); box.append(r2);
+    jobMergeRows(box, row, it, hs, sv4); // (job 685: Merge after this job, its level, and why the last merge ran)
     var r3 = row('Estimate'); r3.append(D.h('span', 'jv', it.size ? clean(it.size) + (it.sizeMin ? ' ~' + it.sizeMin + ' min' : '') : 'Not sized')); box.append(r3);
     var r4 = row('What the job says'); r4.append(D.h('span', 'jv', entry && entry.body ? clean(entry.body) : 'Nothing is written for this job here.')); box.append(r4);
     var linkRow = function (label, nums) {
@@ -2954,13 +3239,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   var formFields = [], formSent = null, formMsg = '', formLoaded = null, formBar = null, formCollect = null, setDraft = {}, topicKeepDraft = {}, leaveBox = null;
   /** What the form shows, as loaded: every setting in it. A change since the form was opened (by another page or the app) makes the form stale. */
   function settingsSnapshot() {
-    return JSON.stringify([settingsOf(data), repoOf(data) ? 1 : 0, orderedTopics(data).map(function (t) { return [t.name, t.window || '', t.base || '', topicSquashOf(t), mergeRuleOf(t), !!t.keepUp, t.autotest || null, topicTestsOf(t)]; }), projectSquash(data), modelsOf(data), maxMergeOf(data), projectTestsOf(data)]);
+    return JSON.stringify([settingsOf(data), repoOf(data) ? 1 : 0, orderedTopics(data).map(function (t) { return [t.name, t.window || '', t.base || '', topicSquashOf(t), mergeRuleOf(t), !!t.keepUp, t.autotest || null, topicTestsOf(t), mergePlanKey(data, t.name)]; }), projectSquash(data), modelsOf(data), maxMergeOf(data), projectTestsOf(data)]);
   }
   function formDirty() { return formFields.some(function (f) { return f.dirty(); }); }
   function formStale() { return !!formLoaded && formDirty() && formLoaded !== settingsSnapshot(); }
   /** Puts every field back as loaded. */
   function formReset() {
-    prefixText = null; setDraft = {}; topicKeepDraft = {}; topicWin = {}; topicBaseDraft = {}; topicSquashDraft = {}; topicMergeDraft = {}; topicTestDraft = {}; topicMtDraft = {};
+    prefixText = null; setDraft = {}; topicKeepDraft = {}; topicWin = {}; topicBaseDraft = {}; topicSquashDraft = {}; topicMergeDraft = {}; topicTestDraft = {}; topicMtDraft = {}; topicPlanDraft = {};
     formMsg = ''; formLoaded = null; setSig = '';
   }
   /** The form's own signature, so the view is drawn again when a draft, the message or the sending state changes. */
@@ -3158,12 +3443,12 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (formLoaded === null) formLoaded = settingsSnapshot();
     var cfg = settingsOf(data);
     var hs = holdState(data, inbox);
-    var run = settingState('runners', nowMs), pre = settingState('prefix', nowMs), mrg = settingState('mergers', nowMs), sqz = settingState('squash', nowMs);
+    var run = settingState('runners', nowMs), pre = settingState('prefix', nowMs), mrg = settingState('mergers', nowMs), sqz = settingState('squash', nowMs), us = settingState('usage', nowMs);
     var live = liveRunnerCount(data);
     var rs = restartView(nowMs);
     var topicsNow = orderedTopics(data); // (job 149: the same topic order as the chips, the urgent topic first)
     var tstates = topicsNow.map(function (t) { return topicState(t.name, nowMs); });
-    var sig = JSON.stringify([formSig(), cfg, live, hs.can, projectTitles(data).heading, topicsNow.map(function (t) { return [t.name, t.total, t.done, t.paused ? t.paused.why || '' : null, t.window || '', t.scheduled || '', t.base || '', topicSquashOf(t), t.mergeRule || '', t.mergeAt || '', t.mergeAfter || [], !!t.keepUp, t.state || '', !!t.mergeAsked, t.mergeWords || '', t.lastTest || null, t.autotest || null, topicTestsOf(t)]; }), projectTestsOf(data), topicsNow.map(function (t) { return t.name; }), baseChoices(data), projectSquash(data), modelsOf(data), sqz.ps.phase + ':' + (sqz.ps.phase === 'sending' ? String(sqz.rec.target) : sqz.ps.words), mrg.ps.phase + ':' + (mrg.ps.phase === 'sending' ? mrg.rec.target : mrg.ps.words), tstates.map(function (x) { return x.ps.phase + ':' + (x.ps.phase === 'sending' ? '' : x.ps.words); })]) + '|' + run.ps.phase + ':' + (run.ps.phase === 'sending' ? run.rec.target : run.ps.words) + '|' + pre.ps.phase + ':' + (pre.ps.phase === 'sending' ? '' : pre.ps.words) + '|' + (view === 'settings' ? 's' : '') + '|' + rs.key;
+    var sig = JSON.stringify([formSig(), cfg, live, hs.can, projectTitles(data).heading, topicsNow.map(function (t) { return [t.name, t.total, t.done, t.paused ? t.paused.why || '' : null, t.window || '', t.scheduled || '', t.base || '', topicSquashOf(t), t.mergeRule || '', t.mergeAt || '', t.mergeAfter || [], !!t.keepUp, t.state || '', !!t.mergeAsked, t.mergeWords || '', t.lastTest || null, t.autotest || null, topicTestsOf(t), mergePlanKey(data, t.name)]; }), projectTestsOf(data), topicsNow.map(function (t) { return t.name; }), baseChoices(data), projectSquash(data), modelsOf(data), sqz.ps.phase + ':' + (sqz.ps.phase === 'sending' ? String(sqz.rec.target) : sqz.ps.words), mrg.ps.phase + ':' + (mrg.ps.phase === 'sending' ? mrg.rec.target : mrg.ps.words), tstates.map(function (x) { return x.ps.phase + ':' + (x.ps.phase === 'sending' ? '' : x.ps.words); })]) + '|' + us.ps.phase + ':' + (us.ps.phase === 'sending' ? '' : us.ps.words) + '|' + run.ps.phase + ':' + (run.ps.phase === 'sending' ? run.rec.target : run.ps.words) + '|' + pre.ps.phase + ':' + (pre.ps.phase === 'sending' ? '' : pre.ps.words) + '|' + (view === 'settings' ? 's' : '') + '|' + rs.key;
     if (sig === setSig) return;
     setSig = sig;
     box.textContent = '';
@@ -3236,6 +3521,45 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (pre.ps.words && pre.ps.phase !== 'sending') D.setText(msg2, pre.ps.words);
     r2.append(msg2);
     box.append(r2);
+    // Job 113: where runners stop starting jobs, as a percent of the operator's own Claude usage (50 to 100; 100 until set). These are settings, not usage: no usage figure is on the page.
+    var rUsage = row('Stop starting jobs at');
+    var sendingU = us.ps.phase === 'sending';
+    var insU = {};
+    [['session', 'Session'], ['week', 'Week'], ['fable', 'Fable']].forEach(function (k) {
+      var lab = D.h('label', 'sh', k[1] + ' %');
+      var f = D.h('input');
+      f.type = 'number'; f.min = '50'; f.max = '100'; f.step = '1';
+      f.value = usageText[k[0]] !== undefined ? usageText[k[0]] : (cfg && cfg.usageStops ? String(cfg.usageStops[k[0]]) : '100');
+      f.disabled = sendingU || !hs.can || !cfg;
+      f.setAttribute('aria-label', 'Stop starting jobs when the ' + k[1].toLowerCase() + ' usage reaches this percent, 50 to 100');
+      f.addEventListener('input', function () { usageText[k[0]] = f.value; });
+      insU[k[0]] = f;
+      lab.append(f);
+      rUsage.append(lab);
+    });
+    var saveU = D.h('button', '', 'Save');
+    saveU.type = 'button';
+    saveU.disabled = sendingU || !hs.can || !cfg;
+    var msgU = D.h('span', 'sm');
+    saveU.addEventListener('click', function () {
+      var cmd = { type: 'set-usage-stops' };
+      var okAll = true;
+      ['session', 'week', 'fable'].forEach(function (key) { var n = Number(String(insU[key].value).trim()); if (!/^\d+$/.test(String(insU[key].value).trim()) || n < 50 || n > 100) okAll = false; else cmd[key] = n; });
+      if (!okAll) { D.setText(msgU, 'Each is a whole number from 50 to 100.'); return; }
+      usageText = {};
+      sendSetting('usage', cmd, 'usage', 'Saving…', 'The limits could not be sent: no connection, or the link is no longer valid.');
+    });
+    if (sendingU) {
+      saveU.className = 'sending';
+      saveU.textContent = '';
+      var bzU = D.h('span', 'busy', '◔');
+      bzU.setAttribute('aria-hidden', 'true');
+      saveU.append(bzU, D.h('span', '', us.ps.words));
+    }
+    rUsage.append(saveU);
+    if (us.ps.words && us.ps.phase !== 'sending') D.setText(msgU, us.ps.words);
+    rUsage.append(msgU);
+    box.append(rUsage);
     // job 123: the project's repository, read only (the link comes from git; a hand-made pattern is set on the PC); with several remotes and none chosen, one button for each remote
     var rr = row('Repository');
     rr.append(D.h('span', 'sh', repoWords(data)));
@@ -3519,6 +3843,60 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       mtr.append(mtsel);
       mtr.append(mtline);
       box.append(mtr);
+      // job 685: the topic's merge plan: its default test level, and its timed merge (set or remove) with what to do when the next job would run past the time
+      var mplan = mergePlanOf(data, t.name);
+      if (mplan) {
+        var curLvl = mplan.levelOwn === false ? '' : mplan.level;
+        var timedNow = mplan.timed || null;
+        var pd = topicPlanDraft[t.name];
+        var pkey = [curLvl, timedNow ? timedNow.time : '', timedNow ? timedNow.ifNextRunsPast : ''].join('|');
+        if (!pd || pd.was !== pkey) pd = topicPlanDraft[t.name] = { was: pkey, level: curLvl, time: timedNow ? timedNow.time : '', past: timedNow ? timedNow.ifNextRunsPast : 'merge-first' };
+        var lr = D.h('div', 'srow mplrow');
+        lr.append(D.h('span', 'sl', 'Merge level'));
+        var lsel = D.h('select');
+        lsel.setAttribute('aria-label', 'Default test level of the merges of topic ' + t.name);
+        var lo0 = D.h('option', '', 'The project’s level'); lo0.value = ''; lsel.append(lo0);
+        MERGE_LEVELS.forEach(function (o) { var op = D.h('option', '', o[1]); op.value = o[0]; lsel.append(op); });
+        lsel.value = pd.level;
+        var lsave = D.h('button', '', 'Save');
+        lsave.type = 'button';
+        lsave.setAttribute('aria-label', 'Save the merge level of topic ' + t.name);
+        var lpaint = function () { var off = !hs.can || sendingT; lsel.disabled = off; lsave.disabled = off || pd.level === curLvl; formPaint(); };
+        lsel.addEventListener('change', function () { pd.level = lsel.value; lpaint(); });
+        lpaint();
+        onSave(lsave, lsel, function () { sendTopic(t.name, [{ type: 'set-topic-level', topic: t.name, level: pd.level === '' ? null : pd.level }], 'Saving merge level…'); });
+        lr.append(lsel, D.h('span', 'sh', 'Used by every merge of this topic that has no level of its own.'));
+        box.append(lr);
+        var tr2 = D.h('div', 'srow timedrow');
+        tr2.append(D.h('span', 'sl', 'Timed merge'));
+        var tin = D.h('input');
+        tin.type = 'time';
+        tin.value = pd.time;
+        tin.setAttribute('aria-label', 'Merge topic ' + t.name + ' by this time every day');
+        var psel = D.h('select');
+        psel.setAttribute('aria-label', 'If the next job of topic ' + t.name + ' would run past the merge time');
+        MERGE_IF_PAST.forEach(function (o) { var op = D.h('option', '', o[1]); op.value = o[0]; psel.append(op); });
+        psel.value = pd.past;
+        var tsave = D.h('button', '', 'Save');
+        tsave.type = 'button';
+        tsave.setAttribute('aria-label', 'Save the timed merge of topic ' + t.name);
+        var tpaint = function () { var off = !hs.can || sendingT; tin.disabled = off; psel.disabled = off; tsave.disabled = off || !pd.time || (pd.time === (timedNow ? timedNow.time : '') && pd.past === (timedNow ? timedNow.ifNextRunsPast : 'merge-first')); formPaint(); };
+        tin.addEventListener('change', function () { pd.time = tin.value; tpaint(); });
+        psel.addEventListener('change', function () { pd.past = psel.value; tpaint(); });
+        tpaint();
+        onSave(tsave, tin, function () { sendTopic(t.name, [{ type: 'set-merge-at', topic: t.name, time: pd.time, ifNextRunsPast: pd.past }], 'Saving timed merge…'); });
+        tr2.append(D.h('span', 'sh', 'If the next job would run past the merge time:'), psel);
+        if (timedNow) {
+          var trm = D.h('button', '', 'Remove');
+          trm.type = 'button';
+          trm.setAttribute('aria-label', 'Remove the timed merge of topic ' + t.name);
+          trm.disabled = !hs.can || sendingT;
+          trm.addEventListener('click', function () { sendTopic(t.name, [{ type: 'set-merge-at', topic: t.name, time: null }], 'Removing timed merge…'); });
+          tr2.append(trm);
+        }
+        tr2.insertBefore(tin, tr2.children[1]);
+        box.append(tr2);
+      }
       // job 74: when the topic merges, and whether it is kept tested against main while it waits
       var cm = mergeRuleOf(t);
       var mkey = cm.kind + '|' + cm.at + '|' + cm.after.join(',');
@@ -3821,7 +4199,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (hb._sig !== sig) { hb._sig = sig; hb.textContent = ''; var bz = D.h('span', 'busy', '◔'); bz.setAttribute('aria-hidden', 'true'); hb.append(bz, D.h('span', '', ps.words)); }
     } else {
       if (hb._sig) { hb._sig = ''; hb.textContent = ''; }
-      D.setText(hb, m.held ? 'Release all' : 'Hold all');
+      D.setText(hb, m.held ? 'Resume all' : 'Pause all');
     }
     hb.setAttribute('aria-pressed', m.held ? 'true' : 'false');
     hb.disabled = sending || !hs.can;
@@ -3864,7 +4242,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     // job 146: how many jobs the filters leave: "No jobs", "1 job", "23 jobs", in a polite live region (it is written only when the words change, so a poll that changes nothing announces nothing)
     var lc = $('listcount');
     if (lc) { lc.hidden = tab !== 'list'; if (tab === 'list') D.setText(lc, countWords(total)); }
-    if (tab === 'list') { var mergedSeen = 0; rows = rows.filter(function (r) { if (r.state !== 'merged') return true; mergedSeen += 1; return mergedSeen <= doneShown; }); }
+    if (tab === 'list') { var mergedSeen = 0; rows = rows.filter(function (r) { if (r.state !== 'merged' && r.state !== 'done') return true; mergedSeen += 1; return mergedSeen <= doneShown; }); }
     // job 18: the Merge history tab has its own table (topic, branch, started, run time, result, issue)
     var mwrap = $('mergewrap');
     var onMerges = tab === 'merges';
@@ -3902,10 +4280,14 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var can = canMove() && tab === 'list';
     rows.forEach(function (r) { r.watched = isWatched(r.num); r.pause = can ? r.pause : ''; var pr = mvSent['p' + r.num]; r.busy = pr && pendingState(pr, data, nowMs).phase === 'sending' ? pr.sending : ''; r.movable = r.movable && can; r.moving = !!mvSent['j' + r.num] && pendingState(mvSent['j' + r.num], data, nowMs).phase === 'sending'; });
     shownRows = tab === 'list' ? rows : [];
+    // job 685: the merge rows go in under their jobs (shownRows stays the job rows: the drag rules of a job never see a merge row)
+    var drawn = tab === 'list' ? withMergeRows(data, rows, can, nowMs) : rows;
+    shownMerges = drawn.filter(function (r) { return r.kind === 'merge'; });
+    shownMerges.forEach(function (r) { var mk = mvSent['m' + r.topic + ':' + r.after]; r.moving = !!mk && pendingState(mk, data, nowMs).phase === 'sending'; });
     var tbody = wrap.children[0].children[1];
     var before = {};
     Array.prototype.slice.call(tbody.children).forEach(function (e) { before[e.getAttribute('data-key')] = rectOf(e).top; });
-    D.sync(tbody, rows.map(function (r) { return D.rowSpec(r, can ? rowHooks : { open: rowHooks.open, href: rowHooks.href, openMerge: rowHooks.openMerge, mergeHref: rowHooks.mergeHref, watch: rowHooks.watch }); }));
+    D.sync(tbody, drawn.map(function (r) { return r.kind ? D.mergePointRowSpec(r, can ? rowHooks : {}) : D.rowSpec(r, can ? rowHooks : { open: rowHooks.open, href: rowHooks.href, openMerge: rowHooks.openMerge, mergeHref: rowHooks.mergeHref, watch: rowHooks.watch }); }));
     // a row that landed somewhere else slides there (a CSS transition; none with reduced motion)
     var calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!calm) Array.prototype.slice.call(tbody.children).forEach(function (e) {

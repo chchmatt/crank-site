@@ -37,8 +37,6 @@ code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88e
 <p><strong>Why has a topic got no runner?</strong> Its card always says why, for example all runners busy, paused (a topic), scheduled, a usage limit, or nothing left to build. → <a href="topics.html#a-topic-with-no-runner-always-says-why">Topics</a></p>
 <p><strong>Why did a job stop with &quot;it used more memory than its cap&quot;?</strong> The runner went over the memory cap set for its controller, so its task was ended and the job On hold. Raise the cap in project settings, or resume it. → <a href="runners.html#how-many">Runners: how many</a></p>
 <h2 id="usage-and-schedules">Usage and schedules</h2>
-<p><strong>Why did runners stop starting jobs?</strong> Your Claude usage reached the threshold you set. Crank checks every minute and starts again as soon as you're under it. → <a href="usage-and-schedules.html#the-usage-threshold">Usage</a></p>
-<p><strong>Can Crank see or share my Claude usage?</strong> Your computer reads it to decide whether to start jobs. No figure ever leaves your computer. → <a href="usage-and-schedules.html#the-usage-threshold">Usage</a></p>
 <p><strong>My topic's window closed. Was its job stopped?</strong> No. A window only controls when jobs start; a running job always finishes. → <a href="usage-and-schedules.html#schedules">Schedules</a></p>
 <h2 id="merging">Merging</h2>
 <p><strong>My topic says &quot;Pushed, awaiting merge&quot; or &quot;Pull request open&quot;. What now?</strong> That topic is set to Just push or Open a pull request. Merge it on GitHub; Crank notices within about 5 minutes (or press Refresh) and marks its jobs Merged. → <a href="merging.html#how-a-topic-reaches-its-base">How a topic reaches its base</a></p>
