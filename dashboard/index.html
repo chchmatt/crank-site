@@ -110,7 +110,7 @@ main{padding:16px 0 48px}
   'use strict';
   var API = 'https://api.crankbuild.com', SIGNIN_TEXT = '{"authority":"https://crankbuild.ciamlogin.com/crankbuild.onmicrosoft.com","clientId":"3c327f1c-d6e8-48f0-824b-adbee2091b04","scope":"api://523c0344-ed52-4298-8804-c20f55e56941/access"}';
   var CHECK_EVERY = 30000;
-  // the alert kinds a person may choose (the same list, in the same order, as api/src/alert-kinds.js: scripts/test-dashboard-page.js checks it)
+  // the alert kinds a person may choose (the same list, in the same order, as api/src/alert-kinds.js: scripts/tests/test-dashboard-page.js checks it)
   var KINDS = [['needs-you', 'Needs operator'], ['built', 'Job built'], ['merged', 'Job merged'], ['failed', 'Job failed or blocked'], ['usage-limit', 'Usage limit hold'], ['merge-failed', 'Merge failed']];
   var FORGET_ASK1 = 'This permanently deletes your account. You will lose all access to your projects, their jobs and everything in them, and it cannot be undone. Crank deletes your email and the key that reads what you wrote, and takes you out of every project. Your name will show as "Former user" in old records. To leave this browser only, use Sign out.';
   var ORPHAN_WORDS = 'These projects will be orphaned: no one will own them';
@@ -251,7 +251,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (hr < 48) return hr === 1 ? '1 hour ago' : hr + ' hours ago';
     return Math.round(hr / 24) + ' days ago';
   }
-  /** Projects that need the operator first, the rest in the order given. */
+  /** Projects that need an operator first, the rest in the order given. */
   function sortProjects(list) {
     return list.map(function (p, i) { return { p: p, i: i }; })
       .sort(function (a, b) { return (b.p.needsOperator > 0 ? 1 : 0) - (a.p.needsOperator > 0 ? 1 : 0) || a.i - b.i; })

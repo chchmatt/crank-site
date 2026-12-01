@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the Merge cranker works | Crank help</title><meta name="description" content="1. The Merge cranker merges a lane that is ready into its base branch (main, or another base such as version-2). It does not build jobs: the lane's own cranker does that. Why: building and merging are">
+<link rel="canonical" href="https://crankbuild.com/help/merge-cranker.html">
+<link rel="icon" href="/favicon.ico"><style>pre{overflow-x:auto;background:#25243a;border:1px solid #3a3957;border-radius:6px;padding:12px;line-height:1.35}pre code{background:none;border:0;padding:0;white-space:pre}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#1c1b29;color:#f4efe2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+a{color:#ff5a36}a:hover{color:#ff8a70}.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+nav.top{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:4px 0 16px;border-bottom:1px solid #3a3957;margin-bottom:24px}
+nav.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0 .5em}h2{font-size:1.35rem;line-height:1.3;margin:2em 0 .6em;padding-top:.4em;border-top:1px solid #3a3957}h3{font-size:1.1rem;margin:1.6em 0 .4em}
+p,ul,ol{margin:.7em 0}li{margin:.35em 0}ul ul,ol ul{margin:.3em 0}
+code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88em;background:#25243a;border:1px solid #3a3957;border-radius:4px;padding:1px 5px}
+.table{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;background:#25243a}th,td{border:1px solid #3a3957;padding:8px 10px;text-align:left;vertical-align:top}th{color:#a9a5bf;font-weight:600}
+.lead{color:#a9a5bf}footer{margin-top:48px;padding-top:16px;border-top:1px solid #3a3957;color:#a9a5bf;font-size:.9rem}footer a{display:inline-flex;align-items:center;min-height:44px}</style></head>
+<body><div class="wrap"><nav class="top"><a href="/">Crank</a><a href="words.html">Glossary</a><a href="/help/">&larr; All help pages</a></nav>
+<main>
+<h1 id="how-the-merge-cranker-works">How the Merge cranker works</h1>
+<p><em>The one process that moves a finished lane into your main code, and what it does when something goes wrong.</em></p>
+<h2 id="what-the-merge-cranker-is">What the Merge cranker is</h2>
+<ol><li><strong>The Merge cranker merges a lane that is ready into its base branch</strong> (<code>main</code>, or another base such as <code>version-2</code>). It does not build jobs: the lane's own cranker does that. <em>Why:</em> building and merging are different work, so a merge never takes a place away from a cranker that is building.</li><li><strong>A project has up to &quot;Max merge crankers&quot; going at once</strong> (2 by default, 1 to 5; the project setting is still called &quot;Max merge workers&quot; on the status page today). The oldest request goes first, and only one merge into a base branch runs at a time. See <a href="merging.html#merge-crankers">Merging</a>.</li><li><strong>Its card is on the status page, after the lane crankers.</strong> While it works the card shows the lane and the base (&quot;merging api into main&quot;), the step it is on (<strong>Testing</strong>, <strong>Merging</strong>), and the process number. While it tests or merges, the bar fills against the usual time of that step. <em>Why:</em> you can see at a glance whether a merge is moving or stuck.</li></ol>
+<p><em>Source: CB-20567.</em></p>
+<h2 id="the-round-loop">The round loop</h2>
+<p>The Merge cranker works in <strong>rounds</strong>, six at most. The reason for the rounds: other lanes keep merging into the same base while this one is being tested, so the base can move at any time, and a merge must be tested against the base it is merging into.</p>
+<ol><li><strong>It merges the base branch (<code>main</code> here) into the lane's branch.</strong> If the lane and the base changed the same lines, it stops here (see &quot;How a conflict is fixed&quot; below).</li><li><strong>It runs the tests at the level set for the lane.</strong> The level is fixed before the loop starts, so every later round uses the same level: full suite, light checks or none.</li><li><strong>After the tests it checks whether the base moved while they ran.</strong> If it did, it merges the base in again and runs the tests again: the next round.</li><li><strong>Just before it moves the base it checks once more.</strong> If the base moved at the last moment, it goes round again.</li><li><strong>Only when the lane is up to date does it merge into the base.</strong> This step is never interrupted.</li><li><strong>After six rounds with the base still moving, it fails</strong> with &quot;the main branch kept moving&quot;. <em>Why a limit:</em> a base that never stops moving would keep a merge going for ever.</li></ol>
+<p><em>Source: CB-20567.</em></p>
+<h2 id="the-flowchart">The flowchart</h2>
+<p><img src="merge-cranker.svg" alt="The round loop: merge the base in, run the tests, check whether the base moved, check again just before the move, then merge into the base" style="max-width:100%;height:auto"></p>
+<p>The same chart as text, for any screen:</p>
+<pre><code> A lane is ready to merge
+            |
+            v
+ +-------------------------------+
+ | 1. Merge the base (main)      | &lt;-----------------+
+ |    into the lane's branch     |                   |
+ +-------------------------------+                   |
+            |  (a conflict: stop, see below)         |
+            v                                        |
+ +-------------------------------+                   |
+ | 2. Run the tests              |                   |
+ |    (full, light or none)      |                   |
+ +-------------------------------+                   |
+            |  (a test fails: stop, see below)       |
+            v                                        |
+   3. Did the base move  --- yes: next round --------+
+      while the tests ran?                           |
+            | no                                     |
+            v                                        |
+   4. Did it move at the --- yes: next round --------+
+      last moment?
+            | no
+            v
+ +-------------------------------+
+ | 5. Merge the lane into the    |
+ |    base. Never interrupted.   |
+ +-------------------------------+
+            |
+            v
+         Merged
+
+ After the sixth round with the base still moving:
+ fail with &quot;the main branch kept moving&quot;.</code></pre>
+<p><em>Source: CB-20567.</em></p>
+<h2 id="the-three-test-levels">The three test levels</h2>
+<ol><li><strong>Full suite</strong> (the default): every test the project has.</li><li><strong>Light checks only:</strong> the base is brought in and only the checks for what the lane changed are run. Much faster.</li><li><strong>None:</strong> the base is brought in and the lane is merged with no tests at all. It is your choice and your risk.</li><li><strong>Where you set it:</strong> each lane's <strong>Tests before merge</strong> in the project settings, and the project's <strong>Default for lanes</strong> for lanes that have not chosen. See <a href="merging.html#tests-before-a-lane-merges">Merging</a>.</li><li><strong>A conflict stops the merge at every level, even &quot;none&quot;.</strong> <em>Why:</em> a conflict is not a test: the code cannot be put together until a person or a cranker settles it.</li></ol>
+<p><em>Source: CB-207, CB-20567.</em></p>
+<h2 id="when-something-fails">When something fails</h2>
+<ol><li><strong>The Merge cranker never fixes anything itself.</strong> It stops, writes down what failed (the stage, the check, the files in conflict, the end of the output), and goes. <em>Why:</em> it merges; fixing is building, and building is a cranker's work, on a job you can see.</li><li><strong>The controller makes a fix job</strong> at the top of that lane's jobs, titled &quot;Fix at the merge to main: ...&quot; followed by the check that failed, or &quot;conflict with main&quot;. The lane's jobs stay <strong>Built</strong> and the lane says &quot;merge blocked, fix job CB-n&quot;.</li><li><strong>A cranker builds the fix job like any other job.</strong> For a failed test, it first runs that one failed test alone until it passes, then runs the light checks of the files it touched.</li><li><strong>Then the whole merge starts again from step 1</strong> of the round loop, at the lane's own level. The merge then runs every test again, not only the one that failed. <em>Why:</em> the fix may have broken something else, and the base may have moved while it was built.</li><li><strong>If another lane failed the same way,</strong> this lane does not make a second fix job. It waits for the first lane's fix (&quot;waiting for the fix in lane page&quot;), and no try is counted for it.</li></ol>
+<p><em>Source: CB-31, CB-20567.</em></p>
+<h2 id="how-a-conflict-is-fixed">How a conflict is fixed</h2>
+<p>A conflict means the lane and the base changed the same lines. The Merge cranker meets it in step 1 and <strong>stops at once</strong>. It undoes the half-made merge, so the lane's branch is clean and neither side has been chosen.</p>
+<ol><li><strong>The controller makes a fix job</strong> named &quot;Fix at the merge to main: conflict with main&quot;, and lists the files in conflict.</li><li><strong>The cranker that builds it merges the base into the lane's branch,</strong> the same merge the Merge cranker tried, and this time keeps it open.</li><li><strong>It opens each conflicted file and keeps what both sides meant.</strong> It never settles a conflict by taking one side whole. <em>Why:</em> both sides are finished, tested work; throwing away one side loses a job.</li><li><strong>It runs the tests that failed, or the checks of the files it touched,</strong> and commits.</li><li><strong>The Merge cranker tries again</strong> from step 1; this time the base is already in the lane, so the merge goes through, unless the base has moved again.</li></ol>
+<p><strong>A worked example.</strong> The page lane renamed the word &quot;Shop&quot; to &quot;Store&quot; in <code>menu.js</code>. While it waited to merge, another job added a new line to <code>menu.js</code> that still says &quot;Shop&quot;. Both changed the same lines, so the merge stops. The fix job's cranker merges the base in, opens <code>menu.js</code>, and finds both: the new word on one side, the new line on the other. It keeps the new word <em>and</em> the new line, so the new line now says &quot;Store&quot;. It runs the checks for <code>menu.js</code>, commits, and the merge runs again and passes.</p>
+<p><em>Source: CB-31, CB-20567.</em></p>
+<h2 id="how-many-tries">How many tries</h2>
+<ol><li><strong>After 3 failed merges in a row for a lane, the lane is marked Needs operator.</strong> The controller then skips it and makes no more fix jobs. The count starts again from zero after any merge that works. <em>Why:</em> a fix that does not hold three times in a row needs a person, not a fourth guess, and a loop of fix jobs would use up your Claude plan. A later job (20568) will make this number a setting, 5 by default; until then it is 3.</li><li><strong>What you do then:</strong> read the reason on the lane's card (&quot;merge failed three times: ...&quot;), fix the cause by hand or write a job for it, and ask for another try (<strong>Test and merge after current job</strong>, or Release if the lane is held).</li><li><strong>Keep the PC awake while a merge runs.</strong> A PC that goes to sleep during a merge stops it part way, and that counts as a failed try today. <em>Why:</em> the Merge cranker runs on your computer.</li></ol>
+<p><em>Source: CB-31, CB-20567.</em></p>
+<h2 id="examples">Examples</h2>
+<ol><li><strong>Nothing new on main (about 6 minutes).</strong> Step 1 finds nothing to bring in. The full suite runs for 5 minutes and passes. The base has not moved. The lane merges into <code>main</code>: one round.</li><li><strong>Main moves while the tests run (about 12 minutes).</strong> At 10:00 the Merge cranker starts testing. At 10:05 another lane merges into <code>main</code>. The tests pass, but step 3 sees the base moved. Round 2 merges <code>main</code> in again, runs the tests again at the same level, passes, and merges at 10:11: two rounds.</li><li><strong>A test fails.</strong> At 14:00 the full suite fails in <code>menu.test.js</code>. The Merge cranker stops. The controller makes &quot;Fix at the merge to main: node scripts/tests/test-menu.js&quot; at the top of the lane. The lane's cranker builds it by about 14:20, and a fresh merge starts at step 1 and runs the whole suite again.</li><li><strong>A conflict.</strong> Step 1 stops on <code>menu.js</code>. The fix job &quot;Fix at the merge to main: conflict with main&quot; is built as above, and the merge starts again.</li></ol>
+<p><em>Source: CB-20567.</em></p>
+<h2 id="where-to-look">Where to look</h2>
+<ol><li><strong>The Merge history tab</strong> on the status page: each line is a merge with its lane, base, result, test time and test level (&quot;merged with the full suite&quot;, &quot;merged with light checks (14 tests)&quot;, &quot;merged without tests&quot;). Open a line for its merge commit and the jobs it carried.</li><li><strong>The Merge cranker's card</strong> for what it is doing now.</li><li><strong>The lane's card</strong> for &quot;merge blocked, fix job CB-n&quot;, or the reason it needs an operator.</li></ol>
+<p><em>Source: CB-18, CB-20567.</em></p>
+</main>
+<footer><a href="/help/">Help index</a> &middot; <a href="words.html">Glossary</a> &middot; <a href="/">crankbuild.com</a> &middot; <a href="/privacy.html">Privacy</a></footer></div></body></html>
