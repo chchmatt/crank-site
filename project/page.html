@@ -38,13 +38,12 @@ header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #acctnote{font-size:12px;color:var(--muted)}
 #acctnote:empty{display:none}
 /* job 38: the gripper, the pinned rows, a row that is being dragged or moved, and the toast. The gripper and the arrows draw their marks with CSS, so the cell's own text stays the job number and the note. */
-.grip,.cgrip{border:0;background:transparent;color:var(--muted);padding:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.grip{border:0;background:transparent;color:var(--muted);padding:0;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .grip{width:28px;min-height:44px;margin-right:4px;font-size:16px;line-height:1}
 .grip::before{content:"\22EE\22EE"}
-.cgrip[hidden]{display:none!important}
 /* job 121: a row that cannot be dragged keeps an empty space the gripper's width, so every number and title start at the same place; the space holds nothing focusable */
 .grip[hidden]{display:inline-block;visibility:hidden;pointer-events:none}
-.grip:hover,.grip:focus-visible,.cgrip:hover{color:var(--accent)}
+.grip:hover,.grip:focus-visible{color:var(--accent)}
 td.num{white-space:nowrap}
 /* job 685: a merge row is a thin row attached to the job above it; its gripper shows on hover or focus (and always on a touch screen, where it is a press and hold) */
 tr.mrg td{padding:2px 8px;font-size:12px;color:var(--muted);border-top:1px dashed var(--border);background:transparent}
@@ -60,8 +59,6 @@ tr.mrg.dragging td{background:var(--warm)}
 .joblink{background:none;border:0;padding:0 1px;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
 .joblink:focus-visible{outline:2px solid var(--amber)}
 tr.hl{outline:2px solid var(--amber);outline-offset:-2px}
-.cgrip{display:inline-block;width:18px;height:18px;margin-left:4px;font-size:12px;line-height:18px;text-align:center}
-.cgrip::before{content:"\22EE\22EE"}
 tr.pin-owner td{background:var(--warm)}
 tr.pin-owner td.state span,tr.pin-owner td.state{font-weight:700}
 tr.pin-owner td.num{box-shadow:inset 3px 0 0 var(--amber)}
@@ -210,6 +207,8 @@ button.sending .busy{display:inline-block;margin-right:6px;animation:crank-turn 
 @media (prefers-reduced-motion:reduce){#hold .busy,.question .busy,.srow .busy,.jpick .busy{animation:none}}
 /* job 59: a question a runner asked the operator: a box at the top with the job, the line, then Approve / Reject, a text box and Send, or the command and Done */
 #questions{margin-top:12px}
+.question.leaving{overflow:hidden;box-sizing:border-box;transition:height .25s ease,opacity .25s ease,padding .25s ease,margin .25s ease}
+@media (prefers-reduced-motion:reduce){.question.leaving{transition:none}}
 .question{border:1px solid var(--amber);border-radius:12px;padding:12px;margin-bottom:8px;background:var(--surface)}
 .question .qh{font-size:13px;font-weight:600;color:var(--amber)}
 .question .ql{margin-top:4px;font-size:14px;overflow-wrap:anywhere}
@@ -580,7 +579,8 @@ function makeSignIn(env) {
     if (!app || !account) return Promise.reject(new Error('not signed in'));
     return app.acquireTokenSilent({ scopes: scopes, account: account, forceRefresh: !!fresh }).then(function (r) { return r.accessToken; }, function (e) {
       var code = e && e.errorCode ? String(e.errorCode) : '';
-      if (/interaction_required|login_required|consent_required|no_tokens_found|invalid_grant/.test(code)) { app.acquireTokenRedirect({ scopes: scopes, account: account }); }
+      // (job 20563) no account here: MSAL would send the internal user name as login_hint, which the tenant asks a password for
+      if (/interaction_required|login_required|consent_required|no_tokens_found|invalid_grant/.test(code)) { app.acquireTokenRedirect({ scopes: scopes, prompt: 'select_account' }); }
       throw new Error('sign-in needed');
     });
   }
@@ -679,7 +679,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   var STALE_MS = 2 * 60 * 1000; // the crank in the header stops when the data is older than this
   var INBOX_KEY = 'crank-inbox';
   var TAB_KEY = 'crank-tab';
-  var DONE_STEP = 20;
+  var DONE_STEP = 20, MERGE_STEP = 100; // (job 20552: the Merge history tab shows 100 at a time)
   var TABS = [['list', 'Jobs'], ['merges', 'Merge history']];
   // the words and the symbols of a state: a state is never told by colour alone
   var ST = {
@@ -790,8 +790,10 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (t === 'urgent') return 'main';
     return t.indexOf('hotfix-') === 0 && t.length > 7 ? t.slice(7) : '';
   }
-  function topicWords(d, t) { var b = hotfixBase(d, t); return b ? '⚡ Hot-fix · ' + b : (t || ''); }
-  function nameWords(t, d) { var b = hotfixBase(d, t); return b ? '⚡ Hot-fix runner · ' + b : runnerName(t); }
+  /** Job 20526: the lane shown for a stored topic name (the upload's `laneNames`: an old topic through the lane list's map); a name not in it is shown as it is. */
+  function shownLane(d, t) { var m = d && d.laneNames && typeof d.laneNames === 'object' ? d.laneNames : null; return m && typeof m[t] === 'string' && m[t] ? m[t] : (t || ''); }
+  function topicWords(d, t) { var b = hotfixBase(d, t); return b ? '⚡ Hot-fix · ' + b : shownLane(d, t); }
+  function nameWords(t, d) { var b = hotfixBase(d, t); return b ? '⚡ Hot-fix runner · ' + b : (typeof t === 'string' ? runnerName(shownLane(d, t)) : runnerName(t)); }
   function agoWords(ms) {
     var s = Math.max(0, Math.round(ms / 1000));
     if (s < 60) return s + ' s';
@@ -885,12 +887,14 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function ownerListOf(d, open) {
     if (Array.isArray(d.ownerNeeds)) return d.ownerNeeds.filter(function (n) { return n && typeof n === 'object'; });
     var out = [];
+    var gone = (Array.isArray(d.cancelled) ? d.cancelled : []).map(function (c) { return c && c.number; }); // (job 20570)
+    open = open.filter(function (i) { return gone.indexOf(i.number) < 0; });
     open.forEach(function (i) {
       // job 165: a job counts if and only if its row shows Needs operator (the same rule as scripts/owner-needs.js `jobNeeds`)
       if (jobNeeds(i, !!questionOf(d, i.number))) out.push({ kind: 'job', number: i.number, title: clean(i.title), topic: topicOfItem(d, i), why: clean(i.needs || '') });
     });
     (d.questions || []).forEach(function (q) {
-      if (!q || !q.item) return;
+      if (!q || !q.item || gone.indexOf(q.item) >= 0) return;
       var have = out.filter(function (n) { return n.kind === 'job' && n.number === q.item; })[0];
       if (have) have.why = clean(q.say);
       else { var it0 = open.filter(function (i) { return i.number === q.item; })[0]; out.push({ kind: 'job', number: q.item, title: clean(q.title), topic: it0 ? topicOfItem(d, it0) : '', why: clean(q.say) }); }
@@ -898,7 +902,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var seen = {};
     var add = function (e) { var k = e.topic || e.title; if (seen[k]) return; if (e.topic && out.some(function (n) { return n.kind === 'job' && n.topic === e.topic; })) return; seen[k] = true; out.push(e); };
     if (d.fleet && Array.isArray(d.fleet.runners)) d.fleet.runners.forEach(function (r) { if (r && r.state === 'needs-you') add({ kind: 'runner', topic: r.topic || '', title: runnerName(r), why: clean(r.reason || 'the runner ended') }); });
-    (d.topics || []).forEach(function (t) { if (t && t.name && t.state === 'needs you') add({ kind: 'topic', topic: t.name, title: 'Topic ' + t.name, why: clean(t.why || t.syncNote || 'the topic needs the operator') }); });
+    (d.topics || []).forEach(function (t) { if (t && t.name && t.state === 'needs operator') add({ kind: 'topic', topic: t.name, title: 'Topic ' + t.name, why: clean(t.why || t.syncNote || 'the topic needs the operator') }); });
     return out;
   }
   /** The state of one row of the list. */
@@ -1073,7 +1077,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   }
   /**
    * The one plain line a topic says about its next merge, only when its merge failed (the controller's note starts "merge blocked" or the topic waits for another topic's fix, or it needs the operator), else ''.
-   * "Merge blocked: needs operator" only when a person is needed (no fix job, the fix job needs the operator, or the topic is parked or needs you); never "blocked" while a fix job is queued or building.
+   * "Merge blocked: needs operator" only when a person is needed (no fix job, the fix job needs the operator, or the topic is parked or needs the operator); never "blocked" while a fix job is queued or building.
    * "Merges after CB-132 fixes a clash" when that fix job is the last thing left; otherwise the topic's own rule: "Merges when the page topic is built: 6 jobs to go (next CB-74)", or the controller's words for another rule.
    */
   function mergeConditionOf(d, name) {
@@ -1082,7 +1086,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var why = typeof tp.why === 'string' ? tp.why : '';
     var fm = /^merge blocked, fix job (\d+)/.exec(why);
     var parked = /^waiting for the fix in topic /.test(why);
-    var failedMerge = tp.state === 'needs you' && /^(the )?merge failed/i.test(why); // (job 144: only a merge that failed; a GitHub clash or a question also puts a topic in "needs you")
+    var failedMerge = tp.state === 'needs operator' && /^(the )?merge failed/i.test(why); // (job 144: only a merge that failed; a GitHub clash or a question also puts a topic in "needs operator")
     if (!fm && !parked && !failedMerge) return '';
     var items = d && Array.isArray(d.items) ? d.items : [];
     var fix = fm ? items.filter(function (i) { return i.number === Number(fm[1]) && isOpen(i); })[0] : null;
@@ -1257,6 +1261,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
    * for example "page runner" or "app"). Text the operator typed is shown as typed, apart from that first letter. Old progress files and anything missed are caught here.
    */
   function sentence(text, d) {
+    d = pageOldWords(d); // (job 716)
     var t = String(text == null ? '' : text);
     if (!t) return t;
     var c = t.charAt(0);
@@ -1382,6 +1387,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
 
   /** Everything the page shows, worked out from one progress file. Pure: the same file gives the same answer. */
   function buildModel(d, nowMs) {
+    d = pageOldWords(d); // (job 716: the data may say cranker and lane; the page reads runner and topic)
     var items = Array.isArray(d.items) ? d.items : [];
     var open = items.filter(isOpen);
     var openSet = {};
@@ -1495,6 +1501,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       : { working: false, line: mc && typeof mc.line === 'string' ? clean(mc.line).slice(0, 60) : '' };
 
     // the merge runner (one card; always there)
+    function mergePid(dd, rs) { var r = rs.filter(function (x) { return Number.isInteger(x.pid) && x.pid > 0; })[0], w = dd.mergeWorker; return r ? r.pid : w && Number.isInteger(w.pid) && w.pid > 0 ? w.pid : 0; } // (job 20565)
     var merging = (d.topics || []).filter(function (t) { return t && t.state === 'merging'; })[0];
     // job 177: only real waiting counts: a topic that is one of the project's current topics (it has an open job, or a Built job not yet on main) and has at least one Built job not yet on main; whatever else its state says is ignored
     var waitingMerge = (d.topics || []).filter(function (t) { return t && t.state === 'waiting to merge' && items.some(function (i) { return i.jobState === 'built' && topicOfItem(d, i) === t.name; }); }).map(function (t) { return t.name; });
@@ -1516,8 +1523,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       // job 673: the bar fills by the time so far against this step's recorded time; past it, full and "longer than usual"; stripes only with no recorded time
       var fillGuess = stepGuess(first), fillAt = Date.parse(first.stepAt || ''), fill = null;
       if (fillGuess > 0 && !isNaN(fillAt)) { var spent = Math.max(0, nowMs - fillAt) / 1000; fill = { pct: Math.min(100, Math.round(spent / fillGuess * 1000) / 10), over: spent >= fillGuess }; }
-      m.merge = { state: 'merging', step: first.step, sym: testing ? '◈' : '▶', word: testing ? 'Testing' : 'Merging', fill: fill, tests: skipM.tests, line: steps.map(function (x) { return stepLine(x, steps.length > 1, nowMs); }).join(' · ') + skipM.text + (mwLines.length ? ' · ' + mwLines.join(' · ') : ''), srLine: steps.map(function (x) { return stepLine(x, steps.length > 1, Math.floor(nowMs / 60000) * 60000); }).join(' · ') + skipM.text + (mwLines.length ? ' · ' + mwLines.join(' · ') : '') };
-    } else if (mrLines.length || merging) m.merge = { state: 'merging', sym: '▶', word: 'Merging', tests: mergeSkipLine(d, merging ? [merging.name] : []).tests, line: (mrLines.length ? mrLines.join(' · ') : 'merging ' + merging.name + ' into ' + (baseOfTopic(d, merging.name) || 'main')) + mergeSkipLine(d, merging ? [merging.name] : []).text + (mwLines.length ? ' · ' + mwLines.join(' · ') : '') };
+      m.merge = { state: 'merging', pid: mergePid(d, runs2), step: first.step, sym: testing ? '◈' : '▶', word: testing ? 'Testing' : 'Merging', fill: fill, tests: skipM.tests, line: steps.map(function (x) { return stepLine(x, steps.length > 1, nowMs); }).join(' · ') + skipM.text + (mwLines.length ? ' · ' + mwLines.join(' · ') : ''), srLine: steps.map(function (x) { return stepLine(x, steps.length > 1, Math.floor(nowMs / 60000) * 60000); }).join(' · ') + skipM.text + (mwLines.length ? ' · ' + mwLines.join(' · ') : '') };
+    } else if (mrLines.length || merging) m.merge = { state: 'merging', pid: mergePid(d, runs2), sym: '▶', word: 'Merging', tests: mergeSkipLine(d, merging ? [merging.name] : []).tests, line: (mrLines.length ? mrLines.join(' · ') : 'merging ' + merging.name + ' into ' + (baseOfTopic(d, merging.name) || 'main')) + mergeSkipLine(d, merging ? [merging.name] : []).text + (mwLines.length ? ' · ' + mwLines.join(' · ') : '') };
     else if (held) m.merge = { state: 'held', sym: '▣', word: 'Held', line: 'Pause all is on: nothing new is merged' };
     else m.merge = { state: 'idle', sym: '○', word: 'Idling', line: ((mwLines.length || waitingMerge.length) ? 'Waiting to merge' : 'Nothing to merge') + (merged.length ? ' · last: ' + merged[merged.length - 1] : '') };
     // job 162: how long the stage has stood ("checks, 12 minutes"), from the worker's own time; past the check limit the words turn to the warning colour (the Testing and Merging lines count their own time)
@@ -1621,18 +1628,21 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     known.forEach(function (t) { addChip(t.name); }); // (topics with no open job follow at the end)
     var perTopic = {};
     m.rows.list.forEach(function (r) { var id = r.topicId || ''; if (!id) return; var t = id.slice(6); addChip(t); (perTopic[id] = perTopic[id] || {})[r.group] = ((perTopic[id] || {})[r.group] || 0) + 1; });
-    var hotFirst = chipTopics.filter(function (t) { return isHotTopic(t); }).concat(chipTopics.filter(function (t) { return !isHotTopic(t); }));
+    // job 20543: a hot-fix is a flag on a job (its "Hot-fix" tag and its base), never a lane: no "Hot-fix · main" chip. Its rows stay in the list with their tag.
+    var hotFirst = chipTopics.filter(function (t) { return t && !isHotTopic(t); });
+    // job 20514: the lane chips show A to Z by lane name (case does not matter), whatever order their jobs have in the list; the no-lane chip stays last
+    hotFirst.sort(function (a, b) { var x = String(topicWords(d, a) || a).toLowerCase(), y = String(topicWords(d, b) || b).toLowerCase(); return x < y ? -1 : x > y ? 1 : 0; });
     if (byTopic['']) hotFirst.push('');
     m.chips.list = hotFirst.map(function (t) { return { id: 'topic:' + t, label: topicWords(d, t) || 'no topic', count: (byTopic[t] || []).length, state: cardBy[t] ? cardBy[t].state : '', topic: t, base: t ? laneBaseOf(d, t) : '', groups: perTopic['topic:' + t] || {} }; });
     // job 18: the merge runner's runs, newest first as they come: topic, branch, start (HH:MM, with the date when not today), run time, result, issue
     var today = new Date(nowMs);
     m.rows.merges = runs.filter(function (r) { return r && typeof r === 'object'; }).map(function (r, n) {
       var at = new Date(r.at);
-      var day = isNaN(at.getTime()) || (at.getFullYear() === today.getFullYear() && at.getMonth() === today.getMonth() && at.getDate() === today.getDate()) ? '' : TF.day(at) + ' ';
+      var day = isNaN(at.getTime()) ? '' : TF.day(at) + ' '; // (job 20552: Started always has the date)
       var res = MERGE_RES[r.result] || { sym: '?', word: clean(String(r.result || 'unknown')), cls: '' };
-      return { key: 'g' + n + '-' + String(r.at) + '-' + String(r.topic), topic: clean(r.topic), branch: clean(r.branch), started: day + clockOf(r.at), took: typeof r.tookSec === 'number' ? agoWords(r.tookSec * 1000) : '', sym: res.sym, word: res.word, cls: res.cls, issue: clean(r.issue || ''),
+      return { key: 'g' + n + '-' + String(r.at) + '-' + String(r.topic), topic: shownLane(d, clean(r.topic)), base: clean(r.base || '') || laneBaseOf(d, clean(r.topic)), started: day + clockOf(r.at), took: typeof r.tookSec === 'number' ? agoWords(r.tookSec * 1000) : '', sym: res.sym, word: res.word, cls: res.cls, issue: clean(r.issue || ''),
         // job 124: when it ended (the start plus the run time when an old line has no end), how many jobs it merged, and the number that opens its own page (an old line has none)
-        ended: (function () { var e = r.endedAt ? new Date(r.endedAt) : (typeof r.tookSec === 'number' && !isNaN(at.getTime()) ? new Date(at.getTime() + r.tookSec * 1000) : null); if (!e || isNaN(e.getTime())) return ''; return (e.getFullYear() === today.getFullYear() && e.getMonth() === today.getMonth() && e.getDate() === today.getDate() ? '' : TF.day(e) + ' ') + clockOf(e.toISOString()); })(),
+        ended: (function () { var e = r.endedAt ? new Date(r.endedAt) : (typeof r.tookSec === 'number' && !isNaN(at.getTime()) ? new Date(at.getTime() + r.tookSec * 1000) : null); if (!e || isNaN(e.getTime())) return ''; return (!isNaN(at.getTime()) && e.getFullYear() === at.getFullYear() && e.getMonth() === at.getMonth() && e.getDate() === at.getDate() ? '' : TF.day(e) + ' ') + clockOf(e.toISOString()); })(), // (job 20552: the date on Ended only when it is not Started's day)
         jobsN: Array.isArray(r.jobs) ? r.jobs.length : 0, num: Number.isInteger(r.number) && r.number > 0 ? r.number : 0 };
     });
 
@@ -1769,12 +1779,14 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   var FAST_EVERY_MS = 3000; // the page looks again at most this often while it waits for the answer
   var SHOW_ANSWER_MS = 6000; // a refusal or a "not confirmed" stays this long
   /** Where a sent command is: sending (nothing back yet), confirmed (the result is in the data and ok), refused (the result is in and not ok), timeout (2 minutes, nothing back), failed (it could not even be sent), none. */
+  /** Job 20570: is the job really cancelled (or gone) in the data the page has? A cancel stays "Cancelling…" until it is. */
+  function jobGone(d, n) { return (d && Array.isArray(d.cancelled) ? d.cancelled : []).some(function (c) { return c && c.number === n; }) || !(d && Array.isArray(d.items) ? d.items : []).some(function (i) { return i && i.number === n; }); }
   function pendingState(sent, d, nowMs) {
     if (!sent) return { phase: 'none', words: '' };
     var res = (d && Array.isArray(d.results) ? d.results : []).filter(function (x) { return x && x.id === String(sent.id).slice(0, 36); })[0];
-    if (res) return res.ok ? { phase: 'confirmed', words: '' } : { phase: 'refused', words: 'Refused: ' + (res.why || 'no reason given') };
+    if (res) return res.ok ? (sent.untilGone && !jobGone(d, sent.untilGone) ? { phase: 'sending', words: sent.sending || 'Cancelling…' } : { phase: 'confirmed', words: '' }) : { phase: 'refused', words: 'Refused: ' + (res.why || 'no reason given') };
     if (sent.failed) return { phase: 'failed', words: sent.failed };
-    if (nowMs - sent.at >= PENDING_MS) return { phase: 'timeout', words: 'Not confirmed yet: the controller did not answer. The page shows it as it was; the operator can press again.' };
+    if (nowMs - sent.at >= (sent.timeoutMs || PENDING_MS)) return { phase: 'timeout', words: 'Not confirmed yet: the controller did not answer. The page shows it as it was; the operator can press again.' };
     return { phase: 'sending', words: sent.sending || (sent.want === 'release' ? 'Resuming…' : 'Pausing…') };
   }
   /** Should the page fetch its data again now: only while a command waits for its answer, at most every 3 seconds, for at most 2 minutes. */
@@ -1920,27 +1932,6 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   }
   /** The move command of the page: the job and where it goes. */
   function moveCommand(n, plan) { var c = { type: 'move', id: Number(n) }; if (plan.cmd.before !== undefined) c.before = plan.cmd.before; else c.after = plan.cmd.after; return c; }
-  /** The topics in the queue's order with the first and last job of each (from the data's queue), for dragging topics. */
-  function topicSpans(d) {
-    var q = (d && Array.isArray(d.queue) ? d.queue : []).filter(function (e) { return e && e.topic && Number.isInteger(e.number); }).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
-    var out = [], by = {};
-    q.forEach(function (e) { if (!by[e.topic]) { by[e.topic] = { topic: e.topic, first: e.number, last: e.number }; out.push(by[e.topic]); } else by[e.topic].last = e.number; });
-    return out;
-  }
-  /** Where a dropped topic goes: before the first job of the topic it was dropped before, or after the last job of the last topic. `i` is the index (0 to topics.length) among the topics as shown. */
-  function topicPlan(spans, name, i) {
-    var from = -1;
-    spans.forEach(function (t, k) { if (t.topic === name) from = k; });
-    if (from < 0) return { none: true };
-    var rest = spans.filter(function (t, k) { return k !== from; });
-    var at = i > from ? i - 1 : i;
-    at = Math.max(0, Math.min(at, rest.length));
-    if (at === from || !rest.length) return { none: true };
-    var cmd = { type: 'move-topic', topic: name };
-    if (at < rest.length) cmd.before = rest[at].first; else cmd.after = rest[rest.length - 1].last;
-    return { cmd: cmd, at: at, from: from };
-  }
-
   // ---------- drawing: each list is kept in step with the data, so a thing that did not change is not touched ----------
   /** Job 718: a topic is now a lane and a runner a cranker (words only). What a person reads says lane; the data keeps both names (topic, lane) and branch names such as topic-page are never touched. */
   function laneWords(t) { return typeof t === 'string' ? t.replace(/(^|[^-\w:\/.])(Topic|(?<!erge )Runner)(s?)(?![-\w\/]|:\S)/g, function (m, a, w, z) { return a + (w === 'Topic' ? 'Lane' : 'Cranker') + z; }).replace(/(^|[^-\w:\/.])(topic|(?<!erge )runner)(s?)(?![-\w\/]|:\S)/g, function (m, a, w, z) { return a + (w === 'topic' ? 'lane' : 'cranker') + z; }) : t; }
@@ -2010,16 +2001,17 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       return { key: 'merge', make: function () {
         var e = h('div', 'card merge');
         var tr = h('div', 'track'); tr.append(h('div', 'bar'));
-        e.append(h('div', 'nm', 'Merge runner'), h('div', 'st'), h('div', 'tt'), tr, crankMark());
+        e.append(h('div', 'nm', 'Merge cranker'), h('div', 'st'), h('div', 'tt'), tr, crankMark());
         return e;
       }, update: function (e) {
         var k = e.children;
         setCls(e, 'card merge ' + mg.state + (mg.turn ? ' turn' : '') + (mg.warn ? ' warn' : '') + (mg.fill ? ' timed' + (mg.fill.over ? ' over' : '') : ''));
         var bw = mg.fill ? mg.fill.pct + '%' : ''; if (k[3].children[0].style.width !== bw) k[3].children[0].style.width = bw;
         setText(k[1], mg.sym + ' ' + mg.word + (mg.fill && mg.fill.over ? ' \u00b7 longer than usual' : ''));
+        setPid(k[1], mg.pid || 0); // (job 20565)
         setText(k[2], mg.line);
         // job 168: screen readers get the same words, changed no more than once a minute (the line above changes every second)
-        var sr = 'Merge runner, ' + mg.word + (mg.fill && mg.fill.over ? ', longer than usual' : '') + (mg.srLine ? ': ' + mg.srLine : '');
+        var sr = 'Merge cranker, ' + mg.word + (mg.pid ? ', PID ' + mg.pid : '') + (mg.fill && mg.fill.over ? ', longer than usual' : '') + (mg.srLine ? ': ' + mg.srLine : '');
         if (e.getAttribute('aria-label') !== sr) e.setAttribute('aria-label', sr);
       } };
     }
@@ -2325,13 +2317,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     function mergeRowSpec(r, hooks) {
       return { key: r.key, make: function () {
         var tr = h('tr');
-        ['topic', 'branch', 'started nw', 'ended nw', 'took nw', 'result nw', 'jobsn nw', 'issue'].forEach(function (c) { tr.append(h('td', c)); }); // (job 209: Started, Ended, Run time, Result and Jobs never wrap)
+        ['topic', 'base nw', 'started nw', 'ended nw', 'took nw', 'result nw', 'jobsn nw', 'issue'].forEach(function (c) { tr.append(h('td', c)); }); // (job 209: Started, Ended, Run time, Result and Jobs never wrap)
         // job 124: a row with a number opens its own merge page (a real link in the first cell, and the whole row)
         tr.addEventListener('click', function (ev) { var t = ev && ev.target; if (t && t.tagName === 'A') return; if (hooks && hooks.open && tr._row && tr._row.num) hooks.open(tr._row.num); });
         return tr;
       }, update: function (tr) {
         tr._row = r;
-        var sig = [r.topic, r.branch, r.started, r.ended, r.took, r.sym, r.word, r.jobsN, r.num, r.issue].join('\u0001');
+        var sig = [r.topic, r.base, r.started, r.ended, r.took, r.sym, r.word, r.jobsN, r.num, r.issue].join('\u0001');
         if (tr._sig === sig) return;
         tr._sig = sig;
         var t = tr.children;
@@ -2343,31 +2335,23 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
           ml.addEventListener('click', function (ev) { if (ev && ev.preventDefault) ev.preventDefault(); if (hooks.open) hooks.open(r.num); });
           t[0].append(ml);
         } else setText(t[0], r.topic);
-        setText(t[1], r.branch); setText(t[2], r.started); setText(t[3], r.ended); setText(t[4], r.took);
+        setText(t[1], r.base); setText(t[2], r.started); setText(t[3], r.ended); setText(t[4], r.took);
         t[5].textContent = '';
         t[5].append(h('span', 'nw ' + r.cls, r.sym + ' ' + r.word)); // (job 124: the tick or cross and its word never wrap apart)
         setText(t[6], String(r.jobsN));
         setText(t[7], r.issue);
       } };
     }
-    function chipSpec(c, picked, pick, hooks) {
+    function chipSpec(c, picked, pick) {
       return { key: c.id, make: function () {
         var b = h('button', 'chip'); b.type = 'button';
         b.append(h('span', 'sym'), h('span', 'lb'), h('span', 'n'), h('span', 'sr'));
         b.addEventListener('click', function () { pick(b.getAttribute('data-key')); });
-        // job 38: a topic's chip can be dragged (the existing move-topic command), by its own small gripper
-        var g = h('span', 'cgrip');
-        g.hidden = true;
-        g.setAttribute('role', 'button');
-        g.addEventListener('pointerdown', function (ev) { if (hooks && hooks.down && b._topic) hooks.down(b, ev); });
-        b.append(g);
         b.append(h('span', 'bs'));
         return b;
       }, update: function (b) {
         var k = b.children;
         b._topic = c.topic || '';
-        k[4].hidden = !(c.topic && hooks && hooks.down);
-        k[4].setAttribute('aria-label', 'Move lane ' + (c.topic || ''));
         setCls(k[0], 'sym ' + c.state);
         k[0].setAttribute('aria-hidden', 'true');
         setText(k[0], c.state ? ST[c.state].sym : '');
@@ -2376,8 +2360,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         k[1].className = 'lb' + (c.topic ? ' ' + topicCls(c.topic) : ''); // (job 134)
         setCls(b, 'chip' + (isHotTopic(c.topic) ? ' urgent-chip' : '') + (c.empty ? ' empty' : '')); // (job 143: the urgent topic's chip has its own colour and the lightning icon)
         setText(k[2], String(c.count));
-        k[5].hidden = !c.base;
-        setText(k[5], c.base ? '→ ' + c.base : '');
+        k[4].hidden = !c.base;
+        setText(k[4], c.base ? '→ ' + c.base : '');
         setText(k[3], (c.state ? ', ' + ST[c.state].word.toLowerCase() : '') + (c.empty ? ', no jobs in this view' : ''));
         b.setAttribute('aria-pressed', picked[c.id] ? 'true' : 'false');
       } };
@@ -2495,7 +2479,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (!isBuilding && max === 0) closedWhy = 'Crankers are off';
       else if (!isBuilding && max !== null && building >= max && hasReady && !paused) closedWhy = 'Only ' + max + (max === 1 ? ' cranker' : ' crankers') + ' at a time';
       var booth = { state: isBuilding ? 'building' : closedWhy ? 'closed' : paused ? 'paused' : 'open', pid: card && card.pid ? card.pid : 0, why: closedWhy || (card && !isBuilding && card.state === 'waiting' && card.detail ? card.detail : '') };
-      return { name: t, label: hot ? '⚡ ' + t : t, base: base, hotfix: hot, paused: !!paused, booth: booth, held: '', cars: live, gone: gone, rows: live.map(function (c) { return c.row; }), cranker: card ? card.name : '' };
+      return { name: t, label: hot ? '⚡ ' + t : shownLane(d, t), base: base, hotfix: hot, paused: !!paused, booth: booth, held: '', cars: live, gone: gone, rows: live.map(function (c) { return c.row; }), cranker: card ? card.name : '' };
     });
     lanes.forEach(function (l) {
       if (l.hotfix) return;
@@ -2631,8 +2615,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
 
   if (typeof __crankExports === 'object' && __crankExports) {
     __crankExports.GRID_STATES = GRID_STATES; __crankExports.gridModel = gridModel; __crankExports.gridDropIndex = gridDropIndex; __crankExports.gridLaneAt = gridLaneAt; __crankExports.gridPlan = gridPlan; __crankExports.gridContrast = gridContrast; __crankExports.gridCarHeight = gridCarHeight; __crankExports.makeGrid = makeGrid;
-    __crankExports.makeSignIn = makeSignIn; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.topicSpans = topicSpans; __crankExports.topicPlan = topicPlan; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.makeLive = makeLive;
-    __crankExports.runnerControls = runnerControls; __crankExports.shownJob = shownJob; __crankExports.runnersEnded = runnersEnded; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.estimateLine = estimateLine; __crankExports.estimateVsActual = estimateVsActual; __crankExports.accuracyWords = accuracyWords; __crankExports.routeOf = routeOf; __crankExports.waitsFor = waitsFor; __crankExports.pickable = pickable; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.topicSpans = topicSpans; __crankExports.topicPlan = topicPlan; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.makeLive = makeLive; __crankExports.quickStart = quickStart; __crankExports.stampFromInput = stampFromInput; __crankExports.windowText = windowText; __crankExports.windowCommand = windowCommand; __crankExports.windowKindOf = windowKindOf; __crankExports.startCommand = startCommand; __crankExports.clockWords = clockWords; __crankExports.baseOfTopic = baseOfTopic; __crankExports.topicSquashOf = topicSquashOf; __crankExports.projectSquash = projectSquash; __crankExports.baseNameWhy = baseNameWhy; __crankExports.mergeLines = mergeLines; __crankExports.sentence = sentence; __crankExports.stalledWords = stalledWords; __crankExports.stalledOf = stalledOf; __crankExports.countdownWords = countdownWords; __crankExports.needsWords = needsWords; __crankExports.jobNeeds = jobNeeds; __crankExports.watchState = function () { return watch; }; __crankExports.formDirty = formDirty; __crankExports.agoLong = agoLong; __crankExports.ctlLine = ctlLine; __crankExports.orderedTopics = orderedTopics; __crankExports.countWords = countWords; __crankExports.mergeConditionOf = mergeConditionOf; __crankExports.topicCls = topicCls; __crankExports.TOPIC_NOWRAP_MAX = TOPIC_NOWRAP_MAX; __crankExports.runnerName = runnerName; __crankExports.codeInfoFor = codeInfoFor; __crankExports.commitUrl = commitUrl; __crankExports.commitLinkProblem = commitLinkProblem; __crankExports.commitLinkHint = commitLinkHint; __crankExports.commitLinkCurrent = commitLinkCurrent; __crankExports.mergeColour = mergeColour; __crankExports.repoWords = repoWords; __crankExports.noRepo = noRepo; __crankExports.restoreWords = restoreWords; __crankExports.momentOf = momentOf; __crankExports.removeAtOf = removeAtOf; __crankExports.historyOf = historyOf; __crankExports.remainingWords = remainingWords;
+    __crankExports.makeSignIn = makeSignIn; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.makeLive = makeLive;
+    __crankExports.runnerControls = runnerControls; __crankExports.shownJob = shownJob; __crankExports.runnersEnded = runnersEnded; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.estimateLine = estimateLine; __crankExports.estimateVsActual = estimateVsActual; __crankExports.accuracyWords = accuracyWords; __crankExports.routeOf = routeOf; __crankExports.waitsFor = waitsFor; __crankExports.pickable = pickable; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.makeLive = makeLive; __crankExports.quickStart = quickStart; __crankExports.stampFromInput = stampFromInput; __crankExports.windowText = windowText; __crankExports.windowCommand = windowCommand; __crankExports.windowKindOf = windowKindOf; __crankExports.startCommand = startCommand; __crankExports.clockWords = clockWords; __crankExports.baseOfTopic = baseOfTopic; __crankExports.topicSquashOf = topicSquashOf; __crankExports.projectSquash = projectSquash; __crankExports.baseNameWhy = baseNameWhy; __crankExports.mergeLines = mergeLines; __crankExports.sentence = sentence; __crankExports.stalledWords = stalledWords; __crankExports.stalledOf = stalledOf; __crankExports.countdownWords = countdownWords; __crankExports.needsWords = needsWords; __crankExports.jobNeeds = jobNeeds; __crankExports.watchState = function () { return watch; }; __crankExports.formDirty = formDirty; __crankExports.agoLong = agoLong; __crankExports.ctlLine = ctlLine; __crankExports.orderedTopics = orderedTopics; __crankExports.countWords = countWords; __crankExports.mergeConditionOf = mergeConditionOf; __crankExports.topicCls = topicCls; __crankExports.TOPIC_NOWRAP_MAX = TOPIC_NOWRAP_MAX; __crankExports.runnerName = runnerName; __crankExports.codeInfoFor = codeInfoFor; __crankExports.commitUrl = commitUrl; __crankExports.commitLinkProblem = commitLinkProblem; __crankExports.commitLinkHint = commitLinkHint; __crankExports.commitLinkCurrent = commitLinkCurrent; __crankExports.mergeColour = mergeColour; __crankExports.repoWords = repoWords; __crankExports.noRepo = noRepo; __crankExports.restoreWords = restoreWords; __crankExports.momentOf = momentOf; __crankExports.removeAtOf = removeAtOf; __crankExports.historyOf = historyOf; __crankExports.remainingWords = remainingWords;
     __crankExports.laneWords = laneWords; __crankExports.modelsOf = modelsOf; __crankExports.modelInfoFor = modelInfoFor;
     __crankExports.topicTestsOf = topicTestsOf; __crankExports.withMergeRows = withMergeRows; __crankExports.mergeDropPlan = mergeDropPlan; __crankExports.mergeStepPlan = mergeStepPlan; __crankExports.mergeClock = mergeClock; __crankExports.projectTestsOf = projectTestsOf; __crankExports.testsSkipText = testsSkipText;
     return;
@@ -2659,7 +2643,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   var signin = makeSignIn({ msal: typeof msal === 'undefined' ? null : msal, cfg: cfg138, origin: (typeof location === 'object' && location.origin) || '' });
   var myRole = '', tokenReady = !TOKEN_MODE; // (job 138: in a signed-in link nothing is read or sent until the person's role is known; a viewer sends nothing)
   if (TOKEN_MODE) inbox = null;
-  var tab = 'list', topicsOn = {}, doneShown = DONE_STEP, lastDragAt = 0, groupsOn = { todo: true, active: true, awaiting: true, done: false, cancelled: false };
+  var tab = 'list', topicsOn = {}, doneShown = DONE_STEP, mergesShown = MERGE_STEP, lastDragAt = 0, groupsOn = { todo: true, active: true, awaiting: true, done: false, cancelled: false };
   try { var t0 = localStorage.getItem(TAB_KEY); if (TABS.some(function (x) { return x[0] === t0; })) tab = t0; } catch (e) { /* (the choice is just not remembered) */ }
   // job 465: a job's page is /project/{id}/job/123 with the plain number; an older link with the prefix (/job/CB-123) is rewritten to it, keeping the # part
   (function () { var p = String(location.pathname || ''), m = /^(.*\/job\/)[A-Za-z]{1,8}-([0-9]{1,6}\/?)$/.exec(p); if (m && routeOf(p)) { try { if (history.replaceState) history.replaceState(null, '', m[1] + m[2] + (location.hash || '')); } catch (e) { /* (the page still opens) */ } } })();
@@ -2756,7 +2740,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     gridLast = gm;
     if (!gridUi.draw(road, host, gm, gridHooks, gridOpen)) gridOpen = null;
   }
-  function pickTab(t) { tab = t; doneShown = DONE_STEP; try { localStorage.setItem(TAB_KEY, t); } catch (e) { /* (not remembered) */ } draw(); }
+  function pickTab(t) { tab = t; doneShown = DONE_STEP; mergesShown = MERGE_STEP; try { localStorage.setItem(TAB_KEY, t); } catch (e) { /* (not remembered) */ } draw(); }
   // job 120: the topic chips, any mix (tap to turn one on, tap again to turn it off; none on shows every topic); kept in this browser only
   try { var t0s = JSON.parse(localStorage.getItem(TOPICS_KEY) || 'null'); if (Array.isArray(t0s)) t0s.forEach(function (id) { if (typeof id === 'string') topicsOn[id] = true; }); } catch (e) { /* (not remembered) */ }
   function saveTopics() { try { localStorage.setItem(TOPICS_KEY, JSON.stringify(Object.keys(topicsOn))); } catch (e) { /* (not remembered) */ } }
@@ -2810,6 +2794,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   }
   // job 59: every command goes the same way: one small file put into the inbox; the record of it (lastSent for Pause all, qSent[id] for a question) says where it is until the controller answers (job 20)
   var rsSent = {}, rsShown = {}, rsSig = '';
+  var qCancelled = {}, qCards = {}, qOrder = []; // (job 20570: which questions had a Cancel job pressed, the cards as last drawn and their order: a cancelled job's card shrinks away)
   var qSent = {}, qText = {}, qSig = '', setSent = {}, setSig = '', prefixText = null, commitLinkText = null, usageText = {};
   function sentRecords() { var out = []; if (lastSent) out.push(lastSent); if (formSent) out.push(formSent); Object.keys(qSent).forEach(function (k) { out.push(qSent[k]); }); Object.keys(setSent).forEach(function (k) { out.push(setSent[k]); }); Object.keys(mvSent).forEach(function (k) { out.push(mvSent[k]); }); if (afterSent) out.push(afterSent); if (startSent) out.push(startSent); if (modelSent) out.push(modelSent); Object.keys(rsSent).forEach(function (k) { out.push(rsSent[k]); }); Object.keys(topicSent).forEach(function (k) { out.push(topicSent[k]); }); return out; }
   function waitingForAnswer() { var now = Date.now(); return sentRecords().some(function (r) { return pendingState(r, data, now).phase === 'sending'; }); }
@@ -2921,6 +2906,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var key = String(q.id);
     if (qSent[key] && pendingState(qSent[key], data, Date.now()).phase === 'sending') return;
     qSent[key] = { want: 'answer', sending: sendingWords, choice: choiceKey };
+    if (choiceKey === 'cancel') { qSent[key].timeoutMs = 60 * 1000; qSent[key].untilGone = Number(q.item); qCancelled[key] = true; } // (job 20570: a cancel waits for the job to be really cancelled; with no answer in about 60 seconds the button works again)
     var cmd = { type: 'answer', item: q.item, question: q.id };
     if (extra.cmd) cmd = extra.cmd; // (job 673: Put on hold and Cancel job on a Needs operator card go through the same record, so the card shows the same sending words)
     else if (extra.text !== undefined) cmd.text = extra.text; else cmd.choice = extra.choice;
@@ -2973,6 +2959,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         out = out.map(function (r) {
           if (r.num !== n) return r;
           var st = rec.opt;
+          if (st === 'cancelled') return Object.assign({}, r, { state: st, group: GROUP[st], pause: '', note: 'Cancelled' }); // (job 20546: Cancel job on the job page)
           return Object.assign({}, r, { state: st, group: GROUP[st], pause: st === 'paused' ? 'resume' : 'pause', note: st === 'paused' ? 'On hold' : 'Queued' });
         });
       }
@@ -3014,23 +3001,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   }
   function rectOf(e) { return e && e.getBoundingClientRect ? e.getBoundingClientRect() : { top: 0, bottom: 0, left: 0, right: 0 }; }
   /** The index a pointer is at among the rows shown (before the first row whose middle is below it), or among the topic chips by their sideways middle. */
-  function targetAt(ev, kind) {
-    if (kind === 'topic') {
-      var chips = Array.prototype.slice.call($('chips').children).filter(function (c) { return c._topic; });
-      for (var j = 0; j < chips.length; j++) { var rc = rectOf(chips[j]); if (ev.clientX < (rc.left + rc.right) / 2) return j; }
-      return chips.length;
-    }
+  function targetAt(ev) {
     var by = rowEls();
     for (var k = 0; k < shownRows.length; k++) { var rr = rectOf(by[shownRows[k].key]); if (ev.clientY < (rr.top + rr.bottom) / 2) return k; }
     return shownRows.length;
   }
   function showDropMark() {
     if (!drag) return;
-    if (drag.kind === 'topic') {
-      var cs = Array.prototype.slice.call($('chips').children).filter(function (c) { return c._topic; });
-      cs.forEach(function (c, k) { c.className = 'chip' + (c._topic === drag.name ? ' dragging' : '') + (k === drag.target && c._topic !== drag.name ? ' drop-here' : ''); });
-      return;
-    }
     var by = rowEls();
     if (drag.kind === 'merge') {
       // job 685: a merge row being dragged: it follows the pointer and the job row it would go under (the one above the drop) is marked; a drop under another topic's job is refused when it lands
@@ -3070,7 +3047,6 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var by = rowEls();
     shownRows.forEach(function (r) { var e = by[r.key]; if (e) { e.className = (r.pinned ? 'pin pin-' + r.state : '') + (r.moving ? ' moving' : ''); if (e.style) e.style.transform = ''; } });
     shownMerges.forEach(function (m) { var e5 = by[m.key]; if (e5) { e5.className = 'mrg mpoint' + (m.moving ? ' moving' : ''); if (e5.style) e5.style.transform = ''; } });
-    Array.prototype.slice.call($('chips').children).forEach(function (c) { if (c._topic) c.className = 'chip'; });
   }
   function endDrag(drop) {
     var d = drag;
@@ -3085,11 +3061,6 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (!d) return;
     clearDropMark();
     if (!d.active || !drop) return;
-    if (d.kind === 'topic') {
-      var tp = topicPlan(topicSpans(data), d.name, d.target);
-      if (!tp.none) sendMove('t:' + d.name, tp.cmd, 'Moving…');
-      return;
-    }
     if (d.kind === 'merge') { doMergeMove(d.topic, d.name, mergeDropPlan(shownRows, d.topic, d.name, d.target)); return; }
     doMove(d.name, dropPlan(shownRows, d.name, d.target));
   }
@@ -3111,11 +3082,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (!drag) return;
     if (!drag.active) { if (Math.abs((ev.clientY || 0) - drag.y0) + Math.abs((ev.clientX || 0) - drag.x0) > 10) endDrag(false); return; } // (a finger that moves before the long press is over is scrolling, not dragging)
     if (ev.preventDefault) ev.preventDefault();
-    drag.target = targetAt(ev, drag.kind);
+    drag.target = targetAt(ev);
     drag.y = ev.clientY || 0;
     showDropMark();
   }
-  function onDragUp(ev) { if (drag && drag.active) drag.target = targetAt(ev, drag.kind); endDrag(true); }
+  function onDragUp(ev) { if (drag && drag.active) drag.target = targetAt(ev); endDrag(true); }
   function onDragCancel() { endDrag(false); }
   function onDragKey(ev) { if (ev && ev.key === 'Escape') endDrag(false); }
   function startDrag(d) {
@@ -3246,6 +3217,26 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (mvSent[key] && pendingState(mvSent[key], data, Date.now()).phase === 'sending') return;
     sendMove(key, { type: 'restore', id: Number(n) }, 'Restoring…', { opt: 'queued' });
   }
+  /** Job 20546: Cancel job on the job page asks once, in the page (never the browser's confirm): "Cancel CB-23?" with Cancel job and Keep job. No reason is asked. */
+  function closeCancelAsk() { var b = $('cancelask'); if (b && b.parentNode) b.parentNode.removeChild(b); }
+  function askCancel(n) {
+    closeCancelAsk();
+    var box = D.h('div', 'askbox');
+    box.id = 'cancelask';
+    box.setAttribute('role', 'alertdialog');
+    box.setAttribute('aria-label', 'Cancel job ' + shownJob(data, n));
+    var yes = D.h('button', '', 'Cancel job'), no = D.h('button', '', 'Keep job');
+    yes.type = 'button'; no.type = 'button';
+    yes.addEventListener('click', function () { closeCancelAsk(); sendCancel(n); });
+    no.addEventListener('click', closeCancelAsk);
+    box.append(D.h('p', '', 'Cancel ' + shownJob(data, n) + '? It will not be built. The operator can restore it from the Cancelled jobs for 7 days.'), yes, no);
+    document.body.append(box);
+  }
+  function sendCancel(n) {
+    var key = 'p' + n;
+    if (mvSent[key] && pendingState(mvSent[key], data, Date.now()).phase === 'sending') return;
+    sendMove(key, { type: 'cancel', id: Number(n), why: 'cancelled from the job page' }, 'Cancelling…', { opt: 'cancelled', untilGone: Number(n), timeoutMs: 60 * 1000 });
+  }
   /** Job 99: Put one job on hold or take it off hold: the page's pause and unpause commands, sent like a move (job 20's pressed feedback; a refusal puts the row back and the toast says why). */
   function sendPause(r) {
     var key = 'p' + r.num;
@@ -3253,7 +3244,6 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var pausing = r.pause === 'pause';
     sendMove(key, pausing ? { type: 'pause', id: Number(r.num), why: 'put on hold from the status page' } : { type: 'unpause', id: Number(r.num) }, pausing ? 'Holding…' : 'Taking off hold…', { opt: pausing ? 'paused' : 'queued' });
   }
-  var chipHooks = { down: function (b, ev) { if (b._topic) gripDown('topic', b._topic, ev); } };
   // ---------- job 39: a page for each job, at /project/{projectId}/job/{number}; the secret stays in the # part and is carried along ----------
   /** The job and the project named by a path, or null. */
   /** job 466: the # part of the address to carry along: none in the signed-in page (there is no key in the address); the local page keeps its own. */
@@ -3407,6 +3397,9 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   }
   // job 76: the words of the base branch and merge runner settings
   var NEW_BASE = '__new__';
+  var CRANKER_SENTENCE = 'Shared keeps one session for the lane and saves time and Claude tokens; Fresh starts a new session for each job.';
+  var crankerDraft = {};
+  function crankerModeOf(d, name) { var m = d && d.crankerModes && d.crankerModes[name]; return m === 'fresh' ? 'fresh' : 'shared'; }
   var SQUASH_SENTENCE = 'Each job, and each topic when it merges, becomes one commit.';
   var BASE_SENTENCE = 'This topic is branched from, tested against and merged back into this branch.';
   var NEWBASE_SENTENCE = 'A new branch is made from main the first time it’s used. Main is never pulled into it after that.';
@@ -3577,6 +3570,15 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var sig = 'move:' + [idx, sending ? 's' : '', ['up', 'down', 'top', 'bottom'].map(function (k) { return plans[k].none ? 0 : 1; }).join('')].join('/') + ':' + rows.map(function (r) { return r.num; }).join(',');
     return { sig: sig, row: row, rows: rows, plans: plans, sending: sending };
   }
+  // job 20519: what a job's Claude steps used (tokens, cost, turns, time): live at each step, the total when the job is done
+  function usageOf(n) { var it = (data && Array.isArray(data.items) ? data.items : []).filter(function (e) { return e && e.number === n; })[0]; var u = it && it.usage; return u && typeof u === 'object' ? { tokens: Number(u.tokens) || 0, costUsd: Number(u.costUsd) || 0, turns: Number(u.turns) || 0, ms: Number(u.ms) || 0 } : null; }
+  function usageWords(u) {
+    if (!u || !(u.tokens || u.costUsd || u.turns)) return '';
+    var tk = u.tokens >= 1e6 ? (u.tokens / 1e6).toFixed(1) + 'M' : u.tokens >= 1e3 ? Math.round(u.tokens / 1e3) + 'k' : String(u.tokens);
+    var s2 = Math.round(u.ms / 1000), tm = s2 >= 3600 ? Math.floor(s2 / 3600) + 'h ' + Math.floor(s2 % 3600 / 60) + 'm' : s2 >= 60 ? Math.floor(s2 / 60) + 'm ' + (s2 % 60) + 's' : s2 + 's';
+    return tk + ' tokens · $' + u.costUsd.toFixed(2) + ' · ' + u.turns + ' turn' + (u.turns === 1 ? '' : 's') + (u.ms ? ' · ' + tm : '');
+  }
+  function usageRow(box, row, n, done) { var w = usageWords(usageOf(n)); if (!w) return; var r = row(done ? 'Used in all' : 'Used so far'); r.append(D.h('span', 'jv', w)); box.append(r); }
   function drawJob(nowMs) {
     var box = $('jobbody');
     if (!box || view !== 'job') return;
@@ -3595,7 +3597,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var sendingNow = sv.ps.phase === 'sending', sendingStart = sv2.ps.phase === 'sending';
     var mvInfo = moveInfoFor(jobNo, nowMs);
     var btnSent = [mvSent['p' + jobNo], rsSent['task:' + jobNo]].map(function (r) { return r && pendingState(r, data, nowMs).phase === 'sending' ? r.sending : ''; }); // (job 20518: the hold, End task and Cancel buttons show their own sending word)
-    var sig = mvInfo.sig + JSON.stringify([btnSent, jobMergeSig(jobNo, sv4), jobNo, isWatched(jobNo), commitsOf(data, jobNo), repoOf(data), cancelledOf(data, jobNo), historyOf(data, jobNo), other, hs.can, sendingNow, sendingStart, entry ? [entry.start, entry.scheduled] : null, it ? [it.title, it.state, it.after, it.size, it.sizeMin, it.topic, it.attended, it.needs] : null, entry ? [entry.body, entry.topic] : null, items.map(function (i) { return [i.number, i.title, i.after]; }), modelsOf(data), it ? [it.model, it.modelChosen] : null, sv3.ps.phase]);
+    var sig = mvInfo.sig + JSON.stringify([usageOf(jobNo), btnSent, jobMergeSig(jobNo, sv4), jobNo, isWatched(jobNo), commitsOf(data, jobNo), repoOf(data), cancelledOf(data, jobNo), historyOf(data, jobNo), other, hs.can, sendingNow, sendingStart, entry ? [entry.start, entry.scheduled] : null, it ? [it.title, it.state, it.after, it.size, it.sizeMin, it.topic, it.attended, it.needs] : null, entry ? [entry.body, entry.topic] : null, items.map(function (i) { return [i.number, i.title, i.after]; }), modelsOf(data), it ? [it.model, it.modelChosen] : null, sv3.ps.phase]);
     if (sig === jobSig) return;
     jobSig = sig;
     if (!jobDraft || jobDraft.n !== jobNo) { jobDraft = { n: jobNo, set: {}, mode: entry && entry.start ? 'before' : 'any', at: entry && entry.start ? String(entry.start).replace(' ', 'T') : '' }; (it && Array.isArray(it.after) ? it.after : []).forEach(function (a) { if (openSet[a]) jobDraft.set[a] = true; }); }
@@ -3638,6 +3640,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var evaw = dn ? estimateVsActual(dn) : ''; // (job 671: the estimate against the actual time lives here, and in the list row's tooltip)
       if (evaw) { var evr = row('Estimate'); evr.append(D.h('span', 'jv', evaw.charAt(0).toUpperCase() + evaw.slice(1))); box.append(evr); }
       doneRows(box, row, jobNo, null, 'merged'); // (job 20495)
+      usageRow(box, row, jobNo, true); // (job 20519)
       commitRows(box, row, jobNo);
       var bi = (data && Array.isArray(data.items) ? data.items : []).filter(function (e) { return e && e.number === jobNo; })[0]; // (job 144: a Built job shows its topic's merge condition, the same words as the topic's line)
       var mc = bi && bi.jobState === 'built' && topicOfItem(data, bi) ? mergeConditionOf(data, topicOfItem(data, bi)) : '';
@@ -3652,6 +3655,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         D.setText($('jobtitle'), 'Job ' + jobNo + ': ' + clean(fin.title));
         var fr = row('State'); fr.append(D.h('span', 'jv', ROW[fst].sym + ' ' + ROW[fst].word)); box.append(fr);
         doneRows(box, row, jobNo, fin, fst);
+        usageRow(box, row, jobNo, true); // (job 20519)
         commitRows(box, row, jobNo);
         var ftp = topicOfItem(data, fin); var fr2 = row('Topic'); fr2.append(D.h('span', 'jv ' + topicCls(ftp || 'no topic'), ftp || 'no topic')); box.append(fr2);
         return;
@@ -3659,6 +3663,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     }
     if (!it) { box.append(D.h('p', 'jnote', 'There is no open job ' + jobNo + ' in this project (it may be Done, or the number is wrong).')); return; }
     var st = rowState(data, it, openSet);
+    usageRow(box, row, jobNo, st === 'built' || st === 'merged' || st === 'done'); // (job 20519)
     if (st === 'building' && API_ON && hs.can) {
       var hrow = row('On hold'), hbtn = D.h('button', '', 'Put on hold');
       hbtn.type = 'button';
@@ -3683,6 +3688,21 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var hx = historyOf(data, jobNo);
     if (hx) { var hr = row('Cancelled'); hr.append(D.h('span', 'jv', 'Cancelled on ' + momentOf(hx.cancelledAt) + '; restored on ' + momentOf(hx.restoredAt))); box.append(hr); }
     var r1 = row('State'); var r1v = D.h('span', 'jv'); r1v.append(D.symEl(st, ROW[st].sym), D.h('span', '', ' ' + ROW[st].word + (rowNote(data, it, st, openSet) ? ' · ' + rowNote(data, it, st, openSet) : ''))); r1.append(r1v); box.append(r1);
+    if (st !== 'building' && st !== 'built' && st !== 'merged' && st !== 'done' && st !== 'cancelled' && API_ON && hs.can) {
+      // job 20546: Cancel job (on the job page, not the list): one question, then the cancel command; a Building job is cancelled with End task above
+      var xrow = row('Cancel'), xbtn = D.h('button', '', 'Cancel job');
+      xbtn.type = 'button';
+      xbtn.setAttribute('aria-label', 'Cancel job ' + shownJob(data, jobNo));
+      var xsent = mvSent['p' + jobNo], xbusy = xsent && pendingState(xsent, data, Date.now()).phase === 'sending' ? xsent.sending : '';
+      if (xbusy) markBusy(xbtn, xbusy, xbusy.replace(/…$/, '') + ' job ' + shownJob(data, jobNo)); else xbtn.addEventListener('click', function () { if (canMove()) askCancel(jobNo); });
+      xrow.append(xbtn);
+      box.append(xrow);
+    }
+    else if (st === 'cancelled') {
+      var cdrow = row('Cancel'), cdsent = mvSent['p' + jobNo], cdbusy = cdsent && cdsent.untilGone && pendingState(cdsent, data, Date.now()).phase === 'sending';
+      if (cdbusy) { var cdb = D.h('button', '', 'Cancel job'); cdb.type = 'button'; markBusy(cdb, 'Cancelling…', 'Cancelling job ' + shownJob(data, jobNo)); cdrow.append(cdb); } else cdrow.append(D.h('span', 'jv', 'Cancelled'));
+      box.append(cdrow);
+    } // (job 20570: the words in place of the button)
     var cby = controllerNameOf(data, it.controllerId); // (job 126: the controller that started it, with the start time; the current name, as text)
     if (cby) { var cbr = row('Controller'); cbr.append(D.h('span', 'jv', cby + (it.startedAt ? ' · started ' + momentOf(it.startedAt) : ''))); box.append(cbr); }
     if (mvInfo.row && st !== 'building') {
@@ -3980,8 +4000,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var box = $('reachbox');
     if (!box) return;
     var hs = holdState(data, inbox);
-    var list = (data && Array.isArray(data.topics) ? data.topics : []).filter(function (t) { return t && t.name && (t.awaiting || (modeOfTopic(data, t.name) !== 'direct' && t.state === 'needs you' && t.why)); });
-    var parts = list.map(function (t) { var s = settingState('refresh:' + t.name, nowMs); return [t.name, t.awaiting || null, t.state === 'needs you' ? clean(t.why || '') : '', s.ps.phase, s.ps.words]; });
+    var list = (data && Array.isArray(data.topics) ? data.topics : []).filter(function (t) { return t && t.name && (t.awaiting || (modeOfTopic(data, t.name) !== 'direct' && t.state === 'needs operator' && t.why)); });
+    var parts = list.map(function (t) { var s = settingState('refresh:' + t.name, nowMs); return [t.name, t.awaiting || null, t.state === 'needs operator' ? clean(t.why || '') : '', s.ps.phase, s.ps.words]; });
     var sig = JSON.stringify([parts, hs.can, data && data.settings && data.settings.repo]);
     if (sig === reachSig) return;
     reachSig = sig;
@@ -4271,6 +4291,22 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     rg.append(D.h('span', 'sh', curGap >= 0 ? 'Runners start at least this far apart, so the controller is never asked to carry several starts at once.' : 'The controller has not sent this setting yet.'));
     if (curGap >= 0) formFields.push({ el: rg.children[1], dirty: function () { return setDraft.gap !== undefined && setDraft.gap !== curGap; }, run: function () { return { cmds: [{ type: 'set-runner-start-gap', n: setDraft.gap }] }; } });
     box.append(rg);
+    // job 20568: how many failed merges of a lane in a row before it needs the operator (1 to 10, 5 by default)
+    var rmr = row('Merge retries');
+    var curMr = data && data.settings && Number.isInteger(data.settings.mergeRetries) && data.settings.mergeRetries >= 1 && data.settings.mergeRetries <= 10 ? data.settings.mergeRetries : 0;
+    var shownMr = setDraft.mergeRetries !== undefined ? setDraft.mergeRetries : curMr;
+    var stepMr = function (label, aria, to) {
+      var b = D.h('button', '', label);
+      b.type = 'button';
+      b.setAttribute('aria-label', aria);
+      b.disabled = !hs.can || !curMr || to < 1 || to > 10;
+      b.addEventListener('click', function () { setDraft.mergeRetries = to; formRedraw(); });
+      return b;
+    };
+    rmr.append(stepMr('−', 'Fewer merge retries', shownMr - 1), D.h('span', 'sn', curMr ? String(shownMr) : '–'), stepMr('+', 'More merge retries', shownMr + 1));
+    rmr.append(D.h('span', 'sh', curMr ? 'How many failed merges of a lane in a row (1 to 10) before it needs the operator. The other count, for conflicts when the base is brought into a lane, is a separate setting in the project file.' : 'The controller has not sent this setting yet.'));
+    if (curMr) formFields.push({ el: rmr.children[1], dirty: function () { return setDraft.mergeRetries !== undefined && setDraft.mergeRetries !== curMr; }, run: function () { return { cmds: [{ type: 'set-merge-retries', n: setDraft.mergeRetries }] }; } });
+    box.append(rmr);
     // job 80: the project's squash switch (off by default)
     var r4 = row('Squash merges');
     var sending4 = sqz.ps.phase === 'sending';
@@ -4481,6 +4517,26 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       qr.append(qsel);
       qr.append(D.h('p', 'jnote', SQUASH_SENTENCE));
       box.append(qr);
+      // job 20519: how the lane's cranker runs its jobs: Shared (one session for the lane, the default) or Fresh per job
+      var curCm = crankerModeOf(data, t.name);
+      var cmd = crankerDraft[t.name];
+      if (!cmd || cmd.was !== curCm) cmd = crankerDraft[t.name] = { was: curCm, pick: curCm };
+      var cmr = D.h('div', 'srow crankerrow');
+      cmr.append(D.h('span', 'sl', 'Cranker'));
+      var cmsel = D.h('select');
+      cmsel.setAttribute('aria-label', 'How the cranker runs the jobs of lane ' + t.name);
+      [['shared', 'Shared: one session for all jobs in the lane'], ['fresh', 'Fresh per job: a new session for each job']].forEach(function (o) { var op = D.h('option', '', o[1]); op.value = o[0]; cmsel.append(op); });
+      cmsel.value = cmd.pick;
+      var cmsave = D.h('button', '', 'Save');
+      cmsave.type = 'button';
+      cmsave.setAttribute('aria-label', 'Save the cranker setting for lane ' + t.name);
+      var cmpaint = function () { var off = !hs.can || sendingT; cmsel.disabled = off; cmsave.disabled = off || cmd.pick === curCm; formPaint(); };
+      cmsel.addEventListener('change', function () { cmd.pick = cmsel.value; cmpaint(); });
+      cmpaint();
+      onSave(cmsave, cmsel, function () { sendTopic(t.name, [{ type: 'set-topic-cranker-mode', topic: t.name, value: cmd.pick }], 'Saving cranker…'); });
+      cmr.append(cmsel);
+      cmr.append(D.h('p', 'jnote', CRANKER_SENTENCE));
+      box.append(cmr);
       // job 208: the topic's own tests before it merges: full suite, light checks only or none
       var curMtT = topicTestsOf(t);
       var mtd = topicMtDraft[t.name];
@@ -4753,7 +4809,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function drawQuestions(nowMs) {
     var box = $('questions');
     if (!box) return;
-    var list = data && Array.isArray(data.questions) ? data.questions.filter(function (q) { return q && q.id !== undefined && q.item; }).slice(0, 20) : [];
+    var cancelledNums = (data && Array.isArray(data.cancelled) ? data.cancelled : []).map(function (c) { return c && c.number; }); // (job 20570: a cancelled job's card goes with it, even from an older controller that still lists its question)
+    var list = data && Array.isArray(data.questions) ? data.questions.filter(function (q) { return q && q.id !== undefined && q.item && cancelledNums.indexOf(q.item) < 0; }).slice(0, 20) : [];
     Object.keys(qSent).forEach(function (k) { if (!list.some(function (q) { return String(q.id) === k; })) { delete qSent[k]; delete qText[k]; } }); // (a question that is gone from the data is answered: its record goes)
     var hs = holdState(data, inbox);
     var states = list.map(function (q) {
@@ -4770,10 +4827,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (sig === qSig) return;
     qSig = sig;
     box.textContent = '';
-    box.hidden = !list.length;
+    box.hidden = !list.length && !Object.keys(qCancelled).some(function (k) { return qCards[k]; });
+    var cardOf = {};
     states.forEach(function (x) {
       var q = x.q, ps = x.ps, key = String(q.id);
       var busy = ps.phase === 'sending' || ps.phase === 'confirmed';
+      var cancelRec = !!(x.rec && x.rec.choice === 'cancel'); // (job 20570: Cancel job stays "Cancelling…" until the job is really gone from the data, and does not fall back to the buttons on the controller's "ok")
+      if (cancelRec && ps.phase === 'confirmed') ps = { phase: 'sending', words: x.rec.sending || 'Cancelling…' };
       var card = D.h('div', 'question');
       card.setAttribute('data-key', 'q' + key);
       // job 673: a text question is a real question only when the runner put a question mark in it; otherwise the controller made it to say what happened (a runner that stopped, left no report ...) and the card shows what happened and what the operator can do
@@ -4826,9 +4886,39 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       }
       card.append(btns);
       var words = ps.phase === 'confirmed' ? 'Answered. The runner carries on when it next looks.' : (ps.phase === 'sending' ? '' : ps.words);
+      if (cancelRec && ps.phase === 'refused') words = 'The controller could not cancel it: ' + ps.words.replace(/^Refused: /, '');
+      else if (cancelRec && (ps.phase === 'timeout' || ps.phase === 'failed')) words = 'No answer from the controller. Check that it is running; the button works again.';
       if (words) card.append(D.h('div', 'qm', words));
-      box.append(card);
+      cardOf[key] = card;
     });
+    // (job 20570: put the cards in their old order; a card whose job was cancelled and is gone from the data stays a moment, shrinks to nothing and goes, so the cards below slide up)
+    var order = [];
+    qOrder.forEach(function (k) { if (cardOf[k] || (qCancelled[k] && qCards[k])) order.push(k); });
+    Object.keys(cardOf).forEach(function (k) { if (order.indexOf(k) < 0) order.push(k); });
+    var reduce = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var nextCards = {};
+    order.forEach(function (k) {
+      if (cardOf[k]) { box.append(cardOf[k]); nextCards[k] = cardOf[k]; return; }
+      var old = qCards[k];
+      delete qCancelled[k];
+      if (!old || reduce) return;
+      leaveCard(box, old);
+    });
+    qCards = nextCards;
+    box.hidden = !box.children.length;
+    qOrder = order.filter(function (k) { return cardOf[k]; });
+  }
+  /** Job 20570: a card shrinks to nothing (about 250 ms, its words fading) and is taken off the page. */
+  function leaveCard(box, el) {
+    var h = el.offsetHeight || 0;
+    el.className = (el.className ? el.className + ' ' : '') + 'leaving';
+    el.style.height = h + 'px';
+    box.append(el);
+    setTimeout(function () { el.style.height = '0px'; el.style.opacity = '0'; el.style.paddingTop = '0px'; el.style.paddingBottom = '0px'; el.style.marginBottom = '0px'; }, 20);
+    setTimeout(function () {
+      try { box.removeChild(el); } catch (e) { /* (already gone: the box was drawn again) */ }
+      if (!(box.children ? box.children.length : (box.kids || []).length)) box.hidden = true;
+    }, 300);
   }
 
   // (job 4) the project's own name comes with the data (`project`), as text; with none (an older upload) the neutral words stand
@@ -4908,7 +4998,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     $('chips').hidden = !chips.length;
     // job 149: a topic with no jobs under the chosen state chips stays in its place, greyed (still clickable)
     if (tab === 'list') chips = chips.map(function (c) { var g = c.groups || {}; var any = Object.keys(groupsOn).some(function (k) { return groupsOn[k] && g[k] > 0; }); return Object.assign({}, c, { empty: !any }); });
-    var chipSpecs = chips.map(function (c) { return D.chipSpec(c, topicsOn, pickChip, tab === 'list' && canMove() ? chipHooks : null); });
+    var chipSpecs = chips.map(function (c) { return D.chipSpec(c, topicsOn, pickChip); });
     if (tab === 'list' && topicsPicked >= 2) chipSpecs.push(D.clearSpec(clearTopics));
     D.sync($('chips'), chipSpecs);
     // job 99: the state chips (list tab only), then the topic chip; Merged rows are cut to the first doneShown with "Show more"
@@ -4929,17 +5019,22 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (onMerges) {
       if (!mwrap.children.length) {
         var mt = D.h('table'), mh = D.h('thead'), mr = D.h('tr');
-        ['Topic', 'Branch', 'Started', 'Ended', 'Run time', 'Result', 'Jobs', 'Issue'].forEach(function (x) { var c = D.h('th', /^(Started|Ended|Run time|Result|Jobs)$/.test(x) ? 'nw' : '', x); c.setAttribute('scope', 'col'); mr.append(c); }); // (job 209: the headers of the short columns never wrap; the issue text is the column that gives way)
+        ['Topic', 'Base branch', 'Started', 'Ended', 'Run time', 'Result', 'Jobs', 'Issue'].forEach(function (x) { var c = D.h('th', /^(Base branch|Started|Ended|Run time|Result|Jobs)$/.test(x) ? 'nw' : '', x); c.setAttribute('scope', 'col'); mr.append(c); }); // (job 209: the headers of the short columns never wrap; the issue text is the column that gives way)
         mh.append(mr); mt.append(mh, D.h('tbody'));
         var me = D.h('div', 'empty');
-        mwrap.append(mt, me);
+        var mmore = D.h('button', 'more', 'Show more'); mmore.type = 'button'; mmore.hidden = true;
+        mmore.addEventListener('click', function () { mergesShown += MERGE_STEP; draw(); });
+        mwrap.append(mt, me, mmore);
       }
-      var mrows = m.rows.merges;
-      D.sync(mwrap.children[0].children[1], mrows.map(function (r) { return D.mergeRowSpec(r, { open: function (n) { openMerge(Number(n)); }, href: function (n) { return mergeUrl(n); } }); }));
+      var mrows = m.rows.merges; // (job 20552: the table draws only the rows it is given; the page gives it the newest mergesShown, so the source can become the API's paged route)
+      var mleft = Math.max(0, mrows.length - mergesShown);
+      var mshown = mrows.slice(0, mergesShown);
+      D.sync(mwrap.children[0].children[1], mshown.map(function (r) { return D.mergeRowSpec(r, { open: function (n) { openMerge(Number(n)); }, href: function (n) { return mergeUrl(n); } }); }));
       mwrap.children[0].hidden = !mrows.length;
       D.setText(mwrap.children[1], mrows.length ? '' : 'No merges yet.');
       drawLayout(m, nowMs);
       mwrap.children[1].hidden = !!mrows.length;
+      var mbtn = mwrap.children[2]; mbtn.hidden = !mleft; D.setText(mbtn, mleft ? 'Show more (' + mleft + ' left)' : 'Show more');
       tick();
       return;
     }
@@ -4998,7 +5093,12 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (nums.length) parts.push('Misfire: the tests failed for job' + (nums.length > 1 ? 's ' : ' ') + nums.join(', ') + (mf.length > nums.length ? ' and more' : ''));
     }
     if (d.blownGasket === true) parts.push('Blown a gasket: the controller hit a fault and carried on');
-    if (d.tuneUp === true) parts.push('Tune-up: Crank put the runners’ data right');
+    if (d.tuneUp === true) {
+      // (job 20549) one line for each correction: which cranker and what was put right; the old words when the controller sent no notes
+      var tn = Array.isArray(d.tuneUpNotes) ? d.tuneUpNotes.filter(function (s) { return typeof s === 'string' && s; }).slice(0, 8) : [];
+      if (tn.length) tn.forEach(function (s) { parts.push('Tune-up: ' + s.slice(0, 120)); });
+      else parts.push('Tune-up: Crank put the crankers’ data right');
+    }
     if (d.service === true) parts.push('Service: restarting to load changed code');
     return parts.join(' · ');
   }
@@ -5451,11 +5551,39 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     routeId = routeId ? id : routeId;
     try { if (history.replaceState) history.replaceState(null, '', projectBase() + id + rest); } catch (e) { /* (the page still works) */ } // (the calls keep the name they were opened with; only the address changes)
   }
+  // (job 716: the engine says cranker and lane now; this page still reads runner and topic until its own rename job has merged. Every key of the data is put back under the old word here, once, so the data may come in
+  // either spelling. A map keyed by a lane's name keeps its keys; `laneNames`, `laneMap` and the settings' fixed `lanes` are new words already and stay.)
+  function nameMaps716() { return ['topicPauses', 'lanePauses', 'topicWindows', 'laneWindows', 'topicInfo', 'laneInfo', 'topicTest', 'laneTest', 'topicSquash', 'laneSquash', 'topicBase', 'laneBase', 'topicAutotest', 'laneAutotest', 'mergeAsked', 'lastTest', 'mergeTests', 'mergeRules', 'removedTopics', 'removedLanes', 'laneNames', 'topicNames', 'syncNote', 'squashedTip', 'groups', 'keepUp', 'mergePlan', 'mergePoints', 'laneMap', 'mergeTested', 'mergeMode', 'topicLevel', 'laneLevel', 'topicNotes', 'laneNotes', 'mergeAt']; }
+  function oldWord716(k, key) {
+    if (k === 'laneNames' || k === 'laneMap') return k;
+    if (k === 'lanes') return key === '' ? 'topics' : k;
+    if (/merge[- ]?crankers?/i.test(k)) return k;
+    return k.replace(/Cranker/g, 'Runner').replace(/cranker/g, 'runner').replace(/Lane/g, 'Topic').replace(/^lane(?=[A-Z]|$)/, 'topic');
+  }
+  function pageOldWords(v, key) {
+    key = key || '';
+    if (Array.isArray(v)) return v.map(function (x) { return pageOldWords(x, key); });
+    if (typeof v === 'string' && key === 'kind' && (v === 'cranker' || v === 'lane')) return v === 'cranker' ? 'runner' : 'topic';
+    if (!v || typeof v !== 'object') return v;
+    var names = nameMaps716().indexOf(key) >= 0, o = {};
+    Object.keys(v).forEach(function (k) { var nk = names ? k : oldWord716(k, key); if (!(nk in o && nk !== k)) o[nk] = pageOldWords(v[k], nk); });
+    return o;
+  }
+  /** Job 20520: a job whose fields did not change (keys in any order) keeps the very object the page already held, so only the jobs that really changed are new to the page (the same rule as scripts/progress-delta.js `diffItems`). */
+  function stableJob(v) { return Array.isArray(v) ? v.map(stableJob) : v && typeof v === 'object' ? Object.keys(v).sort().reduce(function (o, k) { o[k] = stableJob(v[k]); return o; }, {}) : v; }
+  function keepSameJobs(old, fresh) {
+    if (!old || !Array.isArray(old.items) || !Array.isArray(fresh.items)) return;
+    var held = {};
+    old.items.forEach(function (i) { if (i && typeof i.number === 'number') held[i.number] = { it: i, sig: JSON.stringify(stableJob(i)) }; });
+    fresh.items = fresh.items.map(function (i) { var h = i && held[i.number]; return h && h.sig === JSON.stringify(stableJob(i)) ? h.it : i; });
+  }
   function accept(j) {
+    if (j && typeof j === 'object') j = pageOldWords(j);
     if (!j.updatedAt || !Array.isArray(j.items)) throw new Error('shape');
     gotGood = true;
     $('page').hidden = false;
     $('failed').textContent = '';
+    keepSameJobs(data, j);
     data = j;
     fixAddress();
     if (!API_ON && typeof WebSocket === 'function') live.update(j.live);
