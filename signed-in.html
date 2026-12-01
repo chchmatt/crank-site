@@ -155,7 +155,8 @@ function makeSignIn(env) {
     if (!app || !account) return Promise.reject(new Error('not signed in'));
     return app.acquireTokenSilent({ scopes: scopes, account: account, forceRefresh: !!fresh }).then(function (r) { return r.accessToken; }, function (e) {
       var code = e && e.errorCode ? String(e.errorCode) : '';
-      if (/interaction_required|login_required|consent_required|no_tokens_found|invalid_grant/.test(code)) { app.acquireTokenRedirect({ scopes: scopes, account: account }); }
+      // (job 20563) no account here: MSAL would send the internal user name as login_hint, which the tenant asks a password for
+      if (/interaction_required|login_required|consent_required|no_tokens_found|invalid_grant/.test(code)) { app.acquireTokenRedirect({ scopes: scopes, prompt: 'select_account' }); }
       throw new Error('sign-in needed');
     });
   }
