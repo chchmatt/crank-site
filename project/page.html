@@ -104,6 +104,7 @@ tr.moving td{opacity:.7}
 .wcard.changed{border-width:2px;border-color:var(--accent);background:var(--warm);animation:watchflash 1s ease-in-out 3}
 .wcard.changed.s-built,.wcard.changed.s-merged{border-color:var(--green)}
 .wcard.changed.s-owner{border-color:var(--amber)}
+@keyframes gflash{50%{opacity:.15}}.gflash{animation:gflash 1s steps(1) infinite}@media (prefers-reduced-motion:reduce){.gflash{animation:none}}
 @keyframes watchflash{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--accent)}}
 @media (prefers-reduced-motion:reduce){.wcard.changed{animation:none}}
 .wbtn{min-height:44px;min-width:44px;padding:0 8px;margin-left:4px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:14px;cursor:pointer}
@@ -504,7 +505,7 @@ td{min-width:0}
 #gridwrap .gbooth .gnm{font:700 16px/1.1 system-ui}
 #gridwrap .gbooth .glb{font-size:12px;color:var(--gdim);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #gridwrap .gbooth .gst{font-size:12px;line-height:1.25;margin-top:5px;max-height:32px;overflow:hidden}
-#gridwrap .gstopline{position:absolute;width:6px;background:repeating-linear-gradient(#fff 0 10px,transparent 10px 20px);z-index:3}
+#gridwrap .ggivebooth{position:absolute;width:6px;background:repeating-linear-gradient(#fff 0 10px,transparent 10px 20px);z-index:3}
 #gridwrap .gbarrier{position:absolute;width:18px;height:70px;background:repeating-linear-gradient(45deg,#e5534b 0 9px,#fff 9px 18px);border-radius:3px;z-index:4}
 #gridwrap .gsign{position:absolute;width:92px;height:92px;z-index:6}
 #gridwrap .gsign div{position:absolute;inset:8px;background:#f58a1f;border:3px solid #2b2014;transform:rotate(45deg);border-radius:6px}
@@ -3082,7 +3083,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   /** The mock's measures: a lane's row, the top, where a booth stands, where the line starts, a car's slot, the road's width, the sidelines' height, where the cars that have driven off wait. */
   var GRID_CHUNK = 6, GRID_MAXCHUNK = 3, GRID_MERGE_STEP = 90; // (job 20603: older merges come 6 cars at a time, 3 times at most)
   // (job 20622: BAND is the height of a base branch's own band above the lanes, BASEW the base road's width (a little wider than a lane's), JOINX/JOINSTEP the first join's place and the space between joins along the base road, SPAN how far a lane's curve reaches along the road)
-  var GRID = { ROW: 150, TOP: 20, BX: 830, QX: 1140, SLOT: 108, LW: 80, SIDEH: 130, DONEX: 640, SIGN: 110, BAND: 150, BASEW: 96, JOINX: 520, JOINSTEP: 80, SPAN: 110 }; // (SIGN: the room a closed lane's sign takes at the front of its line)
+  var GRID = { ROW: 150, TOP: 20, BX: 830, QX: 1140, SLOT: 108, LW: 80, SIDEH: 130, DONEX: 640, SIGN: 110, BAND: 150, BASEW: 96, JOINX: 520, JOINSTEP: 80, SPAN: 110, GIVE: 278, STOPX: 664, STOPSTEP: 86 }; // (SIGN: the room a closed lane's sign takes at the front of its line)
   /** The middle of lane row `n`; `top` is where the lanes start (below the base roads' bands: GRID.TOP when there are none). */
   function gridRowY(n, top) { return (top === undefined ? GRID.TOP : top) + (n - 1) * GRID.ROW + GRID.ROW / 2; }
   /** The state a car shows: a failed or blocked job is a Misfire, a failed merge of its lane a Backfire (the rest is the row's own state). */
@@ -3172,7 +3173,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       return { x: Math.round(pm.x), y: yc, d: 'M' + pts.join(' L') };
     });
     function mark(dist) { var p = gridLinkAt(link, gridLinkTAt(link, dist)); return { x: Math.round(p.x), y: Math.round(p.y), deg: Math.round((Math.atan2(p.dy, p.dx) * 180) / Math.PI - 90) }; }
-    return { d: d, bridges: bridges, join: { x: jx, y: yh }, line: mark(72), triangle: mark(108), sign: { x: Math.round(x1 + 50), y: Math.round(yi - 75), post: Math.round(yi - GRID.LW / 2) } };
+    // job 20624: the stop line across the lane after the booth, and the traffic light on a short post beside the road at the same place (it replaces the MERGE sign and the give-way triangle)
+    return { d: d, bridges: bridges, join: { x: jx, y: yh }, line: mark(72), stop: { x: GRID.STOPX, y: yi }, light: { x: GRID.STOPX, post: Math.round(yi - GRID.LW / 2), top: Math.round(yi - GRID.LW / 2 - 56) } };
   }
   /** A picture node: { tag, attrs, kids }. The page never writes markup from a string: a picture is made node by node (D.svgEl), and its text form (gridMarkup) only says whether it changed, and is what the tests read. */
   function gnode(tag, attrs, kids, text) { var n = { tag: tag, attrs: attrs || {}, kids: kids || [] }; if (text !== undefined) n.text = text; return n; }
@@ -3194,19 +3196,26 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       gl.bridges.forEach(function (br, j) {
         bridge.push(gnode('g', { 'class': 'gbridge' }, [gpath(br.d, LW + 22, '#000', { opacity: '.5' }), gpath(br.d, LW + 10, '#9aa3b2'), gpath(br.d, LW, '#2a2d35')]));
       });
-      // the give-way markings just before the join: the hollow triangle, then the dashed line across the lane (two short dashes)
-      var tri = gnode('polygon', { 'class': 'gtriangle', points: '-15,-13 15,-13 0,15', fill: 'none', stroke: '#fff', 'stroke-width': 3, 'stroke-linejoin': 'round' });
+      // the give-way line just before the join: a dashed white line across the lane (two short dashes)
       var line = gnode('path', { 'class': 'ggiveway', d: 'M-30 0 L30 0', stroke: '#fff', 'stroke-width': 4, 'stroke-dasharray': '24 12', fill: 'none' });
-      // the MERGE sign: a yellow diamond with a black border on a short post beside the lane's road, before the give-way line
-      var sx = gl.sign.x, sy = gl.sign.y, R = 24;
-      var sign = gnode('g', { 'class': 'gmerge', 'data-lane': l.lane }, [
-        gnode('path', { d: 'M' + sx + ' ' + (sy + R) + ' L' + sx + ' ' + (gl.sign.post + 2), stroke: '#9aa3b2', 'stroke-width': 4, fill: 'none' }),
-        gnode('polygon', { points: sx + ',' + (sy - R) + ' ' + (sx + R) + ',' + sy + ' ' + sx + ',' + (sy + R) + ' ' + (sx - R) + ',' + sy, fill: '#f5c518', stroke: '#111', 'stroke-width': 3, 'stroke-linejoin': 'round' }),
-        gnode('text', { x: sx, y: sy + 3.5, 'text-anchor': 'middle', 'font-size': 9.5, 'font-weight': 800, 'font-family': 'system-ui,sans-serif', fill: '#111' }, [], 'MERGE')]);
+      // job 20624: the stop line (solid white, across the lane after the booth) and the traffic light on a post beside the road. The light is status only: red = built cars wait to reach the base branch, amber = the merge is running,
+      // flashing amber = the lane needs an operator, green = nothing waits. The lit lamp's place (top, middle, bottom) says the state as well as its colour, and a few plain words stand beside it.
+      var ln = (g.lanes || []).filter(function (x) { return x.name === l.lane; })[0];
+      var lt = ln && ln.light ? ln.light : { state: 'green', words: '' };
+      var L = gl.light, LAMPS = [['red', '#e5484d', 0], ['amber', '#f5a524', 1], ['green', '#2e9e5b', 2]];
+      var lit = lt.state === 'flash' ? 'amber' : lt.state;
+      var stop = gnode('path', { 'class': 'gstopline', d: 'M' + gl.stop.x + ' ' + (gl.stop.y - GRID.LW / 2 + 2) + ' L' + gl.stop.x + ' ' + (gl.stop.y + GRID.LW / 2 - 2), stroke: '#fff', 'stroke-width': 6, fill: 'none' });
+      var lamps = LAMPS.map(function (p) {
+        var on = p[0] === lit;
+        return gnode('circle', { 'class': 'glamp' + (on ? ' on' : '') + (on && lt.state === 'flash' ? ' gflash' : ''), 'data-lamp': p[0], cx: L.x, cy: L.top + 9 + p[2] * 15, r: 6, fill: on ? p[1] : '#2b2f38', stroke: '#111', 'stroke-width': 1 });
+      });
+      var light = gnode('g', { 'class': 'glight', 'data-lane': l.lane, 'data-state': lt.state }, [
+        gnode('path', { d: 'M' + L.x + ' ' + (L.top + 48) + ' L' + L.x + ' ' + (L.post + 2), stroke: '#9aa3b2', 'stroke-width': 4, fill: 'none' }),
+        gnode('rect', { x: L.x - 10, y: L.top, width: 20, height: 48, rx: 5, fill: '#15171c', stroke: '#9aa3b2', 'stroke-width': 1.5 })].concat(lamps,
+        lt.words ? [gnode('text', { 'class': 'glightwords', x: L.x + 16, y: L.top + 28, 'font-size': 11, 'font-weight': 700, 'font-family': 'system-ui,sans-serif', fill: '#cbd2de' }, [], lt.words)] : []));
       marks.push(gnode('g', { 'class': 'gjoin', 'data-lane': l.lane }, [
-        gnode('g', { transform: 'translate(' + gl.triangle.x + ' ' + gl.triangle.y + ') rotate(' + gl.triangle.deg + ')' }, [tri]),
         gnode('g', { transform: 'translate(' + gl.line.x + ' ' + gl.line.y + ') rotate(' + gl.line.deg + ')' }, [line]),
-        sign]));
+        stop, light]));
     });
     if (g.extra) paths.push({ d: 'M' + W + ' ' + g.extra.y + ' L' + (GRID.BX - 10) + ' ' + g.extra.y, ghost: true });
     paths.forEach(function (p) { edges.push(gpath(p.d, LW + 8, p.ghost ? '#ffffff22' : '#ffffff90', { 'stroke-dasharray': '18 14' })); });
@@ -3287,7 +3296,12 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var ownNo = laneNumberOf(t);
       laneNo = nl ? Number(nl.n) : ownNo !== null ? ownNo : k + 1;
       var line = live.filter(function (c) { return c !== cur; });
-      return { name: t, num: laneNo, row: k + 1, y: gridRowY(k + 1), label: hot ? '⚡ ' + t : laneShownAs(d, t), tagName: hot ? '⚡ ' + t : nl ? (nl.label ? clean(nl.label) : '') : ownNo !== null ? '' : shownLane(d, t), base: base, hotfix: hot, paused: !!paused, closed: !!paused, off: paused ? GRID.SIGN : 0, past: false, numbered: !!nl, defaults: nl && nl.defaults && typeof nl.defaults === 'object' ? nl.defaults : null, booth: booth, held: '', cars: live, gone: gone, line: line, cur: cur, pct: cur ? cur.pct : 0, rows: live.map(function (c) { return c.row; }), cranker: card ? card.name : '' };
+      // job 20628: the lane's merge car waits at the give-way line before the booth while another lane's merge holds the one merge token
+      var tokenWait = !!(cur && cur.kind === 'merge' && (d && Array.isArray(d.mergeWaiting) ? d.mergeWaiting : []).some(function (w) { return w && typeof w === 'object' && /merge driver/.test(String(w.why || '')) && (String(w.lane) === t || laneKey(String(w.lane)) === t); }));
+      // job 20624: the lane's traffic light (status only): flashing amber when the lane needs an operator, amber while its merge car is in the booth, red while built cars wait to reach the base branch, else green
+      var waitingBuilt = cars.some(function (c) { return c.state === 'built'; });
+      var light = laneNeeds ? { state: 'flash', words: 'Needs operator' } : (cur && cur.kind === 'merge') ? { state: 'amber', words: 'Merging' } : waitingBuilt ? { state: 'red', words: 'Waiting to merge' } : { state: 'green', words: '' };
+      return { name: t, light: light, num: laneNo, row: k + 1, y: gridRowY(k + 1), label: hot ? '⚡ ' + t : laneShownAs(d, t), tagName: hot ? '⚡ ' + t : nl ? (nl.label ? clean(nl.label) : '') : ownNo !== null ? '' : shownLane(d, t), base: base, hotfix: hot, paused: !!paused, closed: !!paused, off: (paused ? GRID.SIGN : 0) + (tokenWait ? GRID.STOPSTEP : 0), tokenWait: tokenWait, past: false, numbered: !!nl, defaults: nl && nl.defaults && typeof nl.defaults === 'object' ? nl.defaults : null, booth: booth, held: '', cars: live, gone: gone, line: line, cur: cur, pct: cur ? cur.pct : 0, rows: live.map(function (c) { return c.row; }), cranker: card ? card.name : '' };
     });
     lanes.forEach(function (l) {
       if (l.hotfix) return;
@@ -3310,8 +3324,9 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     lanes.forEach(function (l) {
       l.line.forEach(function (c) { c.slot = slots[c.num] || 0; c.x = GRID.QX + l.off + c.slot * GRID.SLOT; c.y = l.y; if (c.slot > maxSlot) maxSlot = c.slot; });
       l.maxSlot = l.line.reduce(function (a, c) { return Math.max(a, c.slot); }, -1);
-      if (l.cur) { l.cur.x = GRID.BX + 152; l.cur.y = l.y; }
-      l.gone.forEach(function (c, i) { c.x = GRID.DONEX + i * 86; c.y = l.y; });
+      if (l.cur) { l.cur.x = l.tokenWait ? GRID.BX + GRID.GIVE + 6 : GRID.BX + 152; l.cur.y = l.y; if (l.tokenWait) l.cur.tag = 'waits for the merge driver'; }
+      // job 20628: built cars drive to the stop line and wait there, the first nearest it; the merge car drives on last
+      l.gone.forEach(function (c, i) { c.x = GRID.STOPX + 10 + i * GRID.STOPSTEP; c.y = l.y; });
     });
     // the closed lane past what the plan allows: shown closed and greyed, and nothing else
     var allowed = nlist && d.numberedLanes && Number.isInteger(d.numberedLanes.lanesAllowed) ? d.numberedLanes.lanesAllowed : (d && d.settings && Number.isInteger(d.settings.lanesAllowed) ? d.settings.lanesAllowed : null);
@@ -3651,7 +3666,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var specs = [svgSpec('roads', 'groads', gridSvgTree(gm))];
       gm.roads.bases.forEach(function (b) { specs.push(boxSpec('rl' + b.name, 'growlabel', 20, b.y - 64, 0, 0, b.name + ' branch')); });
       gm.merged.forEach(function (c) {
-        specs.push({ key: c.key, make: function () { var e = h('div', 'gcar done'); e.append(sp('groof'), sp('gtag')); return e; }, update: function (e) { D.setCls(e, 'gcar done'); put(e, c.x, c.y - 19); D.setText(e.children[0], c.num); D.setText(e.children[1], (c.hash ? c.hash + ' · ' : '') + (c.lane ? 'lane ' + c.lane : '')); e.setAttribute('title', 'Merge ' + c.num + ' into ' + c.base); } });
+        specs.push({ key: c.key, make: function () { var e = h('div', 'gcar done'); e.append(sp('groof'), sp('gtag')); return e; }, update: function (e) { D.setCls(e, 'gcar done'); put(e, c.x, c.y - 19); D.setText(e.children[0], c.hash || c.num); D.setText(e.children[1], c.lane ? 'lane ' + c.lane : 'merge ' + c.num); e.setAttribute('title', 'Merge ' + c.num + ' into ' + c.base); } });
       });
       // job 20603: the older merges stand left of the roads' start, so the stage is moved right by their room (the page keeps the view where it was)
       stage.style.marginLeft = (gm.shift || 0) + 'px';
@@ -3662,7 +3677,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       gm.lanes.forEach(function (l) {
         specs.push(boothSpec(l, hooks));
         if (l.closed) specs.push({ key: 'sg' + l.name, make: function () { var e = h('div', 'gsign gshut'); e.append(h('div', ''), h('span', '', 'LANE CLOSED')); return e; }, update: function (e) { D.setCls(e, 'gsign gshut'); put(e, GRID.QX + 8, l.y - 46); } });
-        specs.push(boxSpec('sl' + l.name, 'gstopline', GRID.BX + 278, l.y - 38, 0, 76));
+        specs.push(boxSpec('sl' + l.name, 'ggivebooth' + (l.tokenWait ? ' on' : ''), GRID.BX + GRID.GIVE, l.y - 38, 0, 76));
         if (l.cur) specs.push(carSpec(l.cur, l, hooks));
         l.gone.forEach(function (c) { specs.push(carSpec(c, l, hooks)); });
         var used = {}, shown = l.line.filter(function (c) { return c.slot <= upto; });
