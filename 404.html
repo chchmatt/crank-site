@@ -1,17 +1,39 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found | Crank</title><meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.ico"><style>*{box-sizing:border-box}body{margin:0;background:#1c1b29;color:#f4efe2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#ff5a36}.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}</style></head>
-<body><div class="wrap" id="nf"><nav><a href="/">Crank</a> <a href="/help/">Help</a></nav>
+<link rel="icon" href="/favicon.ico"><style>*{box-sizing:border-box}body{margin:0;background:#1c1b29;color:#f4efe2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#ff5a36}.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}.proj #nf{display:none}#skel{display:none}.proj #skel{display:block}.proj body{background:#1c1b29}
+#skel{--sk-bg:#1c1b29;--sk-surface:#25243a;--sk-line:#3a3957;--sk-text:#f4efe2;--sk-shape:#2e2d46;--sk-shine:#3a3957;background:var(--sk-bg);color:var(--sk-text);min-height:100vh}
+#skel .sk-head{border-bottom:1px solid var(--sk-line);padding:16px 0}
+#skel .sk-wrap{max-width:1160px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:12px}
+#skel .sk-mark{flex:none;width:72px;height:72px;border-radius:16px;background:var(--sk-shape)}
+#skel h1{margin:0;font:600 24px/1.2 Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+#skel .sk-main{max-width:1160px;margin:0 auto;padding:16px}
+#skel .sk-cards{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+#skel .sk-card{flex:1 1 240px;height:120px;border-radius:10px;background:var(--sk-surface);border:1px solid var(--sk-line)}
+#skel .sk-row{height:34px;border-radius:6px;background:var(--sk-surface);margin-bottom:8px}
+#skel .sk-card,#skel .sk-row,#skel .sk-mark{animation:sk-shine 1.4s ease-in-out infinite alternate}
+@keyframes sk-shine{from{background-color:var(--sk-shape)}to{background-color:var(--sk-shine)}}
+@media (prefers-reduced-motion:reduce){#skel .sk-card,#skel .sk-row,#skel .sk-mark{animation:none}}
+#page:not([hidden])~#skel,#lost:not([hidden])~#skel,#signinbox:not([hidden])~#skel{display:none}</style>
+<script>
+function crankRoute(p) { p = String(p || ''); var k = ["project", "invite", "none"], r = {"project":"^/project/[a-z0-9][a-z0-9-]{0,39}/(?:(?:job/[0-9]{1,6}|merge/[0-9]{1,9}|settings|grid)/?)?$","invite":"^/invite/[A-Za-z0-9_-]{32,64}/?$","none":"^/project(/|$)"}; for (var i = 0; i < k.length; i++) if (new RegExp(r[k[i]]).test(p)) return k[i]; return 'other'; }
+if (crankRoute(location.pathname) === 'project' || crankRoute(location.pathname) === 'invite') document.documentElement.className = 'proj';
+</script></head>
+<body><div id="skel" role="status" aria-label="Loading the project"><div class="sk-head"><div class="sk-wrap"><span class="sk-mark"></span><h1 id="skname">Crank</h1></div></div><div class="sk-main"><div class="sk-cards"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div></div></div><script>try{var skm=/^\/project\/([a-z0-9][a-z0-9-]{0,39})\//.exec(location.pathname),skn=skm&&localStorage.getItem('crank.projname.'+skm[1]);if(skn&&skn.length<=80)document.getElementById('skname').textContent=skn}catch(e){}</script>
+<div class="wrap" id="nf"><nav><a href="/">Crank</a> <a href="/help/">Help</a></nav>
 <main><h1 id="nft">Page not found</h1>
 <p id="nfp">There is nothing at this address.</p>
 <p><a id="nfa" href="/">Go to the Crank home page</a></p></main></div>
 <script>
-function crankRoute(p) { p = String(p || ''); if (/^\/project\/[a-z0-9][a-z0-9-]{0,39}\/(?:(?:job\/[0-9]{1,6}|merge\/[0-9]{1,9})\/?)?$/.test(p)) return 'project'; if (/^\/project(\/|$)/.test(p)) return 'none'; return 'other'; }
 (function () {
   var r = crankRoute(location.pathname);
-  if (r === 'project') {
-    fetch('/project/page.html', { cache: 'no-cache' }).then(function (x) { return x.ok ? x.text() : Promise.reject(); }).then(function (html) { document.open(); document.write(html); document.close(); }, function () { /* (the page below stays) */ });
+  if (location.pathname.indexOf('/app/') === 0 && location.pathname.indexOf('.') < 0) {
+    // job 20675: the app used to be at /app/; the same address without /app is the real one (the app itself is /dashboard/)
+    var rest = location.pathname.slice(4);
+    location.replace((rest === '/' ? '/dashboard/' : rest) + location.search + location.hash);
+  } else if (r === 'project' || r === 'invite') {
+    // job 20675: the app's shell page (published by crank site build) is written into this window; the address stays and the app's router reads it
+    fetch('/shell.html', { cache: 'no-cache' }).then(function (x) { return x.ok ? x.text() : Promise.reject(); }).then(function (html) { document.open(); document.write(html); document.close(); }, function () { document.documentElement.className = ''; document.getElementById('nfp').textContent = 'The page could not be loaded. Check your connection and reload.'; });
   } else if (r === 'none') {
     document.title = 'No project here | Crank';
     document.getElementById('nft').textContent = 'No project here';
