@@ -136,7 +136,8 @@ a.code{text-decoration:underline}
 .mc3{background:hsla(280,55%,55%,.22);border-color:hsla(280,55%,50%,.7)}
 .mc4{background:hsla(340,70%,55%,.22);border-color:hsla(340,70%,50%,.7)}
 .mc5{background:hsla(180,60%,40%,.22);border-color:hsla(180,60%,35%,.7)}
-#jobpage,#mergepage{margin-top:12px}
+#jobpage,#mergepage,#deploypage{margin-top:12px}
+#deploypage h2{margin:8px 0;font-size:17px;font-weight:600}#deploypage h3{margin:14px 0 6px;font-size:14px}#deployback,#deploylink,#setdeploy{min-height:44px;min-width:44px;padding:0 16px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;font-weight:600}#deploybody .drow{padding:8px 0;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:13px}#deploybody .dl{min-width:110px;color:var(--muted,#a9a5bf)}#deploybody .dwarn{color:var(--warn,#e8b04a)}#deploybody select,#deploybody button{min-height:44px;font-size:13px}#deploybody .dtail{white-space:pre-wrap;overflow-wrap:anywhere;font-family:ui-monospace,Consolas,monospace;font-size:12px;border:1px solid var(--border);border-radius:8px;padding:8px;margin:4px 0;max-height:240px;overflow:auto}#deploybody .dhrow{padding:8px 0;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px}#deploybody .dok{color:var(--ok,#5fc27a)}#deploybody .dbad{color:var(--bad,#e5675a)}#deploylinkrow{margin:10px 0 0}
 #mergepage h2{margin:8px 0;font-size:17px;font-weight:600;overflow-wrap:anywhere}
 #mergeback{min-height:44px;min-width:44px;padding:0 16px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;font-weight:500;font-size:14px}
 #jobpage h2{margin:8px 0;font-size:17px;font-weight:600;overflow-wrap:anywhere}
@@ -450,7 +451,7 @@ td{min-width:0}
 /* job 20601: the Grid: lanes as roads with a booth for each lane's cranker, cars in line, the base branch roads at the left edge (dark only, as the mock draws it) */
 #layoutsw{display:flex;gap:6px;margin:8px 0}
 #layoutsw .layb[aria-pressed="true"]{background:var(--text);color:var(--ground)}
-#gridwrap{position:relative;margin:8px 0;--job:#3b82c4;--light:#2fb59a;--full:#8b5cf6;--merge:#f08a24;--done:#2e9e5b;--primer:#7b8089;--script:#6b7280;--warn:#f0c030;--gdim:#8b93a1;background:#14161b;color:#e6e8ec;border:1px solid #000;border-radius:10px;overflow:hidden}
+#gridwrap{position:relative;margin:8px 0;--job:#3b82c4;--light:#4f86c9;--full:#1b2a4a;--merge:#f08a24;--done:#2e9e5b;--primer:#7b8089;--script:#6b7280;--warn:#f0c030;--gdim:#8b93a1;background:#14161b;color:#e6e8ec;border:1px solid #000;border-radius:10px;overflow:hidden}
 #gridwrap .road{position:relative;overflow-x:auto;overflow-y:hidden}
 #gridwrap .gstage{position:relative}
 #gridwrap .ghintbox{position:sticky;left:0;width:0;height:0;overflow:visible;z-index:20}
@@ -489,7 +490,7 @@ td{min-width:0}
 #gridwrap .gcar.script{--c:var(--script)}
 #gridwrap .gcar.done{--c:var(--done);width:78px;height:38px;opacity:.9;cursor:default}
 #gridwrap .gcar.done .groof{font-size:10px}
-#gridwrap .gcar.hold{filter:saturate(.35) brightness(.8);outline:2px dotted #f0a030;outline-offset:3px}
+#gridwrap .gcar.hold{filter:saturate(.35) brightness(.8)}
 #gridwrap .gcar .gcone{display:none;position:absolute;left:-13px;top:50%;margin-top:-8px;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:13px solid #f0a030}
 #gridwrap .gcar.hold .gcone{display:block}
 #gridwrap .gcar.building{z-index:8;box-shadow:0 0 0 3px #fff2,0 0 16px 3px #5aa9ff66}
@@ -497,7 +498,6 @@ td{min-width:0}
 #gridwrap .gcar.building,#gridwrap .gcar.painting{--p:0%;background:linear-gradient(to left,var(--done) 0,var(--done) calc(var(--p) - 6%),var(--primer) calc(var(--p) + 2%),var(--primer) 100%)}
 #gridwrap .gcar.painting.done{z-index:8}
 #gridwrap .gcar.blocking{outline:2px solid var(--warn);outline-offset:3px}
-#gridwrap .gcar.blocked{outline:2px dashed var(--warn);outline-offset:3px}
 #gridwrap .gcar.moving{opacity:.6}
 #gridwrap .gcar .gtag{position:absolute;left:0;right:0;bottom:-15px;text-align:center;font-size:9px;color:var(--gdim);white-space:nowrap}
 #gridwrap .ggap{position:absolute;width:96px;height:46px;border:2px dashed #ffffff30;border-radius:14px;z-index:2;background:#ffffff08}
@@ -514,11 +514,11 @@ td{min-width:0}
 #gridwrap .gsign{position:absolute;width:92px;height:92px;z-index:6}
 #gridwrap .gsign div{position:absolute;inset:8px;background:#f58a1f;border:3px solid #2b2014;transform:rotate(45deg);border-radius:6px}
 #gridwrap .gsign span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:800 14px/1.05 system-ui;color:#3b2a1a;padding:0 16px}
-#gridwrap .gbsign{position:absolute;z-index:6;width:210px;padding:7px 10px 6px;border-radius:6px;background:#e9bd27;color:#14120a;border:2px solid #14120a;box-shadow:0 0 0 3px #e9bd27,0 3px 8px #0008;font-weight:800;text-align:center;line-height:1.15}
+#gridwrap .gbooth .glb~.glb,#gridwrap .gbooth .gst{display:none}
+#gridwrap .gbsign{position:absolute;z-index:6;width:160px;padding:7px 10px 6px;border-radius:6px;background:#e9bd27;color:#14120a;border:2px solid #14120a;box-shadow:0 0 0 3px #e9bd27,0 3px 8px #0008;font-weight:800;text-align:center;line-height:1.15}
 #gridwrap .gbsign .gbn{font-size:17px;letter-spacing:.08em}
 #gridwrap .gbsign .gbl{font-size:11px;font-weight:600}
 #gridwrap .gbsign .gbo{font-size:10px;font-weight:600;opacity:.8}
-#gridwrap .gcar.spare{outline:2px dashed #ffffff80;outline-offset:2px}
 #gridwrap .gcard{position:absolute;z-index:30;left:50%;top:60px;transform:translateX(-50%);width:min(340px,92vw);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.6);animation:gridcard .22s ease-out}
 #gridwrap .gcard .gchead{font-weight:700;margin-bottom:6px}
 #gridwrap .gcard .gcline{font-size:13px;color:var(--muted);margin:2px 0}
@@ -549,11 +549,31 @@ td{min-width:0}
 #gridwrap .gcar .gglow.br{left:100%;top:100%}
 #gridwrap .gcar.hazard .gglow{animation:ghazard 1s ease-in-out infinite}
 @keyframes ghazard{0%{opacity:0}15%{opacity:1}50%{opacity:1}65%{opacity:0}100%{opacity:0}}
-#gridwrap .gcar .gbar,#gridwrap .gcar .gstripe,#gridwrap .gcar .gbeacon{display:none;position:absolute;pointer-events:none;z-index:3}
-#gridwrap .gcar.full .gbar{display:block;left:34px;top:-6px;width:28px;height:7px;border-radius:3px 3px 0 0;background:linear-gradient(to right,#ff2b2b 0,#ff2b2b 50%,#2b6bff 50%,#2b6bff 100%);box-shadow:0 0 8px 1px #ff2b2b88,0 0 8px 1px #2b6bff88}
-#gridwrap .gcar.full .gstripe{display:block;left:10px;right:10px;bottom:3px;height:3px;border-radius:2px;background:#fff;box-shadow:0 0 6px 1px #ffffffaa}
-#gridwrap .gcar.light .gbeacon{display:block;left:44px;top:-5px;width:8px;height:6px;border-radius:4px 4px 0 0;background:#5aa9ff;box-shadow:0 0 6px 1px #5aa9ffaa}
-#gridwrap .gcar.done .gbar,#gridwrap .gcar.done .gstripe,#gridwrap .gcar.done .gbeacon{display:none}
+/* job 20658: the test cars are patrol cars seen from above (front to the left): dark bonnet and boot, white doors and roof, dark glass, mirrors, and a light bar of two lamps across the roof. No lettering. */
+#gridwrap .gcar .gbar{display:none;position:absolute;pointer-events:none;z-index:3}
+#gridwrap .gcar.full .gbar,#gridwrap .gcar.light .gbar{display:block;left:56px;top:7px;bottom:7px;width:9px;border-radius:3px;background:#0b0d11;box-shadow:0 0 0 1px #ffffff44}
+#gridwrap .gcar.full .gbar:before,#gridwrap .gcar.light .gbar:before,#gridwrap .gcar.full .gbar:after,#gridwrap .gcar.light .gbar:after{content:"";position:absolute;left:1px;right:1px;height:44%;border-radius:2px;opacity:.28}
+#gridwrap .gcar.full .gbar:before,#gridwrap .gcar.light .gbar:before{top:1px;background:var(--lamp1)}
+#gridwrap .gcar.full .gbar:after,#gridwrap .gcar.light .gbar:after{bottom:1px;background:var(--lamp2)}
+#gridwrap .gcar.tfail .gbar:before{animation:glampa 1s steps(1,end) infinite}
+#gridwrap .gcar.tfail .gbar:after{animation:glampb 1s steps(1,end) infinite}
+#gridwrap .gcar.building.full .gbar:before,#gridwrap .gcar.building.light .gbar:before{animation:glamppulse 2.4s ease-in-out infinite}
+@keyframes glampa{0%{opacity:1;box-shadow:0 0 8px 3px var(--lamp1)}50%,100%{opacity:.28;box-shadow:none}}
+@keyframes glampb{0%{opacity:.28;box-shadow:none}50%{opacity:1;box-shadow:0 0 8px 3px var(--lamp2)}100%{opacity:.28;box-shadow:none}}
+@keyframes glamppulse{0%,100%{opacity:.28}50%{opacity:.95}}
+#gridwrap .gcar.full,#gridwrap .gcar.light,#gridwrap .gcar.done.full,#gridwrap .gcar.done.light{--c:var(--full)}
+#gridwrap .gcar.light,#gridwrap .gcar.done.light{--c:var(--light)}
+#gridwrap .gcar.full .gpanel,#gridwrap .gcar.light .gpanel{left:24px;right:20px;background:var(--panel,#f4f6fa);box-shadow:inset 0 0 0 1px #0b0d1133;border-radius:6px}
+#gridwrap .gcar.full .gpanel:after,#gridwrap .gcar.light .gpanel:after{content:none}
+#gridwrap .gcar.full .groof,#gridwrap .gcar.light .groof{position:absolute;left:26px;width:30px;padding:0;text-align:center;font-size:10px;color:#14213d;text-shadow:none;z-index:4}
+#gridwrap .gcar.full .groof.long,#gridwrap .gcar.light .groof.long{font-size:8px}
+#gridwrap .gcar.done.full .gbar,#gridwrap .gcar.done.light .gbar{left:46px;top:6px;bottom:6px}
+#gridwrap .gcar.done.full .groof,#gridwrap .gcar.done.light .groof{left:22px;width:24px;font-size:9px}
+#gridwrap .gcar.done.full .gpanel,#gridwrap .gcar.done.light .gpanel{left:20px;right:16px}
+#gridwrap .gcar.full.building,#gridwrap .gcar.full.painting,#gridwrap .gcar.light.building,#gridwrap .gcar.light.painting{background:linear-gradient(to left,var(--c) 0,var(--c) calc(var(--p) - 6%),var(--primer) calc(var(--p) + 2%),var(--primer) 100%)} /* (the booth paints a test car in its own livery, not the finished green) */
+#gridwrap .gcar.full.building .gpanel,#gridwrap .gcar.full.painting .gpanel,#gridwrap .gcar.light.building .gpanel,#gridwrap .gcar.light.painting .gpanel{background:linear-gradient(to left,var(--panel) 0,var(--panel) calc(var(--p) - 6%),#b9bdc6 calc(var(--p) + 2%),#b9bdc6 100%)}
+@media (prefers-reduced-motion:reduce){#gridwrap .gcar.tfail .gbar:before,#gridwrap .gcar.tfail .gbar:after{animation:none;opacity:1;box-shadow:0 0 8px 3px currentColor}#gridwrap .gcar.tfail .gbar:before{box-shadow:0 0 8px 3px var(--lamp1)}#gridwrap .gcar.tfail .gbar:after{box-shadow:0 0 8px 3px var(--lamp2)}#gridwrap .gcar.building .gbar:before{animation:none;opacity:.9}}
+#gridwrap.calm .gcar.tfail .gbar:before,#gridwrap.calm .gcar.tfail .gbar:after{animation:none;opacity:1}
 #gridwrap .gsign.gshut{z-index:6}
 #gridwrap .gmgrey{position:absolute;width:78px;height:38px;border-radius:14px 8px 8px 14px;background:#4a4f59;opacity:.5;z-index:2;animation:gpulse 1s ease-in-out infinite}
 @keyframes gpulse{0%,100%{opacity:.25}50%{opacity:.6}}
@@ -591,15 +611,16 @@ td{min-width:0}
 <div class="who"><div class="namerow"><h1 id="proj">Build status</h1><div class="tb" role="toolbar" aria-label="Project tools"><button type="button" id="cog" aria-label="Project settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button><button type="button" id="acct" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg></button></div></div><div id="acctnote" role="status"></div><div id="msg" role="status"></div></div>
 </div></header>
 <section id="questions" class="wrap" aria-label="Questions for the operator" hidden></section>
-<section id="settings" class="wrap" aria-label="Project settings" hidden><button type="button" id="back">← Back</button><h2>Project settings</h2><div id="settingsbody"></div><h3 id="modehead">How each lane reaches its base</h3><div id="modebody"></div><div id="ctlrs"></div><div id="ctlkeys"></div><div id="apikeys"></div></section>
+<section id="settings" class="wrap" aria-label="Project settings" hidden><button type="button" id="back">← Back</button><h2>Project settings</h2><p><button type="button" id="setdeploy">Deployment</button></p><div id="settingsbody"></div><h3 id="modehead">How each lane reaches its base</h3><div id="modebody"></div><div id="ctlrs"></div><div id="ctlkeys"></div><div id="apikeys"></div></section>
 <section id="jobpage" class="wrap" aria-label="Job" hidden><button type="button" id="jobback">← Jobs</button><h2 id="jobtitle"></h2><div id="jobbody"></div></section>
 <section id="mergepage" class="wrap" aria-label="Merge" hidden><button type="button" id="mergeback">← Merge history</button><h2 id="mergetitle"></h2><div id="mergebody"></div></section>
+<section id="deploypage" class="wrap" aria-label="Deployment" hidden><button type="button" id="deployback">← Back</button><h2>Deployment</h2><div id="deploybody"></div></section>
 <section id="watching" class="wrap" aria-label="Watching" hidden></section>
 <main class="wrap" id="main">
 <div class="sec"><h2>Crankers</h2><span id="runsum"></span><button id="hold" type="button" aria-pressed="false">Pause all</button></div>
 <div id="holdwhy"></div>
 <div id="runnerctl"></div>
-<div id="cards"></div><div id="scriptjobs"></div><div id="reachbox"></div>
+<div id="cards"></div><div id="scriptjobs"></div><div id="deploylinkrow"><button type="button" id="deploylink">Deployment</button></div><div id="reachbox"></div>
 <div id="strip" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><div id="striptext"></div></div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Lists"></nav>
 <div id="layoutsw" role="group" aria-label="Layout"></div>
@@ -2421,7 +2442,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   }
   /** Can the Pause all button send, and if not, the one line that says why. */
   /** Job 20641: only the owner of the project changes its settings or chooses the Claude model; an operator does everything else (a page opened with the project's own key has no role and is the owner's). */
-  function settingsRoleOk() { return !(typeof TOKEN_MODE !== 'undefined' && TOKEN_MODE && myRole && myRole !== 'owner'); }
+  function roleIsOwner(tokenMode, role) { return !(tokenMode && role && role !== 'owner'); } // (job 20551: the one rule, also for the Deployment page's button)
+  function settingsRoleOk() { return roleIsOwner(typeof TOKEN_MODE !== 'undefined' && TOKEN_MODE, myRole); }
   var OWNER_WORDS = 'Only the owner of the project changes its settings or chooses the model.';
   function holdState(d, inbox) {
     var c = controllerOf(d);
@@ -3091,6 +3113,19 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   // ---------- job 20601: the Grid drawn as lanes and cars (the mock in docs/mock/lanes-and-cars-grid.html), from the page's own data, read-only ----------
   /** Each state's words and symbol (the card says them); the drawing's colours are the car KIND's, as the mock has them. */
   var GRID_FINISHED = '#2e9e5b'; // job 20629: the one finished colour (built, merged and done cars; the page's --done is the same)
+  /** Job 20658: the test cars' own looks, in ONE place: the livery (body and panels) and the pair of roof lamps of each test kind (change a colour here). */
+  var GRID_TESTCAR = { full: { body: '#1b2a4a', panel: '#f4f6fa', lamps: ['#ff2b2b', '#2b6bff'] }, light: { body: '#4f86c9', panel: '#f4f6fa', lamps: ['#ffb21a', '#ffffff'] } };
+  /** Job 20658: has this test car's last run failed tests? One or more failed (a failed count or list on its row's job, a failed or blocked job, a car that needs an operator) means yes, for as long as the failure stands. A spare car (no row) never has. */
+  function gridTestFailed(d, car, laneName) {
+    if (!car || (car.kind !== 'full' && car.kind !== 'light') || !car.row) return false;
+    var it = (d && Array.isArray(d.items) ? d.items : []).filter(function (i) { return i && String(i.number) === String(car.num); })[0] || null;
+    var n = it ? (Array.isArray(it.failed) ? it.failed.length : Array.isArray(it.failedTests) ? it.failedTests.length : Number(it.failed) || Number(it.failedTests) || Number(it.failedCount) || 0) : 0;
+    if (n > 0) return true;
+    if (it && (it.state === 'failed' || it.state === 'blocked')) return true;
+    if (car.state === 'owner' || car.state === 'misfire') return true;
+    if (car.kind === 'full' && laneName) { var tp = (d && Array.isArray(d.topics) ? d.topics : []).filter(function (x) { return x && x.name === laneName; })[0]; if (tp && tp.lastTest && tp.lastTest.result === 'failed' && car.state !== 'queued') return true; }
+    return false;
+  }
   var GRID_STATES = {
     queued: { bg: '#8a8f98', fg: '#0b0d10', icon: '○', words: 'Queued' },
     waiting: { bg: '#d3d6db', fg: '#0b0d10', icon: '⛓', words: 'Waiting on another job' },
@@ -3107,7 +3142,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   /** The mock's measures: a lane's row, the top, where a booth stands, where the line starts, a car's slot, the road's width, the sidelines' height, where the cars that have driven off wait. */
   var GRID_CHUNK = 6, GRID_MAXCHUNK = 3, GRID_MERGE_STEP = 90; // (job 20603: older merges come 6 cars at a time, 3 times at most)
   // (job 20622: BAND is the height of a base branch's own band above the lanes, BASEW the base road's width (a little wider than a lane's), JOINX/JOINSTEP the first join's place and the space between joins along the base road, SPAN how far a lane's curve reaches along the road)
-  var GRID = { ROW: 140, LANEH: 80, BAYY: 70, BAYTOP: 40, BAYH: 60, BAYMIN: 4, SHY: 20, SHH: 150, TOP: 170, BX: 830, QX: 1140, SLOT: 108, LW: 80, DONEX: 640, SIGNX: 300, TAPER: 28, SIGN: 110, BAND: 150, BASEW: 96, JOINX: 520, JOINSTEP: 80, SPAN: 110, GIVE: 278, STOPX: 664, STOPSTEP: 86 }; // (job 20643: the lanes touch: a lane's row is its road (LANEH, 80) and its parking strip (BAYH, 60) under it, 140 in all, so one lane's road meets the strip of the lane above; SHY and SHH are the top and the height of the shoulder, the road above everything, and TOP is where the base roads' bands start (under the shoulder); SIGNX is where a branch's road sign stands on its road; TAPER is how much narrower a lane's road is where it joins the branch) (SIGN: the room a closed lane's sign takes at the front of its line; job 20626: ROW is a lane's whole row, its LANEH of road and booth and under it the parking bays: BAYY the bay cars' middle below the lane's middle, BAYTOP and BAYH the strip of bays, BAYMIN the fewest bays a lane shows)
+  var GRID = { ROW: 80, LANEH: 80, BAYY: 70, BAYTOP: 40, BAYH: 60, BAYMIN: 4, SHY: 20, SHH: 150, TOP: 170, BX: 830, QX: 1140, SLOT: 108, LW: 80, DONEX: 640, SIGNX: 300, TAPER: 28, SIGN: 110, BAND: 150, BASEW: 96, JOINX: 520, JOINSTEP: 170, SPAN: 140, YELLOW: 4, BAYPITCH: 108, BAYCOMPACT: 72, BAYFEW: 6, BAYSPARE: 3, GIVE: 278, STOPX: 664, STOPSTEP: 86 }; // (job 20643: the lanes touch: a lane's row is its road (LANEH, 80) and its parking strip (BAYH, 60) under it, 140 in all, so one lane's road meets the strip of the lane above; SHY and SHH are the top and the height of the shoulder, the road above everything, and TOP is where the base roads' bands start (under the shoulder); SIGNX is where a branch's road sign stands on its road; TAPER is how much narrower a lane's road is where it joins the branch) (SIGN: the room a closed lane's sign takes at the front of its line; job 20626: ROW is a lane's whole row, its LANEH of road and booth and under it the parking bays: BAYY the bay cars' middle below the lane's middle, BAYTOP and BAYH the strip of bays, BAYMIN the fewest bays a lane shows)
   /** The middle of lane row `n`; `top` is where the lanes start (below the base roads' bands: GRID.TOP when there are none). */
   function gridRowY(n, top) { return (top === undefined ? GRID.TOP : top) + (n - 1) * GRID.ROW + GRID.LANEH / 2; }
   // ---------- job 20627: cars take their time ----------
@@ -3265,28 +3300,21 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
    * it goes over a bridge (`crossings`: the rows of the roads it crosses).
    */
   function gridRoads(lanes) {
-    // job 20622: every base has its OWN band above the lanes (never at a lane's height); the base the first lane merges into is the band nearest the lanes, so that lane crosses no other base's road. Every lane joins its base by a curve (a "link"), at its own place along the base road.
+    // job 20655: the lanes are grouped by base (the model puts them in that order), so a group's lanes stand one after another with no road between: ONE base road for each group, in line with the group's first lane and running left from the stop line.
+    // The next lane's road tapers into it (its grass edge slants away): lane k of n ends its slant at STOPX - (n-1-k) * JOINSTEP, the slant is SPAN long, so the slants never overlap. A bridge is drawn only when a crossing is unavoidable (none with this order).
     var order = [];
     lanes.forEach(function (l) { if (order.indexOf(l.base) < 0) order.push(l.base); });
-    var nb = order.length, top = GRID.TOP + nb * GRID.BAND;
-    var bases = order.map(function (b, i) { var band = nb - i; return { name: b, band: band, row: band, y: GRID.TOP + (band - 1) * GRID.BAND + GRID.BAND / 2 }; });
+    var top = GRID.TOP;
+    var bases = order.map(function (b, i) {
+      var mine = lanes.filter(function (l) { return l.base === b; });
+      var y = gridRowY(mine[0].row, top);
+      return { name: b, band: i + 1, row: mine[0].row, y: y, top: y - GRID.LW / 2, bottom: gridRowY(mine[mine.length - 1].row, top) + GRID.LW / 2, rows: mine.map(function (l) { return l.row; }), end: GRID.STOPX };
+    });
     var links = lanes.map(function (l, k) {
       var b = bases.filter(function (x) { return x.name === l.base; })[0];
-      var cross = bases.filter(function (x) { return x.name !== l.base && x.band > b.band; });
-      var jx = GRID.JOINX - k * GRID.JOINSTEP;
-      return { lane: l.name, row: l.row, base: b.name, band: b.band, k: k, yi: gridRowY(l.row, top), yh: b.y, jx: jx, x1: jx + GRID.SPAN, crossings: cross.map(function (x) { return x.band; }), crossY: cross.map(function (x) { return x.y; }) };
-    });
-    // job 20643: a base road starts where its lanes merge in and runs to the LEFT only (nothing to its right): its right end is the furthest join of its lanes
-    bases.forEach(function (b) { b.end = links.filter(function (l) { return l.base === b.name; }).reduce(function (a, l) { return Math.max(a, l.jx); }, 0) + 24; });
-    // job 20643: where a lane's way to its branch goes over another lane's road (an outer lane over the lanes nearer the branch): the roads it crosses are added to the other branches' roads it crosses
-    links.forEach(function (l) {
-      links.forEach(function (o) {
-        if (o === l || o.row >= l.row) return;
-        for (var q = 0; q <= 40; q++) {
-          var p = gridLinkAt(l, q / 40);
-          if (p.x >= o.x1 && Math.abs(p.y - o.yi) < GRID.LW / 2 - 6) { l.crossings.push(o.row + 1000); l.crossY.push(o.yi); l.lanesOver = (l.lanesOver || []).concat([o.row]); return; }
-        }
-      });
+      var idx = b.rows.indexOf(l.row), n = b.rows.length;
+      var x1 = idx === 0 ? GRID.STOPX : GRID.STOPX - (n - 1 - idx) * GRID.JOINSTEP;
+      return { lane: l.name, row: l.row, base: b.name, band: b.band, k: k, idx: idx, n: n, yi: gridRowY(l.row, top), yh: b.y, jx: idx === 0 ? x1 : x1 - GRID.SPAN, x1: x1, crossings: [], crossY: [] };
     });
     return { bases: bases, links: links, top: top };
   }
@@ -3335,7 +3363,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     });
     function mark(dist) { var p = gridLinkAt(link, gridLinkTAt(link, dist)); return { x: Math.round(p.x), y: Math.round(p.y), deg: Math.round((Math.atan2(p.dy, p.dx) * 180) / Math.PI - 90) }; }
     // job 20624: the stop line across the lane after the booth, and the traffic light on a short post beside the road at the same place (it replaces the MERGE sign and the give-way triangle)
-    return { d: d, levelD: 'M' + width + ' ' + yi + ' L' + x1 + ' ' + yi, taper: gridTaper(link), lanesOver: link.lanesOver || [], bridges: bridges, join: { x: jx, y: yh }, line: mark(72), stop: { x: GRID.STOPX, y: yi }, light: { x: GRID.STOPX, post: Math.round(yi - GRID.LW / 2), top: Math.round(yi - GRID.LW / 2 - 56) } };
+    return { d: d, levelD: 'M' + width + ' ' + yi + ' L' + x1 + ' ' + yi, taper: gridTaper(link), lanesOver: link.lanesOver || [], bridges: bridges, join: { x: jx, y: yh }, line: mark(72), stop: { x: GRID.STOPX, y: yi }, light: { x: GRID.STOPX - 18, post: Math.round(yi), top: Math.round(yi - 24) } };
   }
   /** A picture node: { tag, attrs, kids }. The page never writes markup from a string: a picture is made node by node (D.svgEl), and its text form (gridMarkup) only says whether it changed, and is what the tests read. */
   function gnode(tag, attrs, kids, text) { var n = { tag: tag, attrs: attrs || {}, kids: kids || [] }; if (text !== undefined) n.text = text; return n; }
@@ -3343,27 +3371,30 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function gpath(d, w, col, extra) { return gnode('path', Object.assign({ d: d, fill: 'none', stroke: col, 'stroke-width': w }, extra || {})); }
   /** The roads as one picture: every road's dashed white edge first, then all the asphalt on top (so roads that join blend into one), then each bridge. No colour here comes from the data except numbers. */
   function gridSvgTree(g) {
-    var LW = GRID.LW, BW = GRID.BASEW, W = g.width, edges = [], tar = [], tapers = [], taperEdges = [], bases = [], bridge = [], marks = [], defs = [], shoulder = [];
+    var LW = GRID.LW, W = g.width, edges = [], tar = [], groups = [], lines = [], yellow = [], bridge = [], marks = [], defs = [], shoulder = [], bayNodes = [];
     var paths = [];
-    // job 20622: the base roads are wider and a different shade, in bands of their own; the asphalt of the lanes goes first and the base road's on top, so a lane runs into the road that has the right of way
+    // job 20655: the grass under everything; each group of lanes (the lanes of one base branch) is ONE shape of asphalt: the base road at its left, a lane's grass edge slanting away to make room for the next lane (the taper), the lanes side by side from there to the right edge
+    var grass = gnode('rect', { 'class': 'ggrass', x: 0, y: 0, width: W, height: g.height, fill: '#3a4a3a' });
     g.roads.bases.forEach(function (b) {
-      var d = 'M0 ' + b.y + ' L' + b.end + ' ' + b.y; // (job 20643: the branch's road starts where its lanes merge in and runs left only: grass to its right)
-      edges.push(gpath(d, BW + 8, '#ffffff90', { 'stroke-dasharray': '18 14' }));
-      bases.push(gpath(d, BW, '#383c48', { 'class': 'gbase' }));
+      var ls = g.roads.links.filter(function (l) { return l.base === b.name; }).sort(function (p, q) { return p.idx - q.idx; });
+      var n = ls.length, B = function (k) { return ls[k].yi + LW / 2; };
+      var down = ['M' + W + ' ' + B(n - 1)];
+      for (var k = n - 1; k >= 1; k--) down.push('L' + ls[k].x1 + ' ' + B(k), 'L' + ls[k].jx + ' ' + B(k - 1));
+      down.push('L0 ' + B(0));
+      groups.push(gnode('path', { 'class': 'gbase', 'data-base': b.name, d: 'M0 ' + b.top + ' L' + W + ' ' + b.top + ' L' + W + ' ' + B(n - 1) + ' ' + down.slice(1).join(' ') + ' Z', fill: '#2a2d35' }));
+      edges.push(gpath(down.join(' '), 3, '#ffffffc0', { 'class': 'gedge', 'data-base': b.name }));
+      // the lane line between two lanes of the group (dashed white), from where the lane's road has joined
+      ls.forEach(function (l) { if (l.idx > 0) lines.push(gnode('path', { 'class': 'glaneline', 'data-lane': l.lane, d: 'M' + l.x1 + ' ' + (l.yi - LW / 2) + ' L' + W + ' ' + (l.yi - LW / 2), stroke: '#ffffffd0', 'stroke-width': 3, 'stroke-dasharray': '24 16', fill: 'none' })); });
     });
+    // a double yellow line between the shoulder and the first group and between two groups
+    var cuts = [g.roads.top].concat(g.roads.bases.slice(0, -1).map(function (b) { return b.bottom; }));
+    cuts.forEach(function (y, i) { yellow.push(gnode('g', { 'class': 'gyellow', 'data-at': y }, [-1, 1].map(function (sg) { return gpath('M0 ' + (y + sg * GRID.YELLOW / 2) + ' L' + W + ' ' + (y + sg * GRID.YELLOW / 2), 2.5, '#f2c200'); }))); });
     g.roads.links.forEach(function (l, k) {
       var gl = gridLink(l, W);
-      paths.push({ d: gl.levelD, ghost: false });
-      // job 20643: the lane's road narrows into the branch's (the taper): a filled shape with its two dashed edges, and a double white line along the edge towards the next lane, which runs beside it before joining
-      tapers.push(gnode('path', { 'class': 'gtaper', 'data-lane': l.lane, d: gl.taper.d, fill: '#2a2d35' }));
-      taperEdges.push(gpath(gl.taper.leftD, 3, '#ffffff90', { 'stroke-dasharray': '18 14' }), gpath(gl.taper.rightD, 3, '#ffffff90', { 'stroke-dasharray': '18 14' }));
-      if (k < g.roads.links.length - 1) taperEdges.push(gnode('g', { 'class': 'gdouble', 'data-lane': l.lane }, gl.taper.double.map(function (dd) { return gpath(dd, 2, '#ffffffe0'); })));
       gl.bridges.forEach(function (br, j) {
         bridge.push(gnode('g', { 'class': 'gbridge' }, [gpath(br.d, LW + 22, '#000', { opacity: '.5' }), gpath(br.d, LW + 10, '#9aa3b2'), gpath(br.d, LW, '#2a2d35')]));
       });
-      // the give-way line just before the join: a dashed white line across the lane (two short dashes)
-      var line = gnode('path', { 'class': 'ggiveway', d: 'M-30 0 L30 0', stroke: '#fff', 'stroke-width': 4, 'stroke-dasharray': '24 12', fill: 'none' });
-      // job 20624: the stop line (solid white, across the lane after the booth) and the traffic light on a post beside the road. The light is status only: red = built cars wait to reach the base branch, amber = the merge is running,
+      // job 20624, 20655: the stop line (solid white, across the lane after the booth) and ONE traffic light for the lane, in the lane's own row just before its stop line. The light is status only: red = built cars wait to reach the base branch, amber = the merge is running,
       // flashing amber = the lane needs an operator, green = nothing waits. The lit lamp's place (top, middle, bottom) says the state as well as its colour, and a few plain words stand beside it.
       var ln = (g.lanes || []).filter(function (x) { return x.name === l.lane; })[0];
       var lt = ln && ln.light ? ln.light : { state: 'green', words: '' };
@@ -3375,32 +3406,27 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         return gnode('circle', { 'class': 'glamp' + (on ? ' on' : '') + (on && lt.state === 'flash' ? ' gflash' : ''), 'data-lamp': p[0], cx: L.x, cy: L.top + 9 + p[2] * 15, r: 6, fill: on ? p[1] : '#2b2f38', stroke: '#111', 'stroke-width': 1 });
       });
       var light = gnode('g', { 'class': 'glight', 'data-lane': l.lane, 'data-state': lt.state }, [
-        gnode('path', { d: 'M' + L.x + ' ' + (L.top + 48) + ' L' + L.x + ' ' + (L.post + 2), stroke: '#9aa3b2', 'stroke-width': 4, fill: 'none' }),
         gnode('rect', { x: L.x - 10, y: L.top, width: 20, height: 48, rx: 5, fill: '#15171c', stroke: '#9aa3b2', 'stroke-width': 1.5 })].concat(lamps,
-        lt.words ? [gnode('text', { 'class': 'glightwords', x: L.x + 16, y: L.top + 28, 'font-size': 11, 'font-weight': 700, 'font-family': 'system-ui,sans-serif', fill: '#cbd2de' }, [], lt.words)] : []));
-      marks.push(gnode('g', { 'class': 'gjoin', 'data-lane': l.lane }, [
-        gnode('g', { transform: 'translate(' + gl.line.x + ' ' + gl.line.y + ') rotate(' + gl.line.deg + ')' }, [line]),
-        stop, light]));
+        lt.words ? [gnode('text', { 'class': 'glightwords', x: L.x + 28, y: L.top + 28, 'font-size': 11, 'font-weight': 700, 'font-family': 'system-ui,sans-serif', fill: '#cbd2de' }, [], lt.words)] : []));
+      marks.push(gnode('g', { 'class': 'gjoin', 'data-lane': l.lane }, [stop, light]));
     });
-    // job 20626: the parking bays beside each lane: a strip of tarmac with white bay lines, as many bays as the lane shows (cars park nose to tail in them, facing the way the lane's cars face)
-    var bayNodes = (g.lanes || []).filter(function (l) { return l.bays > 0; }).map(function (l) {
-      var x0 = GRID.QX - 6, w = l.bays * GRID.SLOT, y0 = Math.round(l.y + GRID.BAYTOP), hh = GRID.BAYH, ln = [];
-      for (var q = 0; q <= l.bays; q++) ln.push('M' + (x0 + q * GRID.SLOT) + ' ' + y0 + ' L' + (x0 + q * GRID.SLOT) + ' ' + (y0 + hh));
-      return gnode('g', { 'class': 'gbays', 'data-lane': l.name, 'data-bays': l.bays }, [
-        gnode('rect', { 'class': 'gbaytar', x: x0, y: y0, width: w, height: hh, rx: 4, fill: '#2a2d35' }),
-        gnode('path', { 'class': 'gbayline', d: ln.join(' ') + ' M' + x0 + ' ' + y0 + ' L' + (x0 + w) + ' ' + y0 + ' M' + x0 + ' ' + (y0 + hh) + ' L' + (x0 + w) + ' ' + (y0 + hh), stroke: '#ffffffd0', 'stroke-width': 3, fill: 'none' })]);
+    // job 20655: the parking bays at the end of each lane's row, on the lane's own road: white bay lines (a line between bays with a short bar across its two ends), as many bays as the lane shows
+    (g.lanes || []).filter(function (l) { return l.bays > 0; }).forEach(function (l) {
+      var x0 = (g.bayX === undefined ? GRID.QX : g.bayX) - 6, pt = g.pitch || GRID.SLOT, y0 = Math.round(l.y - 32), y1 = Math.round(l.y + 32), ln = [];
+      for (var q = 0; q <= l.bays; q++) { var x = x0 + q * pt; ln.push('M' + x + ' ' + y0 + ' L' + x + ' ' + y1 + ' M' + (x - 8) + ' ' + y0 + ' L' + (x + 8) + ' ' + y0 + ' M' + (x - 8) + ' ' + y1 + ' L' + (x + 8) + ' ' + y1); }
+      bayNodes.push(gnode('g', { 'class': 'gbays', 'data-lane': l.name, 'data-bays': l.bays }, [gnode('path', { 'class': 'gbayline', d: ln.join(' '), stroke: '#ffffffd0', 'stroke-width': 3, fill: 'none' })]));
     });
     // job 20643: the shoulder, the road above everything: a tarmac band with a dashed white line down it; the upper lane is for cars coming and going, the lower one is where the three spare cars stand
     if (g.shoulder) {
       var sh = g.shoulder;
       shoulder.push(gnode('rect', { 'class': 'gshoulder', x: sh.x0, y: sh.y, width: Math.max(0, W - sh.x0), height: sh.h, fill: '#2a2d35' }));
       shoulder.push(gpath('M' + sh.x0 + ' ' + (sh.y + sh.h / 2) + ' L' + W + ' ' + (sh.y + sh.h / 2), 3, '#ffffffd0', { 'class': 'gshline', 'stroke-dasharray': '24 16' }));
-      shoulder.push(gpath('M' + sh.x0 + ' ' + (sh.y + 1) + ' L' + W + ' ' + (sh.y + 1) + ' M' + sh.x0 + ' ' + (sh.y + sh.h - 1) + ' L' + W + ' ' + (sh.y + sh.h - 1), 3, '#ffffff90', { 'stroke-dasharray': '18 14' }));
+      shoulder.push(gpath('M' + sh.x0 + ' ' + (sh.y + 1) + ' L' + W + ' ' + (sh.y + 1), 3, '#ffffff90', { 'stroke-dasharray': '18 14' }));
     }
     if (g.extra) paths.push({ d: 'M' + W + ' ' + g.extra.y + ' L' + (GRID.BX - 10) + ' ' + g.extra.y, ghost: true });
     paths.forEach(function (p) { edges.push(gpath(p.d, LW + 8, p.ghost ? '#ffffff22' : '#ffffff90', { 'stroke-dasharray': '18 14' })); });
     paths.forEach(function (p) { tar.push(gpath(p.d, LW, p.ghost ? '#202227' : '#2a2d35')); });
-    return gnode('svg', { width: W, height: g.height, viewBox: '0 0 ' + W + ' ' + g.height, 'aria-hidden': 'true' }, [gnode('defs', {}, defs)].concat(edges, tar, shoulder, tapers, taperEdges, bayNodes, bases, bridge, marks));
+    return gnode('svg', { width: W, height: g.height, viewBox: '0 0 ' + W + ' ' + g.height, 'aria-hidden': 'true' }, [gnode('defs', {}, defs), grass].concat(shoulder, tar, groups, lines, edges, bayNodes, yellow, bridge, marks));
   }
   function gridSvg(g) { return gridMarkup(gridSvgTree(g)); }
   /** How far along a line cars are drawn for the part of the road in view: only cars near the view are made, the rest are counted. */
@@ -3425,7 +3451,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var t = Date.parse(e.at || e.finishedAt || e.time || e.mergedAt || e.when || '');
       if (base === b.name && t > newest) newest = t;
     });
-    return { text: b.name === main ? 'MAIN BRANCH' : String(b.name).toUpperCase(), sub: newest ? lastCommitWords(newest, typeof TF === 'object' && TF && TF.time ? function (z) { return TF.time(z); } : null) : '', x: Math.max(20, Math.min(GRID.SIGNX, b.end - 230)), y: b.y - GRID.BASEW / 2 + 8 };
+    return { text: b.name === main ? 'MAIN BRANCH' : String(b.name).toUpperCase(), sub: newest ? lastCommitWords(newest, typeof TF === 'object' && TF && TF.time ? function (z) { return TF.time(z); } : null) : '', x: GRID.STOPX - 190, y: b.y - GRID.LW / 2 + 2 }; // (job 20655: the sign stands on the base road's top edge just before the first light)
   }
   /**
    * The Grid from the page's data and its model. Lane 1 is the top road, in the order the lanes have (the numbered model: their own numbers; the named model: the lanes in the queue's order, numbered by it). Each lane has its booth, the car being built,
@@ -3495,7 +3521,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (cur) cur.paint = gridPaintInput(d, cur, card); // job 20629: what the paint needs (the estimate, the start, the last report)
       // job 20603: hazard lights: a car that needs an operator, and the car of a lane that needs an operator (the one being built, else the first in its line)
       var laneNeeds = !!(card && (card.state === 'needs-you' || card.state === 'owner'));
-      live.forEach(function (c) { c.hazard = c.state === 'owner'; });
+      live.forEach(function (c) { c.hazard = c.state === 'owner'; c.tfail = gridTestFailed(d, c, t); }); // (job 20658: a test car whose run has failed tests flashes its roof lamps)
       if (laneNeeds) { var hz = cur || live.filter(function (c) { return !c.gone; })[0]; if (hz) hz.hazard = true; }
       var paused = topicPaused(d, t);
       var hasReady = live.some(function (c) { return c.state === 'queued'; });
@@ -3516,6 +3542,12 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var light = laneNeeds ? { state: 'flash', words: 'Needs operator' } : (cur && cur.kind === 'merge') ? { state: 'amber', words: 'Merging' } : waitingBuilt ? { state: 'red', words: 'Waiting to merge' } : { state: 'green', words: '' };
       return { name: t, light: light, num: laneNo, row: k + 1, y: gridRowY(k + 1), label: hot ? '⚡ ' + t : laneShownAs(d, t), tagName: hot ? '⚡ ' + t : nl ? (nl.label ? clean(nl.label) : '') : ownNo !== null ? '' : shownLane(d, t), base: base, hotfix: hot, paused: !!paused, closed: !!paused, off: (paused ? GRID.SIGN : 0) + (tokenWait ? GRID.STOPSTEP : 0), tokenWait: tokenWait, past: false, numbered: !!nl, defaults: nl && nl.defaults && typeof nl.defaults === 'object' ? nl.defaults : null, upToDate: !(gone.length || (nl && Number(nl.ahead) > 0)), behind: !!(nl && Number(nl.behind) > 0), booth: booth, held: '', cars: live, gone: gone, line: line, parked: parked, bays: 0, cur: cur, pct: cur ? cur.pct : 0, rows: live.map(function (c) { return c.row; }), cranker: card ? card.name : '' };
     });
+    // job 20655: the lanes are grouped by their base branch (the main branch first, then the others by name) and by lane number within a group, so a group's lanes stand one after another and no bridge is needed; a lane's number and label do not change, only its row
+    var mainB = mainBranchOf(d), bord = [];
+    lanes.forEach(function (l) { if (bord.indexOf(l.base) < 0) bord.push(l.base); });
+    bord.sort(function (a, b) { return a === b ? 0 : a === mainB ? -1 : b === mainB ? 1 : String(a).localeCompare(String(b), undefined, { numeric: true, sensitivity: 'base' }); });
+    lanes = lanes.map(function (l, i) { return { l: l, i: i }; }).sort(function (x, y) { return bord.indexOf(x.l.base) - bord.indexOf(y.l.base) || x.i - y.i; }).map(function (x) { return x.l; });
+    lanes.forEach(function (l, i) { l.row = i + 1; l.y = gridRowY(l.row); });
     lanes.forEach(function (l) {
       if (l.hotfix) return;
       var hf = lanes.filter(function (o) { return o !== l && o.hotfix && o.base === l.base && o.cars.length; })[0];
@@ -3537,14 +3569,21 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var maxBays = 0;
     lanes.forEach(function (l) {
       l.line.forEach(function (c) { c.slot = slots[c.num] || 0; c.x = GRID.QX + l.off + c.slot * GRID.SLOT; c.y = l.y; if (c.slot > maxSlot) maxSlot = c.slot; });
-      // job 20626: the bays: at least GRID.BAYMIN, and one empty bay more than the cars parked (so there is always somewhere to drop); parked car k stands in bay k, nearer the booth the earlier it is in the lane's order
-      l.bays = Math.max(GRID.BAYMIN, l.parked.length + 1);
-      if (l.bays > maxBays) maxBays = l.bays;
-      l.parked.forEach(function (c, k) { c.bay = k; c.slot = k; c.x = GRID.QX + k * GRID.SLOT; c.y = l.y + GRID.BAYY; });
       l.maxSlot = l.line.reduce(function (a, c) { return Math.max(a, c.slot); }, -1);
       if (l.cur) { l.cur.x = l.tokenWait ? GRID.BX + GRID.GIVE + 6 : GRID.BX + 152; l.cur.y = l.y; if (l.tokenWait) l.cur.tag = 'waits for the merge driver'; }
       // job 20628: built cars drive to the stop line and wait there, the first nearest it; the merge car drives on last
       l.gone.forEach(function (c, i) { c.x = GRID.STOPX + 10 + i * GRID.STOPSTEP; c.y = l.y; });
+    });
+    // job 20655: the bays stand at the right-hand end of each lane's row, beyond the last active car of every lane (so the bays line up), in the lane's own row: parked car k stands in bay k, the earliest parked nearest the line.
+    // A lane shows at least GRID.BAYMIN bays and always BAYSPARE empty ones after its parked cars (a place to drop); with many parked cars (more than BAYFEW in any lane) the bays are drawn compact (BAYCOMPACT apart) and the lane says how many are parked.
+    var endX = GRID.QX + 3 * GRID.SLOT;
+    lanes.forEach(function (l) { endX = Math.max(endX, GRID.QX + l.off + (l.maxSlot + 1) * GRID.SLOT); });
+    var bayX = endX + 40, mostParked = lanes.reduce(function (a, l) { return Math.max(a, l.parked.length); }, 0), pitch = mostParked > GRID.BAYFEW ? GRID.BAYCOMPACT : GRID.BAYPITCH;
+    lanes.forEach(function (l) {
+      l.bays = Math.max(GRID.BAYMIN, l.parked.length + GRID.BAYSPARE);
+      if (l.bays > maxBays) maxBays = l.bays;
+      l.parkedWords = l.parked.length > GRID.BAYFEW ? l.parked.length + ' parked' : '';
+      l.parked.forEach(function (c, k) { c.bay = k; c.slot = Math.round((bayX - GRID.QX) / GRID.SLOT) + k; c.x = bayX + k * pitch; c.y = l.y; });
     });
     // the closed lane past what the plan allows: shown closed and greyed, and nothing else
     var allowed = nlist && d.numberedLanes && Number.isInteger(d.numberedLanes.lanesAllowed) ? d.numberedLanes.lanesAllowed : (d && d.settings && Number.isInteger(d.settings.lanesAllowed) ? d.settings.lanesAllowed : null);
@@ -3556,7 +3595,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     // A spare car is the page's own (it is not a job): the one a person drags out is replaced by a new one (its key has a new serial) that drives in from the right edge of the upper lane.
     var shy = GRID.SHY, trafficY = Math.round(shy + GRID.SHH / 4), parkY = Math.round(shy + GRID.SHH * 3 / 4), serial = m && m.spares && typeof m.spares === 'object' ? m.spares : {};
     var mainBase = mainBranchOf(d);
-    var SPARES = [['full', 'full-test', 'A spare full test', 'FULL'], ['light', 'light-test', 'A spare light test', 'LIGHT'], ['merge', 'merge', 'A spare merge car', mainBase]];
+    var SPARES = [['full', 'full-test', 'A spare full test', 'FULL'], ['light', 'light-test', 'A spare light test', 'LIGHT'], ['merge', 'merge', 'A spare merge car', 'MERGE']];
     var spares = SPARES.map(function (sp, i) {
       var sn = Number(serial[sp[0]]) || 0;
       return { key: 'sp' + sp[0] + sn, num: 'spare-' + sp[0], shown: sp[2], title: sp[2], state: 'queued', icon: GRID_STATES.queued.icon, words: 'Spare', bg: GRID_STATES.queued.bg, fg: GRID_STATES.queued.fg, height: 64, gone: false, why: '', movable: true, spare: true, spareKind: sp[0], carKind: sp[1], row: null, kind: sp[0], base: sp[0] === 'merge' ? mainBase : '', roof: sp[3], auto: false, hold: false, hazard: false, waits: '', blocking: false, pct: 0, tag: 'spare', bay: -1, slot: i, x: GRID.QX + i * GRID.SLOT, y: parkY, holds: [], lane: '', enter: { x: 0, y: trafficY } };
@@ -3566,7 +3605,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       return { key: 'c' + r.num, num: r.num, shown: shown, title: r.title, state: st, icon: GRID_STATES[st].icon, words: GRID_STATES[st].words, bg: GRID_STATES[st].bg, fg: GRID_STATES[st].fg, height: gridCarHeight(shown), gone: false, why: r.note || '', movable: !!r.movable, row: r, kind: kind, base: '', roof: gridRoof(kind, shown, ''), auto: !!(r.car && r.car.auto), hold: st === 'paused', hazard: st === 'owner', waits: '', blocking: false, pct: 0, tag: (r.car && r.car.auto) ? 'auto' : 'by hand', bay: -1, slot: i + 3, x: GRID.QX + (i + 3) * GRID.SLOT, y: parkY };
     }); // (a car some older job left with no lane stands on the shoulder after the spares; it is still a real car and goes into a lane as before)
     side.forEach(function (c) { c.holds = []; c.lane = ''; });
-    var width =Math.max(2400, GRID.QX + GRID.SIGN + (maxSlot + 3) * GRID.SLOT + 200, GRID.QX + (maxBays + 3) * GRID.SLOT, GRID.QX + (side.length + 5) * GRID.SLOT);
+    var width =Math.max(2400, GRID.QX + GRID.SIGN + (maxSlot + 3) * GRID.SLOT + 200, bayX + (maxBays + 3) * pitch, GRID.QX + (side.length + 5) * GRID.SLOT);
     var height = top + nrows * GRID.ROW + 30;
     var shoulder = { x0: GRID.QX - 70, y: shy, h: GRID.SHH, trafficY: trafficY, parkY: parkY, spares: spares, cars: side };
     spares.forEach(function (c) { c.enter.x = width + 120; });
@@ -3610,7 +3649,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var runs =mergeLines(d && d.mergeRunners), waits = mergeLines(d && d.mergeWaiting);
     var driver = { free: !runs.length, words: runs.length ? runs[0] : 'free', waiting: waits.length };
     roads.bases.forEach(function (b) { b.sign = gridSign(d, b, mh, ln0); });
-    return { moreOlder: !older || (!older.ended && older.chunks < GRID_MAXCHUNK), lanes: lanes, roads: roads, merged: merged, holders: holders, endNote: endNote, shift: shift, driver: driver, extra: extra, width: width, height: height, lanesAllowed: allowed, top: top, shoulder: shoulder };
+    return { moreOlder: !older || (!older.ended && older.chunks < GRID_MAXCHUNK), lanes: lanes, roads: roads, merged: merged, holders: holders, endNote: endNote, shift: shift, driver: driver, extra: extra, width: width, height: height, lanesAllowed: allowed, top: top, shoulder: shoulder, bayX: bayX, pitch: pitch };
   }
   /** Where a car dropped at height `y` lands among the cars of its lane: the index it would take (0 to cars). `rects` are the cars' boxes in order. */
   function gridDropIndex(rects, y) {
@@ -3636,9 +3675,9 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var row = y < gm.top ? 0 : Math.floor((y - gm.top) / GRID.ROW) + 1;
     var l = gm.lanes.filter(function (o) { return o.row === row; })[0];
     if (!l) return gm.extra && gm.extra.row === row ? { none: true, extra: true, n: gm.extra.n } : { none: true };
-    // job 20626: low in the lane's row the pointer is over the parking bays: the car it would go in front of is the first other parked car whose bay is at or after the pointer's
-    if (y - gm.top - (row - 1) * GRID.ROW >= GRID.LANEH - 2) { // (job 20643: a lane's row is its road, then its strip of bays)
-      var bslot = Math.max(0, Math.min(l.bays - 1, Math.floor((x - GRID.QX) / GRID.SLOT)));
+    // job 20655: the bays are the right-hand end of the lane's own row: the pointer over them is over the bay it is in, and the car it would go in front of is the first other parked car whose bay is at or after that one
+    if (gm.bayX !== undefined && x >= gm.bayX - 10) {
+      var bslot = Math.max(0, Math.min(l.bays - 1, Math.floor((x - gm.bayX) / (gm.pitch || GRID.SLOT))));
       var bnext = l.parked.filter(function (c) { return c.num !== String(skip) && c.bay >= bslot; })[0];
       return { lane: l.name, row: l.row, bay: true, slot: bslot, before: bnext ? bnext.num : null };
     }
@@ -3753,6 +3792,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     function stopCar(key) { if (anim[key]) { delete anim[key]; clearEl(key); } if (ghosts[key]) { delete ghosts[key]; } }
     function stopAll() { Object.keys(anim).forEach(function (k) { clearEl(k); }); anim = {}; ghosts = {}; }
     // ---- job 20629: the paint. `paints` holds a paint state for every car that is in a booth (or has just left one and is finishing its paint); ONE loop moves the drives and the paint ----
+    function setVar(e, k, v) { if (e.style.setProperty) e.style.setProperty(k, v); else e.style[k] = v; }
     function setPaint(e, v) { var t = (Math.round(v * 10000) / 100) + '%'; if (e.style.setProperty) e.style.setProperty('--p', t); else e.style['--p'] = t; }
     /** Called for each car as it is drawn: a car that is building gets (or keeps) a paint state; one that has just been built is given the rest of its paint (done); any other car loses it. */
     function paintTrack(c) {
@@ -3861,7 +3901,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         var e = h('div', 'gcar');
         e.setAttribute('role', 'button');
         e.setAttribute('tabindex', '0');
-        e.append(sp('glights'), sp('glamp a'), sp('glamp b'), sp('gcone'), sp('groof'), sp('gtag'), sp('gglow tl'), sp('gglow tr'), sp('gglow bl'), sp('gglow br'), sp('gbar'), sp('gstripe'), sp('gbeacon'), sp('gpanel'), sp('gwheels'), sp('gmirrors'), sp('gtail'));
+        e.append(sp('glights'), sp('glamp a'), sp('glamp b'), sp('gcone'), sp('groof'), sp('gtag'), sp('gglow tl'), sp('gglow tr'), sp('gglow bl'), sp('gglow br'), sp('gbar'), sp('gpanel'), sp('gwheels'), sp('gmirrors'), sp('gtail'));
         e.addEventListener('click', function () { if (e._car && hooks.open) hooks.open(e._car, e._lane); });
         e.addEventListener('pointerdown', function (ev) { if (e._car && e._car.movable && hooks.down) { stopCar(e._key); hooks.down(e._car, e._lane, ev); } }); // (job 20627: a car that is picked up stops driving and is under the pointer)
         e.addEventListener('keydown', function (ev) {
@@ -3872,8 +3912,9 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       }, update: function (e) {
         e._car = c; e._lane = l; e._key = c.key; elOf[c.key] = e;
         var pe = paintTrack(c);
-        D.setCls(e, 'gcar ' + (c.gone ? 'done' : c.kind) + (c.spare ? ' spare' : '') + (c.hold ? ' hold' : '') + (c.bay >= 0 ? ' parked' : '') + (c.hazard ? ' hazard' : '') + (c.state === 'building' ? ' building' : '') + (pe ? ' painting' : '') + (c.blocking ? ' blocking' : '') + (c.waits ? ' blocked' : '') + (c.movable ? ' mv' : '') + (c.row && c.row.moving ? ' moving' : '') + ' st-' + c.state);
+        D.setCls(e, 'gcar ' + (c.gone ? 'done' : c.kind) + (c.spare ? ' spare' : '') + (c.hold ? ' hold' : '') + (c.bay >= 0 ? ' parked' : '') + (c.hazard ? ' hazard' : '') + (c.state === 'building' ? ' building' : '') + (c.tfail && c.state !== 'building' ? ' tfail' : '') + (pe ? ' painting' : '') + (c.blocking ? ' blocking' : '') + (c.waits ? ' blocked' : '') + (c.movable ? ' mv' : '') + (c.row && c.row.moving ? ' moving' : '') + ' st-' + c.state);
         put(e, c.x, c.y - (c.gone ? 19 : 23));
+        var tc = GRID_TESTCAR[c.kind]; if (tc) { setVar(e, '--lamp1', tc.lamps[0]); setVar(e, '--lamp2', tc.lamps[1]); setVar(e, '--c', tc.body); setVar(e, '--panel', tc.panel); } // (job 20658: the test cars' livery and lamps from the one constant)
         if (pe) { setPaint(e, pe.st.level); paintKick(); } // (job 20629: the paint level; no percent text anywhere)
         e.setAttribute('aria-label', (c.kind === 'job' ? 'Job ' + c.shown : c.roof) + ', ' + c.words + (c.title ? ', ' + c.title : ''));
         e.setAttribute('title', c.shown + ' · ' + c.words);
@@ -3903,7 +3944,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         e._lane = l;
         e.setAttribute('aria-label', 'Lane ' + l.num + (l.tagName ? ', ' + l.tagName : '') + ': open its actions');
         D.setCls(e, 'gbooth ' + (l.booth.state === 'building' ? 'on' : 'idle') + (calm ? ' calm' : ''));
-        put(e, GRID.BX, l.y - 56);
+        put(e, GRID.BX, l.y - GRID.LANEH / 2, 0, GRID.LANEH); // (job 20655: the boxes touch: each is the height of its lane's row)
         var t = e.children[0].children;
         D.setText(t[0], 'Lane ' + l.num);
         D.setText(t[1], l.tagName);
@@ -4045,13 +4086,12 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       stage.style.height = gm.height + 'px';
       var upto = gridUpto(view);
       var specs = [svgSpec('roads', 'groads', gridSvgTree(gm))];
-      gm.roads.bases.forEach(function (b) { specs.push(boxSpec('rl' + b.name, 'growlabel', 20, b.y - 64, 0, 0, b.name + ' branch')); });
       gm.merged.forEach(function (c) {
         specs.push({ key: c.key, make: function () { var e = h('div', 'gcar done'); e.append(sp('groof'), sp('gtag')); return e; }, update: function (e) { D.setCls(e, 'gcar done'); put(e, c.x, c.y - 19); D.setText(e.children[0], c.hash || 'merge'); D.setText(e.children[1], c.hash ? (c.lane ? 'lane ' + c.lane : 'merge') : (c.when || '')); e.setAttribute('title', 'Merge ' + c.num + ' into ' + c.base); } });
       });
       // job 20603: the older merges stand left of the roads' start, so the stage is moved right by their room (the page keeps the view where it was)
       stage.style.marginLeft = (gm.shift || 0) + 'px';
-      if (gm.shift) gm.roads.bases.forEach(function (b) { specs.push(boxSpec('rx' + b.name, 'groadext', -gm.shift, b.y - GRID.BASEW / 2, gm.shift + 2, GRID.BASEW)); });
+      if (gm.shift) gm.roads.bases.forEach(function (b) { specs.push(boxSpec('rx' + b.name, 'groadext', -gm.shift, b.y - GRID.LW / 2, gm.shift + 2, GRID.LW)); });
       (gm.holders || []).forEach(function (c) { specs.push(boxSpec(c.key, 'gmgrey', c.x, c.y - 19)); });
       if (gm.endNote) specs.push(boxSpec('endnote', 'gendnote', gm.endNote.x, gm.endNote.y, 0, 0, 'That is as far back as is kept here. Older merges: the Merge history tab'));
       gm.lanes.forEach(function (l) {
@@ -4064,7 +4104,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         l.line.forEach(function (c) { used[c.slot] = true; });
         for (var s = 0; s <= Math.min(l.maxSlot, upto); s++) if (!used[s]) specs.push(boxSpec('gp' + l.name + '_' + s, 'ggap', GRID.QX + l.off + s * GRID.SLOT, l.y - 23));
         shown.forEach(function (c) { specs.push(carSpec(c, l, hooks)); });
-        l.parked.forEach(function (c) { if (c.bay <= upto) specs.push(carSpec(c, l, hooks)); }); // (job 20626: the parked cars stand in their bays)
+        l.parked.forEach(function (c) { if (c.slot <= upto) specs.push(carSpec(c, l, hooks)); }); // (job 20626, 20655: the parked cars stand in their bays at the end of the row)
+        if (l.parkedWords) specs.push(boxSpec('pk' + l.name, 'gmore', gm.bayX, l.y - 38, 0, 0, l.parkedWords));
         var more = l.line.length - shown.length;
         if (more > 0) specs.push(boxSpec('mo' + l.name, 'gmore', GRID.QX + l.off + (upto + 1) * GRID.SLOT, l.y - 14, 0, 0, '+' + more + ' more'));
       });
@@ -4116,10 +4157,10 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   }
 
   if (typeof __crankExports === 'object' && __crankExports) {
-    __crankExports.GRID_FINISHED = GRID_FINISHED; __crankExports.GRID_PRIMER = GRID_PRIMER; __crankExports.GRID_PAINT = GRID_PAINT; __crankExports.gridPaintCurve = gridPaintCurve; __crankExports.gridPaintPace = gridPaintPace; __crankExports.gridPaintNew = gridPaintNew; __crankExports.gridPaintStep = gridPaintStep; __crankExports.gridPaintInput = gridPaintInput; __crankExports.GRID_STATES = GRID_STATES; __crankExports.gridModel = gridModel; __crankExports.gridDropIndex = gridDropIndex; __crankExports.gridLaneAt = gridLaneAt; __crankExports.gridPlan = gridPlan; __crankExports.gridContrast = gridContrast; __crankExports.gridCarHeight = gridCarHeight; __crankExports.makeGrid = makeGrid; __crankExports.gridDrivePlan = gridDrivePlan; __crankExports.gridPath = gridPath; __crankExports.gridAt = gridAt; __crankExports.gridEase = gridEase; __crankExports.GRID_DRIVE = GRID_DRIVE; __crankExports.makeOlder = makeOlder; __crankExports.GRID = GRID; __crankExports.gridKind = gridKind; __crankExports.gridRoads = gridRoads; __crankExports.gridTaper = gridTaper; __crankExports.gridSign = gridSign; __crankExports.lastCommitWords = lastCommitWords; __crankExports.gridLink = gridLink; __crankExports.gridLinkAt = gridLinkAt; __crankExports.gridSvg = gridSvg; __crankExports.gridSvgTree = gridSvgTree; __crankExports.gridMarkup = gridMarkup; __crankExports.gridUpto = gridUpto; __crankExports.gridSlots = gridSlots; __crankExports.gridDropAt = gridDropAt; __crankExports.gridDropCommand = gridDropCommand; __crankExports.gridStepCommand = gridStepCommand; __crankExports.gridRefuse = gridRefuse; __crankExports.GRID_WORDS = GRID_WORDS;
+    __crankExports.GRID_FINISHED = GRID_FINISHED; __crankExports.GRID_TESTCAR = GRID_TESTCAR; __crankExports.gridTestFailed = gridTestFailed; __crankExports.GRID_PRIMER = GRID_PRIMER; __crankExports.GRID_PAINT = GRID_PAINT; __crankExports.gridPaintCurve = gridPaintCurve; __crankExports.gridPaintPace = gridPaintPace; __crankExports.gridPaintNew = gridPaintNew; __crankExports.gridPaintStep = gridPaintStep; __crankExports.gridPaintInput = gridPaintInput; __crankExports.GRID_STATES = GRID_STATES; __crankExports.gridModel = gridModel; __crankExports.gridDropIndex = gridDropIndex; __crankExports.gridLaneAt = gridLaneAt; __crankExports.gridPlan = gridPlan; __crankExports.gridContrast = gridContrast; __crankExports.gridCarHeight = gridCarHeight; __crankExports.makeGrid = makeGrid; __crankExports.gridDrivePlan = gridDrivePlan; __crankExports.gridPath = gridPath; __crankExports.gridAt = gridAt; __crankExports.gridEase = gridEase; __crankExports.GRID_DRIVE = GRID_DRIVE; __crankExports.makeOlder = makeOlder; __crankExports.GRID = GRID; __crankExports.gridKind = gridKind; __crankExports.gridRoads = gridRoads; __crankExports.gridTaper = gridTaper; __crankExports.gridSign = gridSign; __crankExports.lastCommitWords = lastCommitWords; __crankExports.gridLink = gridLink; __crankExports.gridLinkAt = gridLinkAt; __crankExports.gridSvg = gridSvg; __crankExports.gridSvgTree = gridSvgTree; __crankExports.gridMarkup = gridMarkup; __crankExports.gridUpto = gridUpto; __crankExports.gridSlots = gridSlots; __crankExports.gridDropAt = gridDropAt; __crankExports.gridDropCommand = gridDropCommand; __crankExports.gridStepCommand = gridStepCommand; __crankExports.gridRefuse = gridRefuse; __crankExports.GRID_WORDS = GRID_WORDS;
     __crankExports.makeSignIn = makeSignIn; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.nameProblem = nameProblem; __crankExports.makeLive = makeLive;
     __crankExports.runnerControls = runnerControls; __crankExports.shownJob = shownJob; __crankExports.runnersEnded = runnersEnded; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.intentsOf = intentsOf; __crankExports.estimateLine = estimateLine; __crankExports.estimateVsActual = estimateVsActual; __crankExports.accuracyWords = accuracyWords; __crankExports.routeOf = routeOf; __crankExports.waitsFor = waitsFor; __crankExports.pickable = pickable; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.makeLive = makeLive; __crankExports.applyChange = applyChange; __crankExports.quickStart = quickStart; __crankExports.stampFromInput = stampFromInput; __crankExports.windowText = windowText; __crankExports.windowCommand = windowCommand; __crankExports.windowKindOf = windowKindOf; __crankExports.startCommand = startCommand; __crankExports.clockWords = clockWords; __crankExports.baseOfTopic = baseOfTopic; __crankExports.topicSquashOf = topicSquashOf; __crankExports.projectSquash = projectSquash; __crankExports.baseNameWhy = baseNameWhy; __crankExports.mergeLines = mergeLines; __crankExports.sentence = sentence; __crankExports.stalledWords = stalledWords; __crankExports.stalledOf = stalledOf; __crankExports.countdownWords = countdownWords; __crankExports.needsWords = needsWords; __crankExports.jobNeeds = jobNeeds; __crankExports.watchState = function () { return watch; }; __crankExports.formDirty = formDirty; __crankExports.agoLong = agoLong; __crankExports.ctlLine = ctlLine; __crankExports.orderedTopics = orderedTopics; __crankExports.countWords = countWords; __crankExports.mergeConditionOf = mergeConditionOf; __crankExports.topicCls = topicCls; __crankExports.TOPIC_NOWRAP_MAX = TOPIC_NOWRAP_MAX; __crankExports.runnerName = runnerName; __crankExports.codeInfoFor = codeInfoFor; __crankExports.commitUrl = commitUrl; __crankExports.commitLinkProblem = commitLinkProblem; __crankExports.commitLinkHint = commitLinkHint; __crankExports.commitLinkCurrent = commitLinkCurrent; __crankExports.mergeColour = mergeColour; __crankExports.repoWords = repoWords; __crankExports.noRepo = noRepo; __crankExports.restoreWords = restoreWords; __crankExports.momentOf = momentOf; __crankExports.removeAtOf = removeAtOf; __crankExports.historyOf = historyOf; __crankExports.remainingWords = remainingWords;
-    __crankExports.laneWords = laneWords; __crankExports.scriptJobCards = scriptJobCards; __crankExports.modelsOf = modelsOf; __crankExports.modelInfoFor = modelInfoFor;
+    __crankExports.laneWords = laneWords; __crankExports.scriptJobCards = scriptJobCards; __crankExports.roleIsOwner = roleIsOwner; __crankExports.deployBases = deployBases; __crankExports.deployCounts = deployCounts; __crankExports.deployEstimate = deployEstimate; __crankExports.deployWords = deployWords; __crankExports.deployHistory = deployHistory; __crankExports.deployFiltered = deployFiltered; __crankExports.deployRouteOf = deployRouteOf; __crankExports.modelsOf = modelsOf; __crankExports.modelInfoFor = modelInfoFor;
     __crankExports.topicTestsOf = topicTestsOf; __crankExports.withMergeRows = withMergeRows; __crankExports.mergeDropPlan = mergeDropPlan; __crankExports.mergeStepPlan = mergeStepPlan; __crankExports.mergeClock = mergeClock; __crankExports.projectTestsOf = projectTestsOf; __crankExports.testsSkipText = testsSkipText;
     return;
   }
@@ -4150,7 +4191,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   // job 465: a job's page is /project/{id}/job/123 with the plain number; an older link with the prefix (/job/CB-123) is rewritten to it, keeping the # part
   (function () { var p = String(location.pathname || ''), m = /^(.*\/job\/)[A-Za-z]{1,8}-([0-9]{1,6}\/?)$/.exec(p); if (m && routeOf(p)) { try { if (history.replaceState) history.replaceState(null, '', m[1] + m[2] + (location.hash || '')); } catch (e) { /* (the page still opens) */ } } })();
   var routeNow = routeOf(location.pathname), mergeRouteNow = mergeRouteOf(location.pathname), mergeNo = mergeRouteNow ? mergeRouteNow.merge : 0, mergeSig = '';
-  var topicPlanDraft = {}, data = null, model = null, gotGood = false, lastSent = null, lastFetchAt = 0, fastTimer = null, fastTicks = 0, starts = null, wasFresh = null, topicSent = {}, topicText = {}, view = routeNow ? 'job' : mergeRouteNow ? 'merge' : 'main', wasAway = false, jobNo = routeNow ? routeNow.job : 0, routeId = routeNow ? routeNow.id : mergeRouteNow ? mergeRouteNow.id : '', jobDraft = null, afterSent = null, startSent = null, topicWin = {}, topicBaseDraft = {}, topicSquashDraft = {}, topicMergeDraft = {}, topicTestDraft = {}, topicMtDraft = {}, jobSig = '', shownRows = [], shownMerges = [], drag = null, mvSent = {}, toastTimer = null;
+  var topicPlanDraft = {}, data = null, model = null, gotGood = false, lastSent = null, lastFetchAt = 0, fastTimer = null, fastTicks = 0, starts = null, wasFresh = null, topicSent = {}, topicText = {}, view = routeNow ? 'job' : mergeRouteNow ? 'merge' : deployRouteOf(location.pathname) ? 'deploy' : 'main', wasAway = false, jobNo = routeNow ? routeNow.job : 0, routeId = routeNow ? routeNow.id : mergeRouteNow ? mergeRouteNow.id : (deployRouteOf(location.pathname) || { id: '' }).id, jobDraft = null, afterSent = null, startSent = null, topicWin = {}, topicBaseDraft = {}, topicSquashDraft = {}, topicMergeDraft = {}, topicTestDraft = {}, topicMtDraft = {}, jobSig = '', shownRows = [], shownMerges = [], drag = null, mvSent = {}, toastTimer = null;
 
   // ---------- job 20601: the Grid layout, in the page: the switch, the drawing (read-only: the card of a car is the only thing that opens) ----------
   var LAYOUT_KEY = 'crank-layout', layout = 'list', gridOpen = null, gridLaneOpen = null, gdrag = null, gridUi = null, gridUiCalm = null, gridLast = null, gridScrolled = false, gridBucket = -1, gridScrollOn = false, gridSpares = { full: 0, light: 0, merge: 0 }, gridLeaving = {};
@@ -4270,11 +4311,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (c.num === g.car.num) {
         e.className = e.className.replace(' gdragging', '') + ' gdragging';
         e.style.transform = 'translate(' + Math.round(g.px - g.x0) + 'px,' + Math.round(g.py - g.y0) + 'px)';
-      } else e.style.transform = !still && group !== null && c.lane === group && !c.gone && c.state !== 'building' && (inBay ? c.bay >= at.slot : c.bay < 0 && c.slot >= at.slot) ? 'translateX(' + GRID.SLOT + 'px)' : ''; // (job 20626: over the bays the parked cars after it make room; over the line the line's cars do)
+      } else e.style.transform = !still && group !== null && c.lane === group && !c.gone && c.state !== 'building' && (inBay ? c.bay >= at.slot : c.bay < 0 && c.slot >= at.slot) ? 'translateX(' + (inBay ? (gridLast.pitch || GRID.SLOT) : GRID.SLOT) + 'px)' : ''; // (job 20626: over the bays the parked cars after it make room; over the line the line's cars do)
     });
     if (els.drop) {
       var l = at.none || at.shoulder ? null : gridLast.lanes.filter(function (o) { return o.name === at.lane; })[0];
-      if (l && at.bay) { els.drop.className = 'gdrop on'; els.drop.style.left = (GRID.QX + at.slot * GRID.SLOT - 10) + 'px'; els.drop.style.top = (l.y + GRID.BAYY - 30) + 'px'; }
+      if (l && at.bay) { els.drop.className = 'gdrop on'; els.drop.style.left = ((gridLast.bayX || GRID.QX) + at.slot * (gridLast.pitch || GRID.SLOT) - 10) + 'px'; els.drop.style.top = (l.y - 30) + 'px'; }
       else if (l) { els.drop.className = 'gdrop on'; els.drop.style.left = (GRID.QX + l.off + at.slot * GRID.SLOT - 10) + 'px'; els.drop.style.top = (l.y - 30) + 'px'; }
       else if (at.shoulder) { els.drop.className = 'gdrop on side'; els.drop.style.left = (GRID.QX + at.slot * GRID.SLOT) + 'px'; els.drop.style.top = (gridLast.shoulder.parkY - 23) + 'px'; }
       else els.drop.className = 'gdrop';
@@ -4387,8 +4428,10 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   // job 26: the cog opens the project settings view (job 27 fills it) and a way back; the silhouette says the account comes later
   function showView() {
     var inMerge = view === 'merge'; // (job 124: a merge's own page)
-    var inSettings = view === 'settings', inJob = view === 'job' || inMerge;
-    var st = $('settings'), mn = $('main'), qs = $('questions'), jp = $('jobpage'), mp = $('mergepage');
+    var inDeploy = view === 'deploy'; // (job 20551: the Deployment page)
+    var inSettings = view === 'settings', inJob = view === 'job' || inMerge || inDeploy;
+    var st = $('settings'), mn = $('main'), qs = $('questions'), jp = $('jobpage'), mp = $('mergepage'), dp = $('deploypage');
+    if (dp && dp.hidden === inDeploy) dp.hidden = !inDeploy;
     if (st && st.hidden === inSettings) st.hidden = !inSettings;
     if (jp && jp.hidden === (view === 'job')) jp.hidden = view !== 'job';
     if (mp && mp.hidden === inMerge) mp.hidden = !inMerge;
@@ -5009,7 +5052,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function pushUrl(u) { try { if (history.pushState) history.pushState(null, '', u); } catch (e) { /* (the page still switches) */ } }
   function openJob(n) { clearMark(Number(n)); jobNo = n; view = 'job'; jobDraft = null; jobSig = ''; pushUrl(jobUrl(n)); draw(); }
   function closeJob() { view = 'main'; jobDraft = null; jobSig = ''; pushUrl(projectBase() + (TOKEN_MODE && API_PROJECT ? API_PROJECT + '/' : '') + hashPart()); draw(); }
-  function onPop() { var r = routeOf(location.pathname), mr = mergeRouteOf(location.pathname); if (r) { view = 'job'; jobNo = r.job; routeId = r.id; } else if (mr) { view = 'merge'; mergeNo = mr.merge; routeId = mr.id; mergeSig = ''; } else if (view === 'job' || view === 'merge') view = 'main'; jobDraft = null; jobSig = ''; draw(); }
+  function onPop() { var r = routeOf(location.pathname), mr = mergeRouteOf(location.pathname), dr = deployRouteOf(location.pathname); if (dr) { view = 'deploy'; routeId = dr.id; deploySig = ''; } else if (r) { view = 'job'; jobNo = r.job; routeId = r.id; } else if (mr) { view = 'merge'; mergeNo = mr.merge; routeId = mr.id; mergeSig = ''; } else if (view === 'job' || view === 'merge' || view === 'deploy') view = 'main'; jobDraft = null; jobSig = ''; draw(); }
   // ---------- job 124: a page for each merge, at /project/{projectId}/merge/{number}, made like the job's page (the same routing; the secret stays in the # part and is carried along) ----------
   /** The merge and the project named by a path, or null. */
   function mergeRouteOf(p) { var m = /\/project\/([0-9a-f-]{36})\/merge\/([0-9]{1,9})\/?$/.exec(String(p || '')); return m ? { id: m[1], merge: Number(m[2]) } : null; }
@@ -5061,6 +5104,215 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     list.forEach(function (c) { var line = D.h('div', 'jv'); line.append(codeEl(c.sha), D.h('span', '', ' ' + clean(c.msg || ''))); cr.append(line); });
     if (Number.isInteger(j.more) && j.more > 0) cr.append(D.h('span', 'jv', 'and ' + j.more + ' more'));
     box.append(cr);
+  }
+  // ---------- job 20551: the Deployment page, at /project/{projectId}/deployment: Deploy now with a base branch, the counts of jobs waiting, the estimate and the history of deployments ----------
+  var deploySig = '', deployPick = '', deployAsk = false, deployFilter = { lane: '', branch: '' }, deployShown = 100;
+  var dhist = { rows: [], cursor: null, left: -1, loading: false, started: false, failed: false };
+  /** The project and the page named by a path, or null. */
+  function deployRouteOf(p) { var m = /\/project\/([0-9a-f-]{36})\/deployment\/?$/.exec(String(p || '')); return m ? { id: m[1] } : null; }
+  function deployUrl() { var id = projectIdOf(data) || routeId; return projectBase() + (id ? id + '/deployment' : '') + hashPart(); }
+  function openDeploy() { view = 'deploy'; deploySig = ''; deployAsk = false; deployShown = 100; pushUrl(deployUrl()); draw(); }
+  function closeDeploy() { view = 'main'; deploySig = ''; deployAsk = false; pushUrl(projectBase() + (TOKEN_MODE && API_PROJECT ? API_PROJECT + '/' : '') + hashPart()); draw(); }
+  /** The base branches the project's lanes merge into (the main branch first): the only branches the page offers. */
+  function deployBases(d) {
+    var seen = {}, out = [];
+    var add = function (b) { b = clean(b).trim(); if (b && !seen[b]) { seen[b] = true; out.push(b); } };
+    add(mainBranchOf(d));
+    (d && Array.isArray(d.topics) ? d.topics : []).forEach(function (t) { if (t && t.name) add(hotfixBase(d, t.name) || laneBaseOf(d, t.name)); });
+    var n = d && d.numberedLanes, list = n ? (Array.isArray(n.lanes) ? n.lanes : n.topics) : null;
+    (Array.isArray(list) ? list : []).forEach(function (l) { if (l && l.base) add(l.base); });
+    return out;
+  }
+  /** The jobs of the lanes that merge into a branch: how many are queued, parked, and built but not merged yet; with the lanes' names. */
+  function deployCounts(d, branch) {
+    var items = Array.isArray(d && d.items) ? d.items : [], openSet = {}, seen = {}, out = { queued: 0, parked: 0, built: 0, lanes: [] };
+    items.filter(isOpen).forEach(function (i) { openSet[i.number] = true; });
+    items.forEach(function (i) {
+      if (!i) return;
+      var lane = topicOfItem(d, i);
+      if (!lane || (hotfixBase(d, lane) || laneBaseOf(d, lane)) !== branch) return;
+      var st = rowState(d, i, openSet);
+      if (st === 'queued' || st === 'waiting') out.queued += 1;
+      else if (st === 'paused') out.parked += 1;
+      else if (st === 'built' || st === 'done') out.built += 1;
+      else return;
+      if (!seen[lane]) { seen[lane] = true; out.lanes.push(laneShownAs(d, lane)); }
+    });
+    return out;
+  }
+  function deployInfoOf(d, branch) { return (d && Array.isArray(d.deployInfo) ? d.deployInfo : []).filter(function (x) { return x && x.branch === branch; })[0] || null; }
+  /** A time in seconds as words: "45 s" or "4 min". */
+  function secWords(s) { return s >= 90 ? Math.round(s / 60) + ' min' : Math.round(s) + ' s'; }
+  /** The estimate as a range ("about 4 to 6 min"), or why there is none. */
+  function deployEstimate(info) {
+    if (!info || !(info.estimateSeconds > 0)) return 'no estimate yet' + (info && info.estimateBasis ? ' (' + clean(info.estimateBasis) + ')' : '');
+    var lo = info.estimateLow > 0 ? info.estimateLow : info.estimateSeconds, hi = info.estimateHigh > 0 ? info.estimateHigh : info.estimateSeconds;
+    var wl = secWords(lo), wh = secWords(hi);
+    return (wl === wh ? 'about ' + secWords(info.estimateSeconds) : 'about ' + (/ min$/.test(wl) && / min$/.test(wh) ? wl.replace(/ min$/, '') : wl) + ' to ' + wh) + (info.estimateBasis ? ' (' + clean(info.estimateBasis) + ')' : '');
+  }
+  /** What the page may show of a script's words: no folder of this PC and no tool location (a drive path or a user's folder becomes "..."), at most n characters. */
+  function deployWords(s, n) {
+    var t = clean(s).replace(/[A-Za-z]:[\\/][^\s"'<>|]*/g, '...').replace(/\\\\[^\s"'<>|]+/g, '...').replace(/(^|[\s("'=])\/(?:Users|home|usr|opt|var|tmp|mnt|etc)\/[^\s"'<>|]*/g, '$1...');
+    return t.slice(-(n || 1500));
+  }
+  /** One row of the upload (or of the API's job list) as a deploy: { number, branch, commit, who, at, seconds, result, note }; null when it is not a script job. */
+  function deployRow(j) {
+    if (!j || typeof j !== 'object' || !Number.isInteger(j.number)) return null;
+    if (j.kind && j.kind !== 'script') return null;
+    var title = clean(j.title), branch = clean(j.branch) || (/^Deploy\s+(\S+)/.exec(title) || [])[1] || '';
+    var res = clean(j.state === 'merged' || j.state === 'done' ? 'Done' : j.state);
+    if (res === 'failed') res = 'Failed';
+    if (res === 'needs-operator') res = 'Needs operator';
+    var at = j.endedAt || j.finishedAt || j.startedAt || j.askedAt || '';
+    var secs = typeof j.seconds === 'number' ? j.seconds : typeof j.tookSec === 'number' ? j.tookSec : (j.endedAt && j.startedAt ? Math.round((new Date(j.endedAt) - new Date(j.startedAt)) / 1000) : null);
+    return { number: j.number, branch: branch, commit: clean(j.commit), who: clean(j.askedBy || j.who || ''), at: at, seconds: secs, result: res, note: clean(j.note) };
+  }
+  /** The deploys that are over, newest first: the upload's recent ones and the pages the API gave, once each. */
+  function deployHistory(d, held) {
+    var by = {};
+    var put = function (r) { var x = deployRow(r); if (x && x.result !== 'Queued' && x.result !== 'Building') by[x.number] = x; };
+    (held || []).forEach(put);
+    (d && Array.isArray(d.scriptJobs) ? d.scriptJobs : []).forEach(put);
+    return Object.keys(by).map(function (k) { return by[k]; }).sort(function (a, b) { return b.number - a.number; });
+  }
+  /** The history with the lane or base branch filter: a lane's deploys are those of its base branch. */
+  function deployFiltered(d, rows, f) {
+    var laneBase = f.lane ? (hotfixBase(d, f.lane) || laneBaseOf(d, f.lane)) : '';
+    return rows.filter(function (r) { return (!f.branch || r.branch === f.branch) && (!f.lane || r.branch === laneBase); });
+  }
+  /** One page of 100 finished deploys from the API's job list (lane "deployment", the lane of the script jobs); the next page with Show more. */
+  function deployLoad(more) {
+    if (!paged() || dhist.loading) return;
+    if (!more && dhist.started) return;
+    if (more && !dhist.cursor) return;
+    dhist.started = true; dhist.loading = true;
+    apiCall('GET', '/joblist?lane=deployment&kind=script&limit=100' + (more && dhist.cursor ? '&before=' + encodeURIComponent(dhist.cursor) : ''))
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        dhist.loading = false;
+        if (!j || !Array.isArray(j.jobs)) { dhist.failed = true; deploySig = ''; draw(); return; }
+        dhist.failed = false; dhist.rows = dhist.rows.concat(j.jobs); dhist.cursor = j.cursor || null; dhist.left = Number(j.left) || 0; if (more) deployShown += 100; deploySig = ''; draw();
+      })
+      .catch(function () { dhist.loading = false; dhist.failed = true; deploySig = ''; draw(); });
+  }
+  function drawDeploy(nowMs) {
+    var box = $('deploybody');
+    if (!box || view !== 'deploy') return;
+    if (paged()) deployLoad(false);
+    var pid = projectIdOf(data), other = !!(routeId && pid && routeId !== pid);
+    var bases = deployBases(data);
+    if (!deployPick || bases.indexOf(deployPick) < 0) deployPick = bases[0] || '';
+    var jobs = data && Array.isArray(data.scriptJobs) ? data.scriptJobs : [];
+    var open = jobs.filter(function (j) { return j && (j.state === 'Queued' || j.state === 'Building'); })[0] || null;
+    var latest = jobs.filter(function (j) { return j && j.state !== 'Queued' && j.state !== 'Building'; }).slice(-1)[0] || null;
+    var hs = holdState(data, inbox), st = rsState('deploy-now', nowMs);
+    var owner = settingsRoleOk();
+    var canDeploy = API_ON && owner && hs.can;
+    var hist = deployFiltered(data, deployHistory(data, dhist.rows), deployFilter);
+    var counts = deployCounts(data, deployPick), info = deployInfoOf(data, deployPick);
+    var tick = open && open.state === 'Building' ? Math.floor(nowMs / 5000) : 0;
+    var sig = JSON.stringify([other, bases, deployPick, deployAsk, deployFilter, deployShown, open, latest, counts, info, canDeploy, owner, API_ON, st, hist.map(function (r) { return [r.number, r.result]; }), dhist.left, dhist.loading, dhist.failed, tick, data && !!data.deploy]);
+    if (sig === deploySig) return;
+    deploySig = sig;
+    box.textContent = '';
+    if (other) { box.append(D.h('p', 'jnote', 'This address is for another project.')); return; }
+    var row = function (label) { var x = D.h('div', 'drow'); x.append(D.h('span', 'dl', label)); return x; };
+    var add = function (label, text, cls) { var x = row(label); x.append(D.h('span', cls || 'jv', text)); box.append(x); return x; };
+    box.append(D.h('h3', '', 'Deploy now'));
+    if (!owner) add('Who', 'Only the owner of the project deploys. You can see what is going out and the history.');
+    else if (!API_ON) add('Who', 'Deploying needs the Crank API: this page has none, so it only shows.');
+    if (!data || !(data.deploy || info || jobs.length)) add('Deploy script', 'No deploy script is set for this project (deploy.script in its settings).');
+    var br = row('Base branch');
+    var sel = D.h('select', '');
+    sel.setAttribute('aria-label', 'Base branch to deploy');
+    bases.forEach(function (b) { var o = D.h('option', '', b); o.value = b; sel.append(o); });
+    sel.value = deployPick;
+    sel.addEventListener('change', function () { deployPick = sel.value; deployAsk = false; deploySig = ''; draw(); });
+    br.append(sel);
+    box.append(br);
+    add('Queued', String(counts.queued) + ' job' + (counts.queued === 1 ? '' : 's') + ' waiting to be built');
+    add('Parked', String(counts.parked) + ' job' + (counts.parked === 1 ? '' : 's') + ' parked');
+    add('Built, not merged', String(counts.built) + ' job' + (counts.built === 1 ? '' : 's') + ' built and not merged to ' + clean(deployPick) + ' yet');
+    if (counts.lanes.length) add('Lanes', counts.lanes.join(', '));
+    var cm = row('Would go out');
+    if (info && info.tip) { cm.append(codeEl(info.tip), D.h('span', 'jv', 'the tip of ' + clean(deployPick) + ' on origin')); } else cm.append(D.h('span', 'jv', 'not known yet (the controller has not seen origin/' + clean(deployPick) + ')'));
+    box.append(cm);
+    if (info && info.ahead > 0) add('Not on origin', clean(deployPick) + ' has ' + info.ahead + ' commit' + (info.ahead === 1 ? '' : 's') + ' that ' + (info.ahead === 1 ? 'is' : 'are') + ' not on origin yet: ' + (info.ahead === 1 ? 'it is' : 'they are') + ' not in this deploy.', 'jv dwarn');
+    if (info && info.scriptHash) add('Deploy script', info.lastScriptHash ? (info.scriptHash === info.lastScriptHash ? 'The same as at the last deploy.' : 'It has changed since the last deploy.') : 'No earlier deploy to compare it with.', info.lastScriptHash && info.scriptHash !== info.lastScriptHash ? 'jv dwarn' : 'jv');
+    add('Estimate', deployEstimate(info));
+    if (owner && API_ON) {
+      var act = row('');
+      var busy = !!open;
+      if (!deployAsk) {
+        var b = D.h('button', st.sending ? 'sending' : '', st.sending ? 'Deploying…' : 'Deploy now');
+        b.type = 'button'; b.setAttribute('aria-label', 'Deploy now: ' + deployPick);
+        b.disabled = !canDeploy || st.sending || busy || !deployPick;
+        b.addEventListener('click', function () { deployAsk = true; deploySig = ''; draw(); });
+        act.append(b);
+        if (st.words && !st.sending) act.append(D.h('span', 'rw', st.words));
+        else if (busy) act.append(D.h('span', 'rw', 'A deploy is already queued or running.'));
+        else if (!hs.can) act.append(D.h('span', 'rw', hs.why));
+      } else {
+        act.append(D.h('span', 'jv', 'Deploy ' + clean(deployPick) + (info && info.tip ? ' at ' + info.tip : '') + ' now?'));
+        var ok = D.h('button', '', 'Confirm deploy');
+        ok.type = 'button';
+        ok.addEventListener('click', function () { var b0 = deployPick; deployAsk = false; deploySig = ''; sendRs('deploy-now', { type: 'deploy-now', branch: b0 }, 'Deploying…', 'Deploy now could not be sent: no connection, or the link is no longer valid.'); });
+        var no = D.h('button', '', 'Cancel');
+        no.type = 'button';
+        no.addEventListener('click', function () { deployAsk = false; deploySig = ''; draw(); });
+        act.append(ok, no);
+      }
+      box.append(act);
+    }
+    // the deploy that runs now, or the one that just ended
+    var show = open || latest;
+    if (show) {
+      box.append(D.h('h3', '', open ? 'Running now' : 'The last deploy'));
+      add('Deploy', 'Job ' + show.number + ' · ' + clean(show.state), 'jv');
+      add('Branch', clean(show.branch) + (show.commit ? ' at ' + shortCode(show.commit) : ''));
+      var estOf = function (x) { return deployEstimate({ estimateSeconds: x.estimateSeconds, estimateLow: x.estimateLow, estimateHigh: x.estimateHigh }); };
+      if (open && open.state === 'Building' && open.startedAt) {
+        var so = Math.max(0, Math.round((nowMs - new Date(open.startedAt).getTime()) / 1000));
+        add('Time', secWords(so) + ' so far' + (open.estimateSeconds ? ', against ' + estOf(open) : ''));
+      }
+      if (open && open.state === 'Queued') add('Time', 'Waiting for a cranker' + (open.estimateSeconds ? ' · ' + estOf(open) : ''));
+      if (Array.isArray(show.steps) && show.steps.length) add('Steps', show.steps.map(function (x) { return typeof x === 'string' ? x : (x && (x.label || x.name || x.say)) ? clean(x.label || x.name || x.say) + (x.seconds ? ' (' + secWords(x.seconds) + ')' : '') : ''; }).filter(Boolean).slice(0, 12).join(', '));
+      if (show.warning) add('Note', deployWords(show.warning, 200), 'jv dwarn');
+      if (!open) {
+        add('Result', show.state === 'Done' ? 'Passed' : show.state === 'Needs operator' ? 'Needs operator: ' + deployWords(show.note, 200) : 'Failed' + (show.note ? ': ' + deployWords(show.note, 200) : ''), show.state === 'Done' ? 'jv dok' : 'jv dbad');
+        if (show.tail) { var tl = D.h('div', 'dtail', deployWords(show.tail, 1500)); tl.setAttribute('aria-label', 'End of the output'); box.append(tl); }
+      } else if (show.state === 'Needs operator') add('Needs operator', deployWords(show.note, 200), 'jv dbad');
+    }
+    // the history: 100 at a time
+    box.append(D.h('h3', '', 'History'));
+    var fr = row('Show');
+    var lsel = D.h('select', ''), bsel = D.h('select', '');
+    lsel.setAttribute('aria-label', 'Filter by lane'); bsel.setAttribute('aria-label', 'Filter by base branch');
+    var o0 = D.h('option', '', 'All lanes'); o0.value = ''; lsel.append(o0);
+    (data && Array.isArray(data.topics) ? data.topics : []).forEach(function (t) { if (t && t.name) { var o = D.h('option', '', laneShownAs(data, t.name)); o.value = t.name; lsel.append(o); } });
+    var o1 = D.h('option', '', 'All base branches'); o1.value = ''; bsel.append(o1);
+    bases.forEach(function (b) { var o = D.h('option', '', b); o.value = b; bsel.append(o); });
+    lsel.value = deployFilter.lane; bsel.value = deployFilter.branch;
+    lsel.addEventListener('change', function () { deployFilter = { lane: lsel.value, branch: deployFilter.branch }; deployShown = 100; deploySig = ''; draw(); });
+    bsel.addEventListener('change', function () { deployFilter = { lane: deployFilter.lane, branch: bsel.value }; deployShown = 100; deploySig = ''; draw(); });
+    fr.append(lsel, bsel);
+    box.append(fr);
+    if (dhist.failed) box.append(D.h('p', 'jnote', 'The older deploys could not be loaded just now.'));
+    if (!hist.length) box.append(D.h('p', 'jnote', dhist.loading ? 'Loading the history…' : 'No deploys yet.'));
+    hist.slice(0, deployShown).forEach(function (r) {
+      var x = D.h('div', 'dhrow');
+      x.setAttribute('data-deploy', String(r.number));
+      var okr = r.result === 'Done';
+      x.append(D.h('span', 'jv nw', r.at ? moment2(new Date(r.at)) : 'time not recorded'), D.h('span', 'jv', clean(r.branch)), r.commit ? codeEl(r.commit) : D.h('span', 'jv', 'no commit'), D.h('span', 'jv', r.who ? clean(r.who) : 'who not recorded'), D.h('span', 'jv', typeof r.seconds === 'number' ? secWords(r.seconds) : 'no time'), D.h('span', 'jv ' + (okr ? 'dok' : 'dbad'), okr ? 'Passed' : r.result === 'Needs operator' ? 'Needs operator' : 'Failed'));
+      box.append(x);
+    });
+    var more = hist.length > deployShown || (paged() && dhist.left > 0);
+    if (more) {
+      var mb = D.h('button', '', 'Show more' + (paged() && dhist.left > 0 ? ' (' + dhist.left + ' left)' : ''));
+      mb.type = 'button';
+      mb.addEventListener('click', function () { if (hist.length > deployShown) { deployShown += 100; deploySig = ''; draw(); } else deployLoad(true); });
+      box.append(mb);
+    }
   }
   function drawMerge(nowMs) {
     var box = $('mergebody');
@@ -6786,6 +7038,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     drawReach(nowMs);
     drawJob(nowMs);
     drawMerge(nowMs);
+    drawDeploy(nowMs);
     showView();
     D.setText($('runsum'), m.runSummary);
     setTurning(m, nowMs);
@@ -7381,7 +7634,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function fixAddress() {
     var id = projectIdOf(data);
     if (!TOKEN_MODE || !id || id === API_PROJECT || !/^[a-z0-9][a-z0-9-]{0,39}$/.test(id)) return;
-    var rest = view === 'job' && jobNo ? '/job/' + jobNo : view === 'merge' && mergeNo ? '/merge/' + mergeNo : '/';
+    var rest = view === 'job' && jobNo ? '/job/' + jobNo : view === 'merge' && mergeNo ? '/merge/' + mergeNo : view === 'deploy' ? '/deployment' : '/';
     routeId = routeId ? id : routeId;
     try { if (history.replaceState) history.replaceState(null, '', projectBase() + id + rest); } catch (e) { /* (the page still works) */ } // (the calls keep the name they were opened with; only the address changes)
   }
@@ -7449,7 +7702,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var o = Object.assign({}, s);
     var openNums = {};
     (Array.isArray(s.items) ? s.items : []).forEach(function (i) { if (i) openNums[i.number] = true; });
-    o.items = (Array.isArray(s.items) ? s.items : []).concat(heldList(held.open).filter(function (i) { return !openNums[i.number]; }));
+    // (job 20678: a job the index says is Done is Done on the page: where the summary still shows it as Built, the index's row wins, so it is never under "Awaiting merge")
+    o.items = (Array.isArray(s.items) ? s.items : []).map(function (i) { var h = i && held.open[i.number]; return h && h.state === 'done' && (i.jobState === 'built' || (i.jobState === undefined && i.state === 'done' && i.merged !== true)) ? Object.assign({}, i, { jobState: 'done', merged: false }) : i; }).concat(heldList(held.open).filter(function (i) { return !openNums[i.number]; }));
     o.doneList = heldList(held.done).sort(function (a, b) { return heldWhen(a) < heldWhen(b) ? 1 : -1; });
     var cx = Array.isArray(s.cancelled) ? s.cancelled.slice() : [], cxNums = {};
     cx.forEach(function (e) { if (e) cxNums[e.number] = true; });
@@ -7677,6 +7931,9 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   $('cog').addEventListener('click', openSettings);
   $('jobback').addEventListener('click', backFromJob);
   $('mergeback').addEventListener('click', closeMerge);
+  $('deployback').addEventListener('click', closeDeploy);
+  $('deploylink').addEventListener('click', openDeploy);
+  $('setdeploy').addEventListener('click', openDeploy);
   // job 165: pressing the banner turns the Active chip on and scrolls to the first Needs operator row (every counted job, runner or topic can be reached from there)
   function goToNeeds() {
     if (!model || !model.strip.count) return;
