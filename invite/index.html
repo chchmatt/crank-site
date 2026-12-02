@@ -2,182 +2,20 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
-<title>You are invited - Crank</title>
-<style>
-:root{--ground:#1c1b29;--surface:#25243a;--border:#3a3957;--text:#f4efe2;--muted:#a9a5bf;--accent:#ff5a36;--amber:#f5c05a;--green:#5fd39a;--gutter:16px}
-*{box-sizing:border-box}
-html{color-scheme:dark}
-body{margin:0;background:var(--ground);color:var(--text);font-family:Inter,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:15px;line-height:1.4}
-button{font-family:inherit;cursor:pointer}
-button:focus-visible,a:focus-visible{outline:2px solid var(--text);outline-offset:2px}
-button:disabled{cursor:not-allowed;color:var(--muted);border-style:dashed}
-[hidden]{display:none!important}
-.wrap{max-width:600px;margin:0 auto;padding:0 var(--gutter)}
-header{border-bottom:1px solid var(--border);padding:16px 0}
-header .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header h1{margin:0;font-size:20px;font-weight:600;flex:1;min-width:140px}
-header a{color:var(--muted);text-decoration:none;font-size:14px}
-header a:hover{color:var(--accent)}
-main{padding:16px 0 48px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 16px;margin:0 0 12px;text-align:center}
-.card h2{margin:0 0 8px;font-size:20px;overflow-wrap:anywhere}
-.btn{min-height:44px;min-width:44px;padding:0 18px;background:transparent;color:var(--text);border:1px solid var(--border);border-radius:10px;font-size:15px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
-.btn.main{background:var(--accent);border-color:var(--accent);color:#1c1b29;font-weight:600}
-.muted{color:var(--muted);font-size:13px}
-#msg{min-height:20px;margin:8px 0;font-size:14px;color:var(--amber)}
-#msg:empty{display:none}
-.ok{color:var(--green)}
-</style>
+<title>Crank</title>
+<link rel="icon" href="/favicon.ico">
+<style>body{color:#f4efe2;background:#1c1b29;margin:0;font:15px/1.4 Inter,Segoe UI,system-ui,-apple-system,Roboto,sans-serif}.banner{border-bottom:1px solid #3a3957;padding:16px 24px}.banner h1{margin:0;font-size:17px;font-weight:600}.page{max-width:1160px;margin:0 auto;padding:16px}.skel .row{background:#25243a;border-radius:6px;height:34px;margin-bottom:8px}</style>
+  <script type="module" crossorigin src="/app/assets/index-CiCgTBXo.js"></script>
+  <link rel="stylesheet" crossorigin href="/app/assets/index-Cjnr3WMG.css">
 </head>
 <body>
-<header><div class="wrap"><h1>You are invited</h1><a href="/">crankbuild.com</a></div></header>
-<main class="wrap">
-<div id="msg" role="status" aria-live="polite"></div>
-<section class="card" id="card">
-<h2 id="title">Checking your invite…</h2>
-<p class="muted" id="sub"></p>
-<button type="button" class="btn main" id="signin" hidden>Sign in to join</button>
-<button type="button" class="btn main" id="join" hidden>Join this project</button>
-<a class="btn" id="open" hidden href="/dashboard/">Open my projects</a>
-<p class="muted" id="nosignin" hidden>Sign-in isn't switched on yet.</p>
-</section>
-</main>
-<script src="/vendor/msal-browser.min.js"></script>
-<script>
-(function () {
-  'use strict';
-  var API = 'https://api.crankbuild.com', SIGNIN_TEXT = '{"authority":"https://crankbuild.ciamlogin.com/crankbuild.onmicrosoft.com","clientId":"3c327f1c-d6e8-48f0-824b-adbee2091b04","scope":"api://523c0344-ed52-4298-8804-c20f55e56941/access"}';
-  // Sign-in for the website's pages (job 138). ONE small piece of browser code, used by the dashboard page and by the project page: scripts/status-page.js puts this file's text into
-// both pages (where the page file marks it), and the tests load it as a module. It is a thin layer over Microsoft's browser library (MSAL, `@azure/msal-browser`, which the site
-// serves as a file beside the page and which sets `window.msal`; job 140 puts the file there): authorization code with PKCE, tokens in SESSION storage only (never local storage,
-// never a cookie, never the page's address), and no token in any text the page shows or logs. Plain ES5 on purpose (it runs unchanged in the pages' own script).
-//   makeSignIn(env) with env = { msal, cfg: { authority, clientId, scope, redirectUri }, origin } gives:
-//     available()  true when the library is there and the settings are complete
-//     init()       a promise: starts the library, finishes a sign-in that was just redirected back, picks the signed-in account (if any)
-//     signedIn()   true after init when somebody is signed in
-//     signIn()     sends the browser to the tenant's sign-in (email code, Google, Microsoft: the tenant offers them)
-//     token()      a promise of a fresh access token for the API (asks the library quietly; sends the browser to sign in again if it must)
-//     signOut()    a promise: ends the session here and at the tenant
-function makeSignIn(env) {
-  var msal = env && env.msal, cfg = (env && env.cfg) || {}, app = null, account = null, scopes = [cfg.scope];
-  function available() {
-    return !!(msal && typeof msal.PublicClientApplication === 'function' && cfg && /^https:\/\/[A-Za-z0-9.\/_-]+$/.test(String(cfg.authority || '')) && /^[A-Za-z0-9-]{8,}$/.test(String(cfg.clientId || '')) && cfg.scope);
-  }
-  function host(a) { return String(a).replace(/^https:\/\//, '').split('/')[0]; }
-  function init() {
-    if (!available()) return Promise.resolve(false);
-    if (app) return Promise.resolve(!!account);
-    app = new msal.PublicClientApplication({
-      auth: { clientId: cfg.clientId, authority: cfg.authority, knownAuthorities: [host(cfg.authority)], redirectUri: cfg.redirectUri || (env.origin || '') + '/signed-in', postLogoutRedirectUri: (env.origin || '') + '/' },
-      cache: { cacheLocation: 'sessionStorage' }
-    });
-    return Promise.resolve(app.initialize ? app.initialize() : null)
-      .then(function () { return app.handleRedirectPromise(); })
-      .then(function (r) {
-        var all = app.getAllAccounts();
-        account = (r && r.account) || all[0] || null;
-        if (account && app.setActiveAccount) app.setActiveAccount(account);
-        return !!account;
-      });
-  }
-  function signedIn() { return !!account; }
-  function signIn() { return app ? app.loginRedirect({ scopes: scopes }) : Promise.resolve(); }
-  function token(fresh) {
-    if (!app || !account) return Promise.reject(new Error('not signed in'));
-    return app.acquireTokenSilent({ scopes: scopes, account: account, forceRefresh: !!fresh }).then(function (r) { return r.accessToken; }, function (e) {
-      var code = e && e.errorCode ? String(e.errorCode) : '';
-      // (job 20563) no account here: MSAL would send the internal user name as login_hint, which the tenant asks a password for
-      if (/interaction_required|login_required|consent_required|no_tokens_found|invalid_grant/.test(code)) { app.acquireTokenRedirect({ scopes: scopes, prompt: 'select_account' }); }
-      throw new Error('sign-in needed');
-    });
-  }
-  function signOut() {
-    var a = account; account = null;
-    // (job 140) the id token is handed to the tenant as the hint of who is signing out, so it does not ask the person to pick an account (it asks when it is not told who)
-    var req = { account: a };
-    if (a && typeof a.idToken === 'string' && a.idToken) req.idTokenHint = a.idToken;
-    return app && a ? app.logoutRedirect(req) : Promise.resolve();
-  }
-  return { available: available, init: init, signedIn: signedIn, signIn: signIn, token: token, signOut: signOut };
-}
-// (job 140) the browser's Back button can bring back a page exactly as it was left (the browser keeps the page in memory): after signing out that would show a person's projects again.
-// A page that comes back from the browser's memory is loaded again, so it asks the sign-in layer who is signed in, and a signed-out person sees the signed-out page.
-if (typeof window === 'object' && window && typeof window.addEventListener === 'function') window.addEventListener('pageshow', function (e) { if (e && e.persisted) window.location.reload(); });
-if (typeof module === 'object' && module && module.exports) module.exports = { makeSignIn: makeSignIn };
-
-
-  /** The invite's id from the address (/invite/<id>), or ''. The id is a long random one made by the API; the page never shows it, logs it or keeps it past this tab. */
-  function inviteIdOf(pathname) {
-    var m = /^\/invite\/([A-Za-z0-9_-]{32,64})\/?$/.exec(String(pathname || ''));
-    return m ? m[1] : '';
-  }
-  /** The plain words for what the API answered. */
-  function words(status, json) {
-    if (json && json.reason) return String(json.reason) + '.';
-    if (status === 401) return 'Your sign-in has ended. Sign in again.';
-    if (status === 429) return 'Crank is busy. Try again in a minute.';
-    if (status === 0) return "Can't reach Crank. Try again.";
-    return 'Crank could not do that (status ' + status + ').';
-  }
-
-  if (typeof __crankExports === 'object' && __crankExports) {
-    __crankExports.inviteIdOf = inviteIdOf; __crankExports.words = words; __crankExports.makeSignIn = makeSignIn;
-    return;
-  }
-
-  // ---------- the page ----------
-  var $ = function (id) { return document.getElementById(id); };
-  var cfg = null;
-  try { cfg = SIGNIN_TEXT ? JSON.parse(SIGNIN_TEXT) : null; } catch (e) { cfg = null; }
-  var signin = makeSignIn({ msal: typeof msal === 'undefined' ? null : msal, cfg: cfg, origin: (typeof location === 'object' && location.origin) || '' });
-  var id = inviteIdOf(location.pathname), projectName = '';
-
-  function say(w) { $('msg').textContent = w || ''; }
-  function plain(call) { return fetch(API + call.path, { method: call.method || 'GET', cache: 'no-store', headers: call.headers || {} }).then(function (r) { return (r.json ? r.json() : Promise.resolve({})).catch(function () { return {}; }).then(function (j) { return { status: r.status, ok: r.ok, json: j || {} }; }); }, function () { return { status: 0, ok: false, json: {} }; }); }
-  function show(title, sub) { $('title').textContent = title; $('sub').textContent = sub || ''; }
-
-  function accept() {
-    $('join').disabled = true; say('');
-    signin.token().then(function (tok) {
-      return plain({ method: 'POST', path: '/v1/invites/' + encodeURIComponent(id) + '/accept', headers: { Authorization: 'Bearer ' + tok } });
-    }, function () { return { status: 401, ok: false, json: {} }; }).then(function (r) {
-      if (r.ok) {
-        $('join').hidden = true;
-        var name = String(r.json.name || projectName || 'the project');
-        show('You joined ' + name + '.', 'You are a member now.');
-        var open = $('open'); open.hidden = false;
-        if (r.json.projectId) { open.textContent = 'Open ' + name; open.setAttribute('href', '/project/' + encodeURIComponent(r.json.projectId) + '/'); }
-        return;
-      }
-      $('join').disabled = false;
-      if (r.status === 410 || r.status === 404 || r.status === 409) $('join').hidden = true;
-      if (r.status === 409 && r.json && r.json.error === 'already-member') $('open').hidden = false;
-      say(words(r.status, r.json));
-    });
-  }
-  function begin() {
-    if (!id) { show('This invite link is not right', 'Ask the person who invited you to send it again.'); return; }
-    plain({ path: '/v1/invites/' + encodeURIComponent(id) }).then(function (r) {
-      if (!r.ok) { show('This invite cannot be used', words(r.status, r.json)); return; }
-      projectName = String(r.json.project || '');
-      show('You are invited to join ' + (projectName || 'a project'), signin.signedIn() ? 'Sign-in: use the email address this invite was sent to.' : 'Sign in with the email address this invite was sent to, and you will join.');
-      if (signin.signedIn()) { $('join').hidden = false; return; }
-      $('nosignin').hidden = signin.available();
-      $('signin').hidden = !signin.available();
-    });
-  }
-  $('signin').addEventListener('click', function () {
-    // the way back after signing in: this invite's address (the path only), kept in this tab's session storage; the dashboard sends the person back to it
-    try { sessionStorage.setItem('crank-return', '/invite/' + id); } catch (e) { /* (the way back is just not remembered) */ }
-    signin.signIn();
-  });
-  $('join').addEventListener('click', accept);
-  signin.init().then(begin, function () { show('Sign-in did not finish', 'Open the link in your email again.'); });
-})();
-</script>
+<div id="root">
+  <!-- the first frame, before any script has loaded: the banner and a skeleton; React replaces it -->
+  <div class="banner"><h1>Crank</h1></div>
+  <div class="page skel" aria-busy="true" aria-label="Loading"><div class="row"></div><div class="row"></div><div class="row"></div></div>
+</div>
+<script src="/vendor/msal-browser.min.js"></script>
 </body>
 </html>
