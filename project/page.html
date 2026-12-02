@@ -455,11 +455,6 @@ td{min-width:0}
 #gridwrap .gstage{position:relative}
 #gridwrap .ghintbox{position:sticky;left:0;width:0;height:0;overflow:visible;z-index:20}
 /* job 20626: a worn yellow fingerpost sign for each base branch, pointing left: black bold condensed capitals, a small line of "distance" under the name (made of CSS only, no picture) */
-#gridwrap .gfinger{position:relative;left:8px;top:8px;display:block;margin-bottom:6px;white-space:nowrap;border:0;cursor:pointer;color:#14120a;text-align:left;padding:7px 18px 6px 34px;clip-path:polygon(20px 0,100% 0,100% 100%,20px 100%,0 50%);background:radial-gradient(circle at 22% 30%,#c9a21a 0 1.5px,transparent 2px),radial-gradient(circle at 63% 78%,#b08f16 0 2px,transparent 2.5px),radial-gradient(circle at 88% 22%,#d6b02a 0 1.5px,transparent 2px),linear-gradient(#e9bd27,#d9a91c)}
-#gridwrap .gfinger .gfn{display:block;font:800 15px/1 "Arial Narrow","Roboto Condensed",system-ui,sans-serif;font-stretch:condensed;letter-spacing:.04em}
-#gridwrap .gfinger .gfs{display:block;margin-top:3px;font:700 10px/1 "Arial Narrow","Roboto Condensed",system-ui,sans-serif;font-stretch:condensed}
-#gridwrap .gfinger:hover{filter:brightness(1.08)}
-#gridwrap .gfinger:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #gridwrap .groads,#gridwrap .glinks{position:absolute;left:0;top:0;pointer-events:none}
 #gridwrap .groads{z-index:0}
 #gridwrap .glinks{z-index:9}
@@ -519,13 +514,10 @@ td{min-width:0}
 #gridwrap .gsign{position:absolute;width:92px;height:92px;z-index:6}
 #gridwrap .gsign div{position:absolute;inset:8px;background:#f58a1f;border:3px solid #2b2014;transform:rotate(45deg);border-radius:6px}
 #gridwrap .gsign span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font:800 14px/1.05 system-ui;color:#3b2a1a;padding:0 16px}
-#gridwrap .ggate{position:absolute;z-index:7;border:2px solid var(--merge);border-radius:10px;padding:6px 10px;font-size:12px;background:#2a2118;text-align:center}
-#gridwrap .ggate b{display:block;color:var(--merge);font-size:13px}
-#gridwrap .ggate .gfree{display:block}
-#gridwrap .ggate .gfree.free{color:#8fd08f}
 #gridwrap .gbsign{position:absolute;z-index:6;width:210px;padding:7px 10px 6px;border-radius:6px;background:#e9bd27;color:#14120a;border:2px solid #14120a;box-shadow:0 0 0 3px #e9bd27,0 3px 8px #0008;font-weight:800;text-align:center;line-height:1.15}
 #gridwrap .gbsign .gbn{font-size:17px;letter-spacing:.08em}
 #gridwrap .gbsign .gbl{font-size:11px;font-weight:600}
+#gridwrap .gbsign .gbo{font-size:10px;font-weight:600;opacity:.8}
 #gridwrap .gcar.spare{outline:2px dashed #ffffff80;outline-offset:2px}
 #gridwrap .gcard{position:absolute;z-index:30;left:50%;top:60px;transform:translateX(-50%);width:min(340px,92vw);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.6);animation:gridcard .22s ease-out}
 #gridwrap .gcard .gchead{font-weight:700;margin-bottom:6px}
@@ -1846,11 +1838,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   /** What the upload keeps of a job's commits and its merge: { commits: [{sha, msg}], more?, merge?: {number, sha, msg} }, or null. */
   function commitsOf(d, n) { var j = d && d.jobCommits && typeof d.jobCommits === 'object' && !Array.isArray(d.jobCommits) ? d.jobCommits[n] : null; return j && typeof j === 'object' ? j : null; }
   /** The 7-character code a person can use. */
-  function codeOf(sha) { return /^[0-9a-f]{40}$/.test(String(sha || '')) ? String(sha).slice(0, 7) : ''; }
+  function codeOf(sha) { return /^[0-9a-f]{7,40}$/i.test(String(sha || '')) ? String(sha).slice(0, 7) : ''; }
   /** The address of a commit on its host, from the project's commit pattern (job 123); '' when there is no pattern. The page's own # part is never in it. */
   function commitUrl(d, sha) {
     var r = repoOf(d), p = r && typeof r.commitPattern === 'string' ? r.commitPattern : '';
-    return p && /^https:\/\/[^@#\s]+$/.test(p) && p.split('{sha}').length === 2 && /^[0-9a-f]{40}$/.test(String(sha || '')) ? p.replace('{sha}', sha) : '';
+    return p && /^https:\/\/[^@#\s]+$/.test(p) && p.split('{sha}').length === 2 && /^[0-9a-f]{7,40}$/i.test(String(sha || '')) ? p.replace('{sha}', sha) : '';
   }
   /** The colour a merge's code has: one of six, chosen by the merge number, so jobs merged together share it (the code is always text too). */
   function mergeColour(n) { return 'mc' + (Math.abs(Number(n) || 0) % 6); }
@@ -3439,6 +3431,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
    * The Grid from the page's data and its model. Lane 1 is the top road, in the order the lanes have (the numbered model: their own numbers; the named model: the lanes in the queue's order, numbered by it). Each lane has its booth, the car being built,
    * the cars in line with their slots (a car that waits for another stands behind it, with empty spaces between), the cars that have driven off, and the base branch it merges into. `roads` is the base roads and the links with their bridges.
    */
+  /** Job 20652: the date a merge with no commit id shows under "merge" (day and month), or ''. */
+  function mergeWhen(e) { var t = Date.parse(e && (e.at || e.finishedAt || e.time || e.mergedAt || e.when) || ''); if (!(t > 0)) return ''; var z = new Date(t); return z.getDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][z.getMonth()]; }
   function gridModel(d, m) {
     var rows = m && m.rows && Array.isArray(m.rows.list) ? m.rows.list : [];
     var cards = m && Array.isArray(m.cards) ? m.cards : [];
@@ -3473,6 +3467,9 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var building = names.filter(function (t) { return by[t].some(function (r) { return r.state === 'building'; }); }).length;
     var afterOf = {};
     (d && Array.isArray(d.items) ? d.items : []).forEach(function (i) { if (i && Array.isArray(i.after)) afterOf[String(i.number)] = i.after.map(String); });
+    var mergedJobs = {};
+    (d && Array.isArray(d.mergeHistory) ? d.mergeHistory : []).forEach(function (e) { if (e && Array.isArray(e.jobs)) e.jobs.forEach(function (n) { mergedJobs[String(n)] = true; }); });
+    if (d && d.jobCommits && typeof d.jobCommits === 'object') Object.keys(d.jobCommits).forEach(function (n) { var j = d.jobCommits[n]; if (j && typeof j === 'object' && j.merge && typeof j.merge === 'object') mergedJobs[String(n)] = true; });
     var laneNo = 0;
     var lanes = names.map(function (t, k) {
       var card = cardBy[t] || null;
@@ -3484,6 +3481,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         var words = GRID_STATES[st].words;
         return { key: 'c' + r.num, num: r.num, shown: shown, title: r.title, state: st, icon: GRID_STATES[st].icon, words: words, bg: GRID_STATES[st].bg, fg: GRID_STATES[st].fg, height: gridCarHeight(shown), leaving: !!(m && m.leaving && m.leaving[r.num]), gone: !!GRID_GONE[st], why: r.note || '', movable: !!r.movable, row: r, kind: kind, base: kind === 'merge' ? base : '', roof: gridRoof(kind, shown, base), auto: !!(r.car && r.car.auto), hold: st === 'paused', waits: '', blocking: false, pct: typeof r.pct === 'number' ? r.pct : 0, tag: (r.car && r.car.auto) ? 'auto' : (st === 'owner' || st === 'misfire' || st === 'backfire') ? words.toLowerCase() : '', slot: 0, bay: -1, x: 0, y: 0 };
       });
+      // job 20652: a job whose merge is done (its row says merged, or a merge record names it: the upload's jobCommits merge, or a mergeHistory run that carried it, short or full hash alike) is on the base road as part of its merge, never a car at the stop line
+      cars = cars.filter(function (c) { return !(c.state === 'merged' || (GRID_GONE[c.state] && mergedJobs[c.num])); });
       var live = cars.filter(function (c) { return !c.gone; });
       var gone = cars.filter(function (c) { return c.gone; }).slice(0, 2);
       var cur = live.filter(function (c) { return c.state === 'building'; })[0] || null;
@@ -3580,7 +3579,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var b = roads.bases.filter(function (x) { return x.name === base; })[0];
       if (!b || (perBase[base] || 0) >= 3) return;
       perBase[base] = (perBase[base] || 0) + 1;
-      merged.push({ key: 'mg' + e.number, num: String(e.number), hash: codeOf(e.sha), base: base, y: b.y, lane: ln ? ln.num : 0, order: perBase[base] });
+      merged.push({ key: 'mg' + e.number, num: String(e.number), hash: codeOf(e.hash || e.sha), when: mergeWhen(e), base: base, y: b.y, lane: ln ? ln.num : 0, order: perBase[base] });
     });
     merged.forEach(function (c) { c.x = 20 + (perBase[c.base] - c.order) * 90; });
     // job 20603: older merges, loaded as the road is scrolled to its left edge: each goes one car further left on its base's road (never one already shown); while a chunk loads, grey placeholder cars stand where it will go; after the last chunk a note says that is as far back as is kept
@@ -3596,7 +3595,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         var b = roads.bases.filter(function (x) { return x.name === base; })[0];
         if (!b) return;
         olderN[base] = (olderN[base] || 0) + 1;
-        merged.push({ key: 'mg' + e.number, num: String(e.number), hash: codeOf(e.sha), base: base, y: b.y, lane: ln ? ln.num : 0, older: true, x: 20 - GRID_MERGE_STEP * olderN[base] });
+        merged.push({ key: 'mg' + e.number, num: String(e.number), hash: codeOf(e.hash || e.sha), when: mergeWhen(e), base: base, y: b.y, lane: ln ? ln.num : 0, older: true, x: 20 - GRID_MERGE_STEP * olderN[base] });
       });
       if (older.loading) roads.bases.forEach(function (b, bi) {
         var n0 = olderN[b.name] || 0, cnt = bi === 0 ? GRID_CHUNK : 2;
@@ -3913,34 +3912,6 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         e.setAttribute('title', 'Lane ' + l.num + ' · merges into ' + l.base);
       } };
     }
-    /** The words under a base's name on its sign: how many merges stand on that road, or "older merges" while more can be loaded by scrolling left. */
-    function fingerSub(b, g) {
-      var n = g.merged.filter(function (c) { return c.base === b.name && !c.older; }).length;
-      return g.moreOlder ? 'older merges' : n + (n === 1 ? ' merge' : ' merges');
-    }
-    function fingerSpec(b, g, hooks) {
-      var shown = b.name === 'main' ? 'main branch' : b.name;
-      return { key: 'fp' + b.name, make: function () {
-        var e = h('button', 'gfinger');
-        e.type = 'button';
-        e.append(h('span', 'gfn'), h('span', 'gfs'));
-        e.addEventListener('click', function () { if (hooks.toRoads) hooks.toRoads(e._base); });
-        return e;
-      }, update: function (e) {
-        e._base = b.name;
-        e.setAttribute('aria-label', 'Go to the ' + shown + '\u2019s road');
-        D.setText(e.children[0], shown.toUpperCase());
-        D.setText(e.children[1], fingerSub(b, g));
-      } };
-    }
-    function driverSpec(g) {
-      var row = g.lanes.length > 1 ? 2 : 1;
-      return { key: 'gate', make: function () { var e = h('div', 'ggate'); e.append(h('b', '', 'Merge driver'), h('span', '', 'one merge at a time'), h('span', 'gfree')); return e; }, update: function (e) {
-        put(e, 20, gridRowY(row, g.top) - 6 + (g.lanes.length > 1 ? 0 : 60));
-        D.setText(e.children[2], g.driver.words + (g.driver.waiting ? ' · ' + g.driver.waiting + ' waiting' : ''));
-        D.setCls(e.children[2], 'gfree' + (g.driver.free ? ' free' : ''));
-      } };
-    }
     function linkSpec(g, upto) {
       var by = {}, parts = [];
       g.lanes.forEach(function (l) { l.cars.forEach(function (c) { by[c.num] = c; }); });
@@ -4068,22 +4039,21 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         road.append(h('div', 'ghintbox'), h('div', 'gstage'));
       }
       var stage = road.children[1];
-      // job 20626: one yellow fingerpost for each base branch, pointing left, the nearest road's on top; it scrolls the Grid to that road
-      D.sync(road.children[0], gm.roads.bases.map(function (b) { return fingerSpec(b, gm, hooks); }));
+      // job 20652: no fingerpost in the top left: each branch has the one sign on its road
+      D.sync(road.children[0], []);
       stage.style.width = gm.width + 'px';
       stage.style.height = gm.height + 'px';
       var upto = gridUpto(view);
       var specs = [svgSpec('roads', 'groads', gridSvgTree(gm))];
       gm.roads.bases.forEach(function (b) { specs.push(boxSpec('rl' + b.name, 'growlabel', 20, b.y - 64, 0, 0, b.name + ' branch')); });
       gm.merged.forEach(function (c) {
-        specs.push({ key: c.key, make: function () { var e = h('div', 'gcar done'); e.append(sp('groof'), sp('gtag')); return e; }, update: function (e) { D.setCls(e, 'gcar done'); put(e, c.x, c.y - 19); D.setText(e.children[0], c.hash || c.num); D.setText(e.children[1], c.lane ? 'lane ' + c.lane : 'merge ' + c.num); e.setAttribute('title', 'Merge ' + c.num + ' into ' + c.base); } });
+        specs.push({ key: c.key, make: function () { var e = h('div', 'gcar done'); e.append(sp('groof'), sp('gtag')); return e; }, update: function (e) { D.setCls(e, 'gcar done'); put(e, c.x, c.y - 19); D.setText(e.children[0], c.hash || 'merge'); D.setText(e.children[1], c.hash ? (c.lane ? 'lane ' + c.lane : 'merge') : (c.when || '')); e.setAttribute('title', 'Merge ' + c.num + ' into ' + c.base); } });
       });
       // job 20603: the older merges stand left of the roads' start, so the stage is moved right by their room (the page keeps the view where it was)
       stage.style.marginLeft = (gm.shift || 0) + 'px';
       if (gm.shift) gm.roads.bases.forEach(function (b) { specs.push(boxSpec('rx' + b.name, 'groadext', -gm.shift, b.y - GRID.BASEW / 2, gm.shift + 2, GRID.BASEW)); });
       (gm.holders || []).forEach(function (c) { specs.push(boxSpec(c.key, 'gmgrey', c.x, c.y - 19)); });
       if (gm.endNote) specs.push(boxSpec('endnote', 'gendnote', gm.endNote.x, gm.endNote.y, 0, 0, 'That is as far back as is kept here. Older merges: the Merge history tab'));
-      specs.push(driverSpec(gm));
       gm.lanes.forEach(function (l) {
         specs.push(boothSpec(l, hooks));
         if (l.closed) specs.push({ key: 'sg' + l.name, make: function () { var e = h('div', 'gsign gshut'); e.append(h('div', ''), h('span', '', 'LANE CLOSED')); return e; }, update: function (e) { D.setCls(e, 'gsign gshut'); put(e, GRID.QX + 8, l.y - 46); } });
@@ -4110,8 +4080,9 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       gm.shoulder.cars.forEach(function (c) { specs.push(carSpec(c, null, hooks)); });
       // job 20643: each branch's road sign stands on its road, in its own band
       gm.roads.bases.forEach(function (b) {
-        specs.push({ key: 'bs' + b.name, make: function () { var e = h('div', 'gbsign'); e.append(h('div', 'gbn'), h('div', 'gbl')); return e; }, update: function (e) {
+        specs.push({ key: 'bs' + b.name, make: function () { var e = h('div', 'gbsign'); e.append(h('div', 'gbn'), h('div', 'gbl'), h('div', 'gbo')); return e; }, update: function (e) {
           put(e, b.sign.x, b.sign.y);
+          D.setText(e.children[2], gm.moreOlder ? 'older merges: scroll left' : ''); // (job 20652: only while more older merges can be loaded by scrolling left)
           D.setText(e.children[0], b.sign.text);
           D.setText(e.children[1], b.sign.sub);
           e.setAttribute('aria-label', 'The ' + b.sign.text.toLowerCase() + (b.sign.sub ? ': ' + b.sign.sub.toLowerCase() : ''));
@@ -5049,7 +5020,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   /** The merge with this number in the uploaded history, or null. */
   function mergeOf(d, n) { return (d && Array.isArray(d.mergeHistory) ? d.mergeHistory : []).filter(function (r) { return r && r.number === n; })[0] || null; }
   /** The shortest code of a commit a person can use: its first 7 characters. */
-  function shortCode(h) { return /^[0-9a-f]{40}$/.test(String(h || '')) ? String(h).slice(0, 7) : ''; }
+  function shortCode(h) { return /^[0-9a-f]{7,40}$/i.test(String(h || '')) ? String(h).slice(0, 7) : ''; }
   /** A code as an element: a link to its commit in a new tab when the project has a commit link, else plain text (job 125). */
   function codeEl(sha, extraClass) {
     var url = commitUrl(data, sha), t = codeOf(sha);
