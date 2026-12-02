@@ -1,0 +1,10 @@
+{
+  "signIn": {
+    "authority": "https://crankbuild.ciamlogin.com/crankbuild.onmicrosoft.com",
+    "clientId": "3c327f1c-d6e8-48f0-824b-adbee2091b04",
+    "scope": "api://523c0344-ed52-4298-8804-c20f55e56941/access"
+  },
+  "api": {
+    "base": "https://api.crankbuild.com"
+  }
+}
