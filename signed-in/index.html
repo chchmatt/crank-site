@@ -258,7 +258,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       .map(function (x) { return x.p; });
   }
   // job 660: the states a project's jobs are counted in, Needs operator first, then the order of the status page (the same words)
-  var STATE_WORDS = [['needs-operator', 'Needs operator'], ['building', 'Building'], ['queued', 'Queued'], ['waiting', 'Waiting'], ['paused', 'On hold'], ['built', 'Built'], ['merged', 'Merged'], ['cancelled', 'Cancelled']];
+  var STATE_WORDS = [['needs-operator', 'Needs operator'], ['building', 'Building'], ['queued', 'Queued'], ['waiting', 'Waiting'], ['paused', 'Parked'], ['built', 'Built'], ['merged', 'Merged'], ['cancelled', 'Cancelled']];
   /** The counts to show for a project: [state, word, number] for each state that has jobs (a state with none is left out). An older API gave only building, needsOperator and queued. */
   function stateCounts(p) {
     var st = p && p.states && typeof p.states === 'object' ? p.states : { building: p && p.building, 'needs-operator': p && p.needsOperator, queued: p && p.queued };

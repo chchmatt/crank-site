@@ -449,17 +449,22 @@ td{min-width:0}
 /* job 20601: the Grid: lanes as roads with a booth for each lane's cranker, cars in line, the base branch roads at the left edge (dark only, as the mock draws it) */
 #layoutsw{display:flex;gap:6px;margin:8px 0}
 #layoutsw .layb[aria-pressed="true"]{background:var(--text);color:var(--ground)}
-#gridwrap{position:relative;margin:8px 0;--job:#3b82c4;--light:#2fb59a;--full:#8b5cf6;--merge:#f08a24;--done:#3d6b4a;--script:#6b7280;--warn:#f0c030;--gdim:#8b93a1;background:#14161b;color:#e6e8ec;border:1px solid #000;border-radius:10px;overflow:hidden}
+#gridwrap{position:relative;margin:8px 0;--job:#3b82c4;--light:#2fb59a;--full:#8b5cf6;--merge:#f08a24;--done:#2e9e5b;--primer:#7b8089;--script:#6b7280;--warn:#f0c030;--gdim:#8b93a1;background:#14161b;color:#e6e8ec;border:1px solid #000;border-radius:10px;overflow:hidden}
 #gridwrap .road{position:relative;overflow-x:auto;overflow-y:hidden}
 #gridwrap .gstage{position:relative}
 #gridwrap .ghintbox{position:sticky;left:0;width:0;height:0;overflow:visible;z-index:20}
-#gridwrap .ghint{position:relative;left:8px;top:8px;display:inline-block;white-space:nowrap;background:#23262dcc;border:1px solid #3a3f4b;border-radius:18px;padding:6px 12px;font-size:12px;color:var(--gdim);cursor:pointer}
+/* job 20626: a worn yellow fingerpost sign for each base branch, pointing left: black bold condensed capitals, a small line of "distance" under the name (made of CSS only, no picture) */
+#gridwrap .gfinger{position:relative;left:8px;top:8px;display:block;margin-bottom:6px;white-space:nowrap;border:0;cursor:pointer;color:#14120a;text-align:left;padding:7px 18px 6px 34px;clip-path:polygon(20px 0,100% 0,100% 100%,20px 100%,0 50%);background:radial-gradient(circle at 22% 30%,#c9a21a 0 1.5px,transparent 2px),radial-gradient(circle at 63% 78%,#b08f16 0 2px,transparent 2.5px),radial-gradient(circle at 88% 22%,#d6b02a 0 1.5px,transparent 2px),linear-gradient(#e9bd27,#d9a91c)}
+#gridwrap .gfinger .gfn{display:block;font:800 15px/1 "Arial Narrow","Roboto Condensed",system-ui,sans-serif;font-stretch:condensed;letter-spacing:.04em}
+#gridwrap .gfinger .gfs{display:block;margin-top:3px;font:700 10px/1 "Arial Narrow","Roboto Condensed",system-ui,sans-serif;font-stretch:condensed}
+#gridwrap .gfinger:hover{filter:brightness(1.08)}
+#gridwrap .gfinger:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #gridwrap .groads,#gridwrap .glinks{position:absolute;left:0;top:0;pointer-events:none}
 #gridwrap .groads{z-index:0}
 #gridwrap .glinks{z-index:9}
 #gridwrap .groads svg,#gridwrap .glinks svg{display:block;overflow:visible}
 #gridwrap .growlabel{position:absolute;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8b93a1;white-space:nowrap}
-#gridwrap .gcar{position:absolute;width:96px;height:46px;border-radius:24px 12px 12px 24px/22px 15px 15px 22px;background:var(--c);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 0 #0007,inset 0 0 0 2px #ffffff22;transition:left .2s,top .2s;z-index:5;touch-action:manipulation;user-select:none}
+#gridwrap .gcar{position:absolute;width:96px;height:46px;border-radius:24px 12px 12px 24px/22px 15px 15px 22px;background:var(--c);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 0 #0007,inset 0 0 0 2px #ffffff22;z-index:5;touch-action:manipulation;user-select:none}
 #gridwrap .gcar:before{content:"";position:absolute;left:13px;top:6px;bottom:6px;width:12px;border-radius:3px 8px 8px 3px/9px 10px 10px 9px;background:#0b0d11c0;box-shadow:inset 0 0 0 1px #ffffff22}
 #gridwrap .gcar:after{content:"";position:absolute;right:6px;top:7px;bottom:7px;width:12px;border-radius:5px 4px 4px 5px;background:#0b0d1190;box-shadow:inset 0 0 0 1px #ffffff1a}
 #gridwrap .gcar.mv:after{background:radial-gradient(circle,#ffffffcc 1.1px,transparent 1.5px) 50% 50%/5px 6px,#0b0d1170}
@@ -491,7 +496,10 @@ td{min-width:0}
 #gridwrap .gcar.hold{filter:saturate(.35) brightness(.8);outline:2px dotted #f0a030;outline-offset:3px}
 #gridwrap .gcar .gcone{display:none;position:absolute;left:-13px;top:50%;margin-top:-8px;width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-right:13px solid #f0a030}
 #gridwrap .gcar.hold .gcone{display:block}
-#gridwrap .gcar.building{z-index:8;background:linear-gradient(to right,var(--c) 0,var(--c) var(--p),color-mix(in srgb,var(--c) 22%,#1b1e24) var(--p),color-mix(in srgb,var(--c) 22%,#1b1e24) 100%);box-shadow:0 0 0 3px #fff2,0 0 16px 3px #5aa9ff66}
+#gridwrap .gcar.building{z-index:8;box-shadow:0 0 0 3px #fff2,0 0 16px 3px #5aa9ff66}
+/* job 20629: the paint shop: the car goes in primer grey and the finished green fills it from the rear (the right end, as cars drive left) to the front, with a soft edge where the paint is wet */
+#gridwrap .gcar.building,#gridwrap .gcar.painting{--p:0%;background:linear-gradient(to left,var(--done) 0,var(--done) calc(var(--p) - 6%),var(--primer) calc(var(--p) + 2%),var(--primer) 100%)}
+#gridwrap .gcar.painting.done{z-index:8}
 #gridwrap .gcar.blocking{outline:2px solid var(--warn);outline-offset:3px}
 #gridwrap .gcar.blocked{outline:2px dashed var(--warn);outline-offset:3px}
 #gridwrap .gcar.moving{opacity:.6}
@@ -514,7 +522,10 @@ td{min-width:0}
 #gridwrap .ggate b{display:block;color:var(--merge);font-size:13px}
 #gridwrap .ggate .gfree{display:block}
 #gridwrap .ggate .gfree.free{color:#8fd08f}
-#gridwrap .gside{position:absolute;left:0;border-top:2px dashed #3a3f4b;background:#171a1f}
+#gridwrap .gbsign{position:absolute;z-index:6;width:210px;padding:7px 10px 6px;border-radius:6px;background:#e9bd27;color:#14120a;border:2px solid #14120a;box-shadow:0 0 0 3px #e9bd27,0 3px 8px #0008;font-weight:800;text-align:center;line-height:1.15}
+#gridwrap .gbsign .gbn{font-size:17px;letter-spacing:.08em}
+#gridwrap .gbsign .gbl{font-size:11px;font-weight:600}
+#gridwrap .gcar.spare{outline:2px dashed #ffffff80;outline-offset:2px}
 #gridwrap .gcard{position:absolute;z-index:30;left:50%;top:60px;transform:translateX(-50%);width:min(340px,92vw);background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.6);animation:gridcard .22s ease-out}
 #gridwrap .gcard .gchead{font-weight:700;margin-bottom:6px}
 #gridwrap .gcard .gcline{font-size:13px;color:var(--muted);margin:2px 0}
@@ -538,13 +549,13 @@ td{min-width:0}
 @media (prefers-reduced-motion:reduce){#gridwrap .gcar,#gridwrap .glights,#gridwrap .glamp,#gridwrap .gcard{animation:none;transition:none}}
 #gridwrap.calm .gcar,#gridwrap.calm .glights,#gridwrap.calm .glamp,#gridwrap.calm .gcard{animation:none;transition:none}
 /* job 20603: hazard lights (a car that needs an operator flashes its four corner indicators together, nothing else marks it), the police car (a full test: a red and blue light bar on the roof and a lit side stripe; a light test: one small light) */
-#gridwrap .gcar .gamb{position:absolute;width:7px;height:7px;border-radius:50%;background:#7a5412;z-index:3;pointer-events:none}
-#gridwrap .gcar .gamb.tl{left:-2px;top:-2px}
-#gridwrap .gcar .gamb.bl{left:-2px;bottom:-2px}
-#gridwrap .gcar .gamb.tr{right:-2px;top:-2px}
-#gridwrap .gcar .gamb.br{right:-2px;bottom:-2px}
-#gridwrap .gcar.hazard .gamb{background:#ffb21a;box-shadow:0 0 8px 3px #ffb21aaa;animation:ghazard 1s steps(1,end) infinite}
-@keyframes ghazard{0%{opacity:1}50%{opacity:.12}}
+#gridwrap .gcar .gglow{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:radial-gradient(circle,#ffb21acc 0,#ffb21a66 38%,#ffb21a00 72%);opacity:0;z-index:3;pointer-events:none}
+#gridwrap .gcar .gglow.tl{left:0;top:0}
+#gridwrap .gcar .gglow.bl{left:0;top:100%}
+#gridwrap .gcar .gglow.tr{left:100%;top:0}
+#gridwrap .gcar .gglow.br{left:100%;top:100%}
+#gridwrap .gcar.hazard .gglow{animation:ghazard 1s ease-in-out infinite}
+@keyframes ghazard{0%{opacity:0}15%{opacity:1}50%{opacity:1}65%{opacity:0}100%{opacity:0}}
 #gridwrap .gcar .gbar,#gridwrap .gcar .gstripe,#gridwrap .gcar .gbeacon{display:none;position:absolute;pointer-events:none;z-index:3}
 #gridwrap .gcar.full .gbar{display:block;left:34px;top:-6px;width:28px;height:7px;border-radius:3px 3px 0 0;background:linear-gradient(to right,#ff2b2b 0,#ff2b2b 50%,#2b6bff 50%,#2b6bff 100%);box-shadow:0 0 8px 1px #ff2b2b88,0 0 8px 1px #2b6bff88}
 #gridwrap .gcar.full .gstripe{display:block;left:10px;right:10px;bottom:3px;height:3px;border-radius:2px;background:#fff;box-shadow:0 0 6px 1px #ffffffaa}
@@ -555,8 +566,9 @@ td{min-width:0}
 @keyframes gpulse{0%,100%{opacity:.25}50%{opacity:.6}}
 #gridwrap .gendnote{position:absolute;z-index:6;width:250px;background:#23262d;border:1px solid #3a3f4b;border-radius:10px;padding:6px 10px;font-size:12px;line-height:1.3;color:var(--gdim)}
 #gridwrap .groadext{position:absolute;height:96px;background:#383c48;z-index:0;pointer-events:none}
-@media (prefers-reduced-motion:reduce){#gridwrap .gcar .gamb,#gridwrap .gmgrey{animation:none}}
-#gridwrap.calm .gcar .gamb,#gridwrap.calm .gmgrey{animation:none}
+@media (prefers-reduced-motion:reduce){#gridwrap .gcar .gglow,#gridwrap .gmgrey{animation:none}#gridwrap .gcar.hazard .gglow{opacity:.55}}
+#gridwrap.calm .gcar .gglow,#gridwrap.calm .gmgrey{animation:none}
+#gridwrap.calm .gcar.hazard .gglow{opacity:.55}
 /*SKELETON-CSS*/
 #skel{--sk-bg:#1c1b29;--sk-surface:#25243a;--sk-line:#3a3957;--sk-text:#f4efe2;--sk-shape:#2e2d46;--sk-shine:#3a3957;background:var(--sk-bg);color:var(--sk-text);min-height:100vh}
 #skel .sk-head{border-bottom:1px solid var(--sk-line);padding:16px 0}
@@ -597,9 +609,9 @@ td{min-width:0}
 <div id="cards"></div><div id="scriptjobs"></div><div id="reachbox"></div>
 <div id="strip" role="status"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><div id="striptext"></div></div>
 <nav class="tabs" id="tabs" role="tablist" aria-label="Lists"></nav>
+<div id="layoutsw" role="group" aria-label="Layout"></div>
 <div id="statechips" role="group" aria-label="States"></div>
 <div id="chips" role="group" aria-label="Lanes"></div>
-<div id="layoutsw" role="group" aria-label="Layout"></div>
 <p id="listcount" aria-live="polite" aria-atomic="true"></p>
 <p id="acc" role="status" hidden></p>
 <div id="toast" role="status"></div>
@@ -766,7 +778,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
 // Fact events (only the controller):  job-started step-reported job-built job-merged job-done job-failed job-blocked question-asked question-answered job-cancelled-applied
 //                                     cranker-started cranker-ended lane-state-changed merge-started merge-finished main-moved usage-limited
 //
-// Job state (section 4): queued, building, built, merged, done, needs-operator, cancelled. "On hold" is a flag on a queued job (`held`), never a state.
+// Job state (section 4): queued, building, built, merged, done, needs-operator, cancelled. "Parked" is a flag on a queued job (`held`), never a state.
 // FACTS WIN, as part of the fold (section 6):
 //   1. An intent whose job is in a state that makes it impossible has NO effect, and results[eventId] says `rejected: <reason>`.
 //   2. A fact whose seq is greater than the seenSeq of an intent already folded for the same job (the intent was made without knowing the fact) decides:
@@ -825,6 +837,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       body: d.body ? [{ eventId: ev.eventId, seq: ev.seq, actor: ev.actor, text: String(d.body) }] : [],
       notes: [], after: Array.isArray(d.after) ? d.after.slice() : [], fields: Object.assign({}, d.fields || {}),
       question: null, live: [], addedSeq: ev.seq,
+      ...(ev.actor && ev.actor.kind === 'controller' && typeof d.controllerId === 'string' ? { controllerId: d.controllerId } : {}), ...(ev.actor && ev.actor.kind === 'controller' && typeof d.sealedHash === 'string' ? { sealedHash: d.sealedHash } : {}),
     };
   }
 
@@ -928,8 +941,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         return applied(state, ev, where);
       }
       case 'job-held': {
-        if (job.state !== 'queued') return reject(state, ev, `a ${job.state} job cannot be put on hold`);
-        if (job.held) return reject(state, ev, 'the job is already on hold');
+        if (job.state !== 'queued') return reject(state, ev, `a ${job.state} job cannot be parked`);
+        if (job.held) return reject(state, ev, 'the job is already parked');
         job.held = true; live(job, ev);
         return applied(state, ev);
       }
@@ -940,7 +953,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
           const where = place(state, state.lanes[job.laneId], job.id, 'first');
           return applied(state, ev, where);
         }
-        return reject(state, ev, job.state === 'queued' ? 'the job is not on hold' : `a ${job.state} job is not on hold`);
+        return reject(state, ev, job.state === 'queued' ? 'the job is not parked' : `a ${job.state} job is not parked`);
       }
       case 'job-cancelled': {
         if (job.state === 'queued' || job.state === 'needs-operator') {
@@ -964,6 +977,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       case 'job-field-set': {
         if (!ALIVE(job)) return reject(state, ev, `a ${job.state} job cannot change`);
         if (typeof d.key !== 'string' || !d.key) return reject(state, ev, 'no field name');
+        if (d.key === 'controllerId' || d.key === 'sealedHash') { // (job 20636: a sealed job's identity is set by its controller, once)
+          if (ev.actor.kind !== 'controller') return reject(state, ev, `only the controller sets ${d.key}`);
+          if (job[d.key] != null) return reject(state, ev, `${d.key} is already set and does not change (a different text is a different job)`);
+          job[d.key] = d.value;
+          if (d.key === 'sealedHash' && job.controllerId == null && typeof d.controllerId === 'string') job.controllerId = d.controllerId; // (the API puts the key's own id on the event)
+          return applied(state, ev);
+        }
         job.fields[d.key] = d.value;
         return applied(state, ev);
       }
@@ -1167,8 +1187,8 @@ return self.CrankReduce; })();
 //     plan(ev)              what the page's own copy does at once, made with the shared reducer: { outcome: 'applied'|'rejected: <why>', jobKey, held, order }
 //     words(result, reason) the plain words of a refusal for the toast ("The job had already started")
 //     phase(reply)          'committed' | 'refused' | 'failed' from the API's reply
-//   The page's copy is built from the data it holds: each waiting, queued or on hold job is a queued job of its lane (on hold is a flag), the other states are not in an order array.
-//   Only Queued and On hold jobs can be moved or held; Building, Built, Merged, Done and Cancelled jobs cannot (the reducer says so, and the page shows no grip for them).
+//   The page's copy is built from the data it holds: each waiting, queued or parked job is a queued job of its lane (parked is a flag), the other states are not in an order array.
+//   Only Queued and Parked jobs can be moved or held; Building, Built, Merged, Done and Cancelled jobs cannot (the reducer says so, and the page shows no grip for them).
 //   kind and placedBy (docs/design-lanes-and-cars.md) go in the event as the data has them; a lane id is the lane's number id (`lane-1`) in the new model and its name in the named model.
 var INTENT_STATES = { waiting: 'queued', queued: 'queued', paused: 'queued', building: 'building', built: 'built', merged: 'merged', done: 'done', finished: 'done', cancelled: 'cancelled', 'needs-you': 'needs-operator', 'needs you': 'needs-operator' };
 function makeIntents(env) {
@@ -1178,7 +1198,7 @@ function makeIntents(env) {
   function jobKey(it) { return it && (it.jobId || String(it.number)); }
   function laneIdOf(it) { return it && (it.laneId || it.lane || it.topic) ? String(it.laneId || it.lane || it.topic) : ''; }
   function byNumber(n) { var all = items(); for (var i = 0; i < all.length; i++) if (String(all[i].number) === String(n)) return all[i]; return null; }
-  /** The ids of the jobs of one lane that are in its order, in the order shown (a job on hold keeps its place). */
+  /** The ids of the jobs of one lane that are in its order, in the order shown (a job parked keeps its place). */
   function laneOrder(laneId) { return items().filter(function (it) { return laneIdOf(it) === laneId && INTENT_STATES[it.state] === 'queued'; }).map(jobKey); }
 
   function envelope(type, extra) {
@@ -1192,7 +1212,7 @@ function makeIntents(env) {
     if (typeof cmd === 'string') cmd = { type: cmd }; // (Pause all is sent as its bare name)
     if (!cmd || typeof cmd !== 'object' || Array.isArray(cmd) || typeof cmd.type !== 'string') return null;
     var it = cmd.id !== undefined ? byNumber(cmd.id) : null;
-    if (cmd.type === 'pause' || cmd.type === 'unpause') { if (!it) return null; var h = envelope(cmd.type === 'pause' ? 'job-held' : 'job-released', { jobId: jobKey(it), laneId: laneIdOf(it) }); if (cmd.why) h.data.why = String(cmd.why).slice(0, 140); return h; }
+    if (cmd.type === 'pause' || cmd.type === 'unpause' || cmd.type === 'park' || cmd.type === 'unpark') { if (!it) return null; var h = envelope(cmd.type === 'pause' || cmd.type === 'park' ? 'job-held' : 'job-released', { jobId: jobKey(it), laneId: laneIdOf(it) }); if (cmd.why) h.data.why = String(cmd.why).slice(0, 140); return h; }
     if (cmd.type === 'cancel') { if (!it) return null; var c = envelope('job-cancelled', { jobId: jobKey(it), laneId: laneIdOf(it) }); if (cmd.why) c.data.why = String(cmd.why).slice(0, 140); return c; }
     if (cmd.type === 'move') {
       if (!it) return null;
@@ -1241,11 +1261,11 @@ function makeIntents(env) {
   /** The plain words of a refusal. The reducer's and the API's reasons are written for the log; the person reads these. */
   function words(result, reason) {
     var why = String(reason || '').replace(/^(rejected|superseded)( by)?:?\s*/, '');
-    var m = /^an? (building|built|merged|done|cancelled|needs-operator) job (is not in an order array and )?cannot be (moved|put on hold|cancelled)/.exec(why) || /^an? (building|built|merged|done|cancelled|needs-operator) job/.exec(why);
+    var m = /^an? (building|built|merged|done|cancelled|needs-operator) job (is not in an order array and )?cannot be (moved|parked|put on hold|cancelled)/.exec(why) || /^an? (building|built|merged|done|cancelled|needs-operator) job/.exec(why);
     if (result === 'superseded' || /job-started/.test(String(reason || ''))) return 'The job had already started, so it stays where it is.';
     if (m) return m[1] === 'building' ? 'The job has already started.' : m[1] === 'cancelled' ? 'The job is cancelled.' : 'The job is already ' + m[1].replace('needs-operator', 'waiting for an operator') + '.';
-    if (/already on hold/.test(why)) return 'The job is already on hold.';
-    if (/not on hold/.test(why)) return 'The job is not on hold.';
+    if (/already (?:parked|on hold)/.test(why)) return 'The job is already parked.';
+    if (/not (?:parked|on hold)/.test(why)) return 'The job is not parked.';
     if (/no such job/.test(why)) return 'The job is not in the list any more.';
     if (/no such lane/.test(why)) return 'The lane is not there any more.';
     if (/already being cancelled/.test(why)) return 'The job is already being cancelled.';
@@ -1288,7 +1308,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     building: { sym: '▶', word: 'Building' },
     owner: { sym: '⚑', word: 'Needs operator' },
     waiting: { sym: '◔', word: 'Waiting for a runner' },
-    paused: { sym: '❚❚', word: 'On hold' }
+    paused: { sym: '❚❚', word: 'Parked' }
   };
   // job 18: how a merge run's result is told (a word and a symbol, never colour alone)
   // job 152: the circle states (Queued, Waiting, Built, Cancelled) are DRAWN by one rule (`.sy[data-ic]`: one size, one stroke), so no glyph can come out bigger than the others; the glyph stays as the text and is hidden by the style
@@ -1306,7 +1326,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     owner: { sym: '⚑', word: 'Needs operator', cls: 's-owner' },
     waiting: { sym: '◔', word: 'Waiting', cls: '' },
     queued: { sym: '○', word: 'Queued', cls: '' },
-    paused: { sym: '❚❚', word: 'On hold', cls: '' },
+    paused: { sym: '❚❚', word: 'Parked', cls: '' },
     failed: { sym: '✕', word: 'Failed', cls: 's-failed' },
     blocked: { sym: '■', word: 'Blocked', cls: 's-failed' },
     done: { sym: '✓', word: 'Done', cls: 's-merged' }, // (job 20495: Done is the one end state: the tick and the Done colour, with or without the Merged tag)
@@ -1324,7 +1344,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   var BUILDING_LINE = '';
   /** Job 668: the words of the one confirm for a Building job, and the tooltip while its runner is in a merge step. */
   var HOLD_BUILDING_ASK = 'Stop this job now and keep its work? It carries on from here when it is released.';
-  var HOLD_MERGING_TIP = 'Merging: it can go on hold when this step finishes';
+  var HOLD_MERGING_TIP = 'Merging: it can be parked when this step finishes';
   /** Job 668: a Building job whose runner is in a merge step (the data says so with merging: true). */
   function isMerging(i) { return !!i && i.merging === true; }
   var RUNNER_STOPPED = { 'closed-by-hand': 1, 'waiting-limit': 1, 'needs-you': 1, 'finished': 1, 'retry': 1 };
@@ -1353,7 +1373,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var h = Math.floor(m / 60), r = m % 60;
     return 'in ' + plural(h, 'hour') + (r ? ' ' + plural(r, 'minute') : '');
   }
-  /** Why Crank is stalled: { reason, at (ms or NaN), since } or null. The controller says a usage limit (`stalled`); the page decides a quiet controller itself from its last-seen time. On hold and Pause all are the operator's, never this. */
+  /** Why Crank is stalled: { reason, at (ms or NaN), since } or null. The controller says a usage limit (`stalled`); the page decides a quiet controller itself from its last-seen time. Parked and Pause all are the operator's, never this. */
   function stalledOf(d, nowMs, apiDown) {
     var c = controllerOf(d);
     var seen = c && c.lastSeen ? Date.parse(c.lastSeen) : NaN;
@@ -1475,8 +1495,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     return out;
   }
   function unmetOf(i, openSet) { return (Array.isArray(i.after) ? i.after : []).filter(function (n) { return openSet[n]; }); }
-  /** A job's own state says On hold: the new word, or the old one an older file still holds. */
-  function isOnHold(s) { return s === 'paused' || s === 'on-hold'; }
+  /** A job's own state says Parked: the new word, or the old one an older file still holds. */
+  function isOnHold(s) { return s === 'paused' || s === 'on-hold' || s === 'parked'; }
   function topicPaused(d, name) {
     var t = (d.topics || []).filter(function (x) { return x && x.name === name; })[0];
     var nl = numberedLane(d, name); // (job 20600: a numbered lane that is closed in the lane list is closed here too)
@@ -1910,7 +1930,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function rowNote0(d, i, st, openSet) { return sentence(rowNoteRaw(d, i, st, openSet), d); }
   function rowNoteRaw(d, i, st, openSet) {
     if ((st === 'queued' || st === 'waiting') && noRepo(d)) return 'Waiting for repo';
-    if (st === 'paused') return isOnHold(i.state) ? clean(i.reason || 'On hold') : 'Lane closed';
+    if (st === 'paused') return isOnHold(i.state) ? clean(i.reason || 'Parked') : 'Lane closed';
     if (st === 'owner') return clean((questionOf(d, i.number) || {}).say || i.needs || i.jobNote || (i.state === 'failed' || i.state === 'blocked' ? (i.state === 'failed' ? 'Failed' : 'Blocked') + (i.reason ? ': ' + i.reason : '') : ''));
     if (st === 'building') return i.withOperator === true ? onItWords(i) : BUILDING_LINE; // (job 230: the operator is on it in VS Code)
     if (st === 'built' && !i.jobNote && awaitingOfTopic(d, topicOfItem(d, i))) return 'Awaiting merge'; // (job 147: its topic waits on a pull request or a push)
@@ -1951,7 +1971,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     }
     return est;
   }
-  /** Job 696: the line under a job's state describes the state in time: "Building 12 min", "On hold since 6:58 pm", "Queued", "Built 8 min ago"; '' when there is nothing to say. */
+  /** Job 696: the line under a job's state describes the state in time: "Building 12 min", "Parked since 6:58 pm", "Queued", "Built 8 min ago"; '' when there is nothing to say. */
   function whenLine(i, st, nowMs) {
     if (!i) return '';
     var at = function (v) { var t = Date.parse(v || ''); return isNaN(t) ? null : t; };
@@ -1959,7 +1979,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var s0 = at(i.startedAt);
       return s0 !== null && nowMs >= s0 ? 'Building ' + agoWords(nowMs - s0) : 'Building';
     }
-    if (st === 'paused') { var h0 = at(i.heldAt || i.pausedAt || i.holdAt); return h0 !== null ? 'On hold since ' + clockOf(new Date(h0).toISOString()) : 'On hold'; }
+    if (st === 'paused') { var h0 = at(i.heldAt || i.pausedAt || i.holdAt); return h0 !== null ? 'Parked since ' + clockOf(new Date(h0).toISOString()) : 'Parked'; }
     if (st === 'queued') return 'Queued';
     if (st === 'waiting') return 'Waiting';
     if (st === 'built') { var f0 = at(i.finishedAt); return f0 !== null && nowMs >= f0 ? 'Built ' + agoWords(nowMs - f0) + ' ago' : 'Built'; }
@@ -2004,7 +2024,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     out.holds = holds.slice(0, LINKS_SHOWN).map(function (j) { return linkOf(d, j, openSet); });
     if (!waits.length && st === 'queued' && !i.jobNote) {
       var tp = topicOfItem(d, i);
-      // (job 20502: only a job really being built is what the lane is "busy with"; an On hold or waiting job is not)
+      // (job 20502: only a job really being built is what the lane is "busy with"; a parked or waiting job is not)
       var first = tp ? open.filter(function (j) { return topicOfItem(d, j) === tp && rowState(d, j, openSet) === 'building'; })[0] : null;
       if (first && first !== i) out.busy = { topic: topicWords(d, tp), job: linkOf(d, first, openSet) };
     }
@@ -2064,11 +2084,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var first = its[0];
       if (tp.paused) {
         card.state = 'paused';
-        card.closed = true; // (job 20600: the card says "Lane closed", not "On hold")
+        card.closed = true; // (job 20600: the card says "Lane closed", not "Parked")
         card.detail = (b ? 'Finishing job ' + b.number + ' · ' : '') + (tp.paused && tp.paused.why ? 'Lane closed: ' + clean(tp.paused.why) : 'Lane closed'); // (job 50)
       } else if (needOther[t] && !b) {
         card.state = 'owner';
-        first = null; // (a lane-level need is not any job's: the card names no job, so an On hold job is never shown as the one that needs an operator)
+        first = null; // (a lane-level need is not any job's: the card names no job, so a parked job is never shown as the one that needs an operator)
         card.detail = needOther[t].why ? needsLine(needOther[t].why) : 'Needs operator';
         if (tp.syncNote && !needOther[t].why) card.detail = needsLine(clean(tp.syncNote)); // (job 80: the controller's plain GitHub line, for example "GitHub's crank/page has changes T doesn't. Nothing was forced.")
       } else if (qHere && !b) {
@@ -2095,7 +2115,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         card.detail = 'Waiting for VS Code: ' + shownJob(d, vsNum);
       } else if (its.every(function (i) { return isOnHold(i.state); })) {
         card.state = 'paused';
-        card.detail = tp.why ? clockWords(clean(tp.why)) : 'Every open job is on hold';
+        card.detail = tp.why ? clockWords(clean(tp.why)) : 'Every open job is parked';
       } else if (runnable) {
         card.state = 'waiting';
         first = runnable;
@@ -2180,7 +2200,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (counts.building) parts.push(counts.building + ' building');
     if (ownerList.length) parts.push(ownerList.length + ' need an operator');
     if (counts.waiting) parts.push(counts.waiting + ' waiting for a runner');
-    if (counts.paused) parts.push(counts.paused + ' on hold');
+    if (counts.paused) parts.push(counts.paused + ' parked');
     m.runSummary = noRepo(d) ? NO_REPO_WORDS : m.cards.length ? parts.join(' · ') : 'No topic has open jobs';
 
     // the needs-the-operator strip
@@ -2400,6 +2420,9 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     return out;
   }
   /** Can the Pause all button send, and if not, the one line that says why. */
+  /** Job 20641: only the owner of the project changes its settings or chooses the Claude model; an operator does everything else (a page opened with the project's own key has no role and is the owner's). */
+  function settingsRoleOk() { return !(typeof TOKEN_MODE !== 'undefined' && TOKEN_MODE && myRole && myRole !== 'owner'); }
+  var OWNER_WORDS = 'Only the owner of the project changes its settings or chooses the model.';
   function holdState(d, inbox) {
     var c = controllerOf(d);
     if (!inbox) return { can: false, why: 'This page has no key to send commands with.' };
@@ -2705,7 +2728,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       e.setAttribute('aria-label', 'job ' + num + ', building, ' + (p > 0 ? p + '% done' : 'starting'));
     }
     /** The words of a row's pause button (also the sheet's). */
-    function pauseWord(r) { return r.pause === 'hold-building' || r.pause === 'merging' ? 'Put on hold' : r.pause === 'end' ? 'End task' : r.pause === 'resume' ? 'Take off hold' : r.pause === 'restore' ? 'Restore' : 'Put on hold'; }
+    function pauseWord(r) { return r.pause === 'hold-building' || r.pause === 'merging' ? 'Park' : r.pause === 'end' ? 'End task' : r.pause === 'resume' ? 'Unpark' : r.pause === 'restore' ? 'Restore' : 'Park'; }
     /**
      * Job 696: the sheet a touch screen gets from a row's "⋯" button: the job's number and title, its time lines, and every action of the row as a full-width button, then Cancel.
      * It closes on Cancel, a tap outside, Escape and the back gesture, keeps focus inside while open and gives it back to the button when it closes.
@@ -3067,25 +3090,135 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
 
   // ---------- job 20601: the Grid drawn as lanes and cars (the mock in docs/mock/lanes-and-cars-grid.html), from the page's own data, read-only ----------
   /** Each state's words and symbol (the card says them); the drawing's colours are the car KIND's, as the mock has them. */
+  var GRID_FINISHED = '#2e9e5b'; // job 20629: the one finished colour (built, merged and done cars; the page's --done is the same)
   var GRID_STATES = {
     queued: { bg: '#8a8f98', fg: '#0b0d10', icon: '○', words: 'Queued' },
     waiting: { bg: '#d3d6db', fg: '#0b0d10', icon: '⛓', words: 'Waiting on another job' },
-    paused: { bg: '#3a3d44', fg: '#f2f3f5', icon: '🚧', words: 'On hold' },
+    paused: { bg: '#3a3d44', fg: '#f2f3f5', icon: '🚧', words: 'Parked' },
     building: { bg: '#2f6fe0', fg: '#ffffff', icon: '⚙', words: 'Building' },
     owner: { bg: '#f0a020', fg: '#0b0d10', icon: '!', words: 'Needs operator' },
     misfire: { bg: '#c93a3a', fg: '#ffffff', icon: '✖', words: 'Misfire' },
     backfire: { bg: '#c93a3a', fg: '#ffffff', icon: '✖', words: 'Backfire' },
-    built: { bg: '#2e9e5b', fg: '#04130a', icon: '✓', words: 'Built' },
-    merged: { bg: '#2e9e5b', fg: '#04130a', icon: '✓', words: 'Merged' },
-    done: { bg: '#2e9e5b', fg: '#04130a', icon: '✓', words: 'Done' }
+    built: { bg: GRID_FINISHED, fg: '#04130a', icon: '✓', words: 'Built' },
+    merged: { bg: GRID_FINISHED, fg: '#04130a', icon: '✓', words: 'Merged' },
+    done: { bg: GRID_FINISHED, fg: '#04130a', icon: '✓', words: 'Done' }
   };
   var GRID_GONE = { built: true, merged: true, done: true };
   /** The mock's measures: a lane's row, the top, where a booth stands, where the line starts, a car's slot, the road's width, the sidelines' height, where the cars that have driven off wait. */
   var GRID_CHUNK = 6, GRID_MAXCHUNK = 3, GRID_MERGE_STEP = 90; // (job 20603: older merges come 6 cars at a time, 3 times at most)
   // (job 20622: BAND is the height of a base branch's own band above the lanes, BASEW the base road's width (a little wider than a lane's), JOINX/JOINSTEP the first join's place and the space between joins along the base road, SPAN how far a lane's curve reaches along the road)
-  var GRID = { ROW: 150, TOP: 20, BX: 830, QX: 1140, SLOT: 108, LW: 80, SIDEH: 130, DONEX: 640, SIGN: 110, BAND: 150, BASEW: 96, JOINX: 520, JOINSTEP: 80, SPAN: 110, GIVE: 278, STOPX: 664, STOPSTEP: 86 }; // (SIGN: the room a closed lane's sign takes at the front of its line)
+  var GRID = { ROW: 140, LANEH: 80, BAYY: 70, BAYTOP: 40, BAYH: 60, BAYMIN: 4, SHY: 20, SHH: 150, TOP: 170, BX: 830, QX: 1140, SLOT: 108, LW: 80, DONEX: 640, SIGNX: 300, TAPER: 28, SIGN: 110, BAND: 150, BASEW: 96, JOINX: 520, JOINSTEP: 80, SPAN: 110, GIVE: 278, STOPX: 664, STOPSTEP: 86 }; // (job 20643: the lanes touch: a lane's row is its road (LANEH, 80) and its parking strip (BAYH, 60) under it, 140 in all, so one lane's road meets the strip of the lane above; SHY and SHH are the top and the height of the shoulder, the road above everything, and TOP is where the base roads' bands start (under the shoulder); SIGNX is where a branch's road sign stands on its road; TAPER is how much narrower a lane's road is where it joins the branch) (SIGN: the room a closed lane's sign takes at the front of its line; job 20626: ROW is a lane's whole row, its LANEH of road and booth and under it the parking bays: BAYY the bay cars' middle below the lane's middle, BAYTOP and BAYH the strip of bays, BAYMIN the fewest bays a lane shows)
   /** The middle of lane row `n`; `top` is where the lanes start (below the base roads' bands: GRID.TOP when there are none). */
-  function gridRowY(n, top) { return (top === undefined ? GRID.TOP : top) + (n - 1) * GRID.ROW + GRID.ROW / 2; }
+  function gridRowY(n, top) { return (top === undefined ? GRID.TOP : top) + (n - 1) * GRID.ROW + GRID.LANEH / 2; }
+  // ---------- job 20627: cars take their time ----------
+  // A drive is planned from two snapshots of the cars' places ({ key: { x, y, at, ghost, gone, enter } }), as plain code with no browser in it: the Grid's drawing only plays what is planned.
+  var GRID_DRIVE = { MIN: 600, MAX: 1400, PER_PX: 0.9, MAXN: 12, MAXMS: 12000 }; // (a drive takes MIN to MAX milliseconds by its length; at most MAXN drives or MAXMS milliseconds are played, the rest jump)
+  function gridEase(t) { t = t < 0 ? 0 : t > 1 ? 1 : t; return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  // ---- job 20629: the paint shop. ONE finished colour (the model, the drawing, the mock and the design note use this one), the primer a car is drawn in before the paint reaches it, and the paint level as a plain function ----
+  var GRID_PRIMER = '#7b8089';
+  var GRID_PAINT = { FIRST: 0.9, CAP: 0.97, TAU: 1200, FILL: 1000, MIN: { job: 20, light: 1, full: 5, merge: 2, script: 2 } };
+  /** The level (0 to 0.97) the estimate alone gives after `min` minutes of an estimate of `est` minutes: steady at first, slowing, about 0.9 at the estimate's end, then creeping and never reaching the cap. */
+  function gridPaintCurve(min, est) {
+    if (!(min > 0) || !(est > 0)) return 0;
+    var base = GRID_PAINT.FIRST / (1 - Math.exp(-3));
+    if (min <= est) return base * (1 - Math.exp(-3 * min / est));
+    var over = (min - est) / est, room = GRID_PAINT.CAP - GRID_PAINT.FIRST - 0.002;
+    return GRID_PAINT.FIRST + room * (1 - Math.exp(-over));
+  }
+  /** The estimate that makes the curve give `mark` (0 to 1) after `min` minutes: how fast the job is really going, found by bisection (kept between a fifth and five times the estimate). */
+  function gridPaintPace(min, mark, est) {
+    if (!(min > 0) || !(mark > 0)) return est;
+    var lo = est / 5, hi = est * 5, m = Math.min(mark, GRID_PAINT.CAP - 0.01);
+    if (gridPaintCurve(min, lo) <= m) return lo;
+    if (gridPaintCurve(min, hi) >= m) return hi;
+    for (var k = 0; k < 40; k++) { var mid = (lo + hi) / 2; if (gridPaintCurve(min, mid) > m) lo = mid; else hi = mid; }
+    return (lo + hi) / 2;
+  }
+  /** A new paint state for a car that has just come into view: the level starts where the estimate (and the last report) put it for the time the job has already been going, never from empty. */
+  function gridPaintNew(inp, now) {
+    var est = inp && inp.estimateMin > 0 ? inp.estimateMin : GRID_PAINT.MIN.job;
+    var st = { est: est, pace: est, started: inp && inp.startedMs > 0 && inp.startedMs <= now ? inp.startedMs : now, mark: null, level: 0, last: now, doneAt: 0, from: 0 };
+    if (inp && inp.mark > 0) { st.mark = Math.min(100, inp.mark); st.pace = gridPaintPace((now - st.started) / 60000, st.mark / 100, est); }
+    st.level = Math.min(GRID_PAINT.CAP, gridPaintCurve((now - st.started) / 60000, st.pace));
+    if (inp && inp.done) { st.doneAt = now; st.from = 1; st.level = 1; }
+    return st;
+  }
+  /** One step of the level at time `now` (ms): `st` is changed and its level returned. inp: { estimateMin, startedMs, mark (the cranker's percent, 0 or null for none), done }. Never goes backward, never passes the cap before done, reaches 1 only after done (in about a second). */
+  function gridPaintStep(st, inp, now) {
+    var dt = Math.max(0, now - st.last);
+    st.last = now;
+    if (inp && inp.done) {
+      if (!st.doneAt) { st.doneAt = now; st.from = st.level; }
+      var f = Math.min(1, (now - st.doneAt) / GRID_PAINT.FILL);
+      st.level = Math.max(st.level, st.from + (1 - st.from) * f);
+      return st.level;
+    }
+    var mark = inp && inp.mark > 0 ? Math.min(100, inp.mark) : null;
+    if (mark !== null && mark !== st.mark) { st.mark = mark; st.pace = gridPaintPace((now - st.started) / 60000, mark / 100, st.est); } // (a new report: the pace is worked out again from the work done and the time it took)
+    var goal = Math.min(GRID_PAINT.CAP, gridPaintCurve((now - st.started) / 60000, st.pace));
+    var next = st.level + (goal - st.level) * (1 - Math.exp(-dt / GRID_PAINT.TAU)); // (it gets to the new mark over a few seconds, never in a jump)
+    if (next > st.level) st.level = Math.min(next, GRID_PAINT.CAP);
+    return st.level;
+  }
+  /** What a booth car's paint needs from the data: the job's estimate and start, and the cranker's last percent. kind picks the default minutes when there is no estimate. */
+  function gridPaintInput(d, car, card) {
+    var it = (d && Array.isArray(d.items) ? d.items : []).filter(function (i) { return i && String(i.number) === String(car.num); })[0] || null;
+    var est = it ? estimateMinutes(it) : 0;
+    var started = Date.parse((it && it.startedAt) || (car.row && car.row.startedAt) || '');
+    var mark = card && String(card.num) === String(car.num) && typeof card.percent === 'number' ? card.percent : typeof car.pct === 'number' ? car.pct : 0;
+    return { estimateMin: est > 0 ? est : GRID_PAINT.MIN[car.kind] || GRID_PAINT.MIN.job, startedMs: isNaN(started) ? 0 : started, mark: mark > 0 ? mark : 0, done: false };
+  }
+  /** The way a car drives: along its road first, then across to its place (never in a straight line through the cars between). */
+  function gridPath(from, to, vfirst) {
+    var pts = [{ x: from.x, y: from.y }];
+    if (Math.abs(from.y - to.y) > 1 && Math.abs(from.x - to.x) > 1) pts.push(vfirst ? { x: from.x, y: to.y } : { x: to.x, y: from.y }); // (job 20643: a car taken off its lane goes up to the shoulder's road first and then off to the left)
+    pts.push({ x: to.x, y: to.y });
+    var len = 0;
+    for (var i = 1; i < pts.length; i++) len += Math.abs(pts[i].x - pts[i - 1].x) + Math.abs(pts[i].y - pts[i - 1].y);
+    return { pts: pts, len: len };
+  }
+  /** Where a car is on its path at `t` (0 to 1, already eased). */
+  function gridAt(path, t) {
+    var want = path.len * (t < 0 ? 0 : t > 1 ? 1 : t), at = 0;
+    for (var i = 1; i < path.pts.length; i++) {
+      var a = path.pts[i - 1], b = path.pts[i], seg = Math.abs(b.x - a.x) + Math.abs(b.y - a.y);
+      if (want <= at + seg || i === path.pts.length - 1) { var f = seg ? Math.min(1, (want - at) / seg) : 1; return { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }; }
+      at += seg;
+    }
+    return { x: path.pts[0].x, y: path.pts[0].y };
+  }
+  function gridDriveMs(len) { return Math.round(Math.max(GRID_DRIVE.MIN, Math.min(GRID_DRIVE.MAX, GRID_DRIVE.MIN + len * GRID_DRIVE.PER_PX))); }
+  /** What moves between `prev` and `next` (maps of key to place). Options: `edgeX` (where a new car comes in from and a car leaves to on the right), `leftX`, `nearX` (the booth: ties are settled nearest first), `after` (ms still to run of drives already going), `used` (how many of those). Returns { drives: [{ key, kind, from, to, delay, dur }], jumped: [key] }: the drives in the order they happened, each starting when the one before ends (cars that move the same way together, the line closing up, start together), up to the limit. */
+  function gridDrivePlan(prev, next, o) {
+    o = o || {};
+    var items = [];
+    Object.keys(next).forEach(function (k) {
+      var n = next[k], p = prev[k];
+      if (p) { if (Math.abs(p.x - n.x) > 1 || Math.abs(p.y - n.y) > 1) items.push({ key: k, kind: 'move', from: { x: p.x, y: p.y }, to: { x: n.x, y: n.y }, at: n.at || 0, near: Math.abs(n.x - (o.nearX || 0)) }); }
+      else items.push({ key: k, kind: 'enter', from: n.enter ? { x: n.enter.x, y: n.enter.y } : { x: o.edgeX || 0, y: n.y }, to: { x: n.x, y: n.y }, at: n.at || 0, near: Math.abs(n.x - (o.nearX || 0)) });
+    });
+    Object.keys(prev).forEach(function (k) {
+      var p = prev[k];
+      if (next[k] || !p.ghost) return;
+      items.push({ key: k, kind: 'exit', from: { x: p.x, y: p.y }, to: p.leave ? { x: o.leftX === undefined ? -120 : o.leftX, y: o.leaveY === undefined ? p.y : o.leaveY } : { x: p.gone ? (o.leftX === undefined ? -120 : o.leftX) : (o.edgeX || 0), y: p.y }, vfirst: !!p.leave, at: p.at || 0, near: Math.abs(p.x - (o.nearX || 0)) });
+    });
+    items.sort(function (a, b) { return a.at - b.at || a.near - b.near || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0); });
+    var drives = [], jumped = [], delay = o.after || 0, count = o.used || 0, groups = [];
+    items.forEach(function (it) { // (cars that shift by the same amount in one go are one step)
+      var gk = it.kind === 'move' ? 'm' + Math.round(it.to.x - it.from.x) + ':' + Math.round(it.to.y - it.from.y) : '';
+      var g = gk ? groups.filter(function (x) { return x.gk === gk; })[0] : null;
+      if (g) g.items.push(it); else groups.push({ gk: gk, items: [it] });
+    });
+    groups.forEach(function (g) {
+      var steps = g.items.map(function (it) { it.path = gridPath(it.from, it.to, it.vfirst); it.dur = gridDriveMs(it.path.len); return it; });
+      var dur = Math.max.apply(null, steps.map(function (s) { return s.dur; }));
+      if (count + steps.length > GRID_DRIVE.MAXN || delay + dur > GRID_DRIVE.MAXMS) { steps.forEach(function (s) { jumped.push(s.key); }); return; }
+      steps.forEach(function (s) { drives.push({ key: s.key, kind: s.kind, from: s.from, to: s.to, vfirst: s.vfirst, delay: delay, dur: s.dur }); });
+      count += steps.length;
+      delay += dur;
+    });
+    return { drives: drives, jumped: jumped };
+  }
   /** The state a car shows: a failed or blocked job is a Misfire, a failed merge of its lane a Backfire (the rest is the row's own state). */
   function gridCarState(d, row) {
     if (row.state === 'owner') {
@@ -3143,7 +3276,35 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var jx = GRID.JOINX - k * GRID.JOINSTEP;
       return { lane: l.name, row: l.row, base: b.name, band: b.band, k: k, yi: gridRowY(l.row, top), yh: b.y, jx: jx, x1: jx + GRID.SPAN, crossings: cross.map(function (x) { return x.band; }), crossY: cross.map(function (x) { return x.y; }) };
     });
+    // job 20643: a base road starts where its lanes merge in and runs to the LEFT only (nothing to its right): its right end is the furthest join of its lanes
+    bases.forEach(function (b) { b.end = links.filter(function (l) { return l.base === b.name; }).reduce(function (a, l) { return Math.max(a, l.jx); }, 0) + 24; });
+    // job 20643: where a lane's way to its branch goes over another lane's road (an outer lane over the lanes nearer the branch): the roads it crosses are added to the other branches' roads it crosses
+    links.forEach(function (l) {
+      links.forEach(function (o) {
+        if (o === l || o.row >= l.row) return;
+        for (var q = 0; q <= 40; q++) {
+          var p = gridLinkAt(l, q / 40);
+          if (p.x >= o.x1 && Math.abs(p.y - o.yi) < GRID.LW / 2 - 6) { l.crossings.push(o.row + 1000); l.crossY.push(o.yi); l.lanesOver = (l.lanesOver || []).concat([o.row]); return; }
+        }
+      });
+    });
     return { bases: bases, links: links, top: top };
+  }
+  /**
+   * Job 20643: the road of one lane where it joins its branch, as a picture: from the lane's level road the curve narrows (the taper: the road is GRID.TAPER narrower at the join than at the start) and arrives on the branch's road.
+   * pts are the middle, left and right the two edges (the left is the side towards the next lane, which joins further left), d the filled shape, double the two thin white lines of the double line along the left edge.
+   */
+  function gridTaper(link) {
+    var left = [], right = [], mid = [], n = 24;
+    for (var q = 0; q <= n; q++) {
+      var t = q / n, p = gridLinkAt(link, t), len = Math.sqrt(p.dx * p.dx + p.dy * p.dy) || 1, nx = -p.dy / len, ny = p.dx / len, hw = GRID.LW / 2 - GRID.TAPER * t / 2;
+      mid.push({ x: Math.round(p.x), y: Math.round(p.y) });
+      left.push({ x: Math.round(p.x + nx * hw), y: Math.round(p.y + ny * hw) });
+      right.push({ x: Math.round(p.x - nx * hw), y: Math.round(p.y - ny * hw) });
+    }
+    function pl(a) { return 'M' + a.map(function (p) { return p.x + ' ' + p.y; }).join(' L'); }
+    var inner = [3, 7].map(function (k) { return pl(mid.map(function (p, i) { var a = left[i], dx = a.x - p.x, dy = a.y - p.y, ln = Math.sqrt(dx * dx + dy * dy) || 1; return { x: Math.round(a.x - dx / ln * k), y: Math.round(a.y - dy / ln * k) }; })); });
+    return { pts: mid, left: left, right: right, d: pl(left) + ' L' + right.slice().reverse().map(function (p) { return p.x + ' ' + p.y; }).join(' L') + ' Z', leftD: pl(left), rightD: pl(right), double: inner, widthStart: GRID.LW, widthEnd: GRID.LW - GRID.TAPER };
   }
   /** One point of a link's curve (`t` from 0 to 1) and the way it is going there. The curve leaves the lane's road level, and arrives at the base road on a slant (about 35 degrees), never straight on. */
   function gridLinkAt(link, t) {
@@ -3174,7 +3335,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     });
     function mark(dist) { var p = gridLinkAt(link, gridLinkTAt(link, dist)); return { x: Math.round(p.x), y: Math.round(p.y), deg: Math.round((Math.atan2(p.dy, p.dx) * 180) / Math.PI - 90) }; }
     // job 20624: the stop line across the lane after the booth, and the traffic light on a short post beside the road at the same place (it replaces the MERGE sign and the give-way triangle)
-    return { d: d, bridges: bridges, join: { x: jx, y: yh }, line: mark(72), stop: { x: GRID.STOPX, y: yi }, light: { x: GRID.STOPX, post: Math.round(yi - GRID.LW / 2), top: Math.round(yi - GRID.LW / 2 - 56) } };
+    return { d: d, levelD: 'M' + width + ' ' + yi + ' L' + x1 + ' ' + yi, taper: gridTaper(link), lanesOver: link.lanesOver || [], bridges: bridges, join: { x: jx, y: yh }, line: mark(72), stop: { x: GRID.STOPX, y: yi }, light: { x: GRID.STOPX, post: Math.round(yi - GRID.LW / 2), top: Math.round(yi - GRID.LW / 2 - 56) } };
   }
   /** A picture node: { tag, attrs, kids }. The page never writes markup from a string: a picture is made node by node (D.svgEl), and its text form (gridMarkup) only says whether it changed, and is what the tests read. */
   function gnode(tag, attrs, kids, text) { var n = { tag: tag, attrs: attrs || {}, kids: kids || [] }; if (text !== undefined) n.text = text; return n; }
@@ -3182,17 +3343,21 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   function gpath(d, w, col, extra) { return gnode('path', Object.assign({ d: d, fill: 'none', stroke: col, 'stroke-width': w }, extra || {})); }
   /** The roads as one picture: every road's dashed white edge first, then all the asphalt on top (so roads that join blend into one), then each bridge. No colour here comes from the data except numbers. */
   function gridSvgTree(g) {
-    var LW = GRID.LW, BW = GRID.BASEW, W = g.width, edges = [], tar = [], bases = [], bridge = [], marks = [], defs = [];
+    var LW = GRID.LW, BW = GRID.BASEW, W = g.width, edges = [], tar = [], tapers = [], taperEdges = [], bases = [], bridge = [], marks = [], defs = [], shoulder = [];
     var paths = [];
     // job 20622: the base roads are wider and a different shade, in bands of their own; the asphalt of the lanes goes first and the base road's on top, so a lane runs into the road that has the right of way
     g.roads.bases.forEach(function (b) {
-      var d = 'M0 ' + b.y + ' L' + W + ' ' + b.y;
+      var d = 'M0 ' + b.y + ' L' + b.end + ' ' + b.y; // (job 20643: the branch's road starts where its lanes merge in and runs left only: grass to its right)
       edges.push(gpath(d, BW + 8, '#ffffff90', { 'stroke-dasharray': '18 14' }));
       bases.push(gpath(d, BW, '#383c48', { 'class': 'gbase' }));
     });
     g.roads.links.forEach(function (l, k) {
       var gl = gridLink(l, W);
-      paths.push({ d: gl.d, ghost: false });
+      paths.push({ d: gl.levelD, ghost: false });
+      // job 20643: the lane's road narrows into the branch's (the taper): a filled shape with its two dashed edges, and a double white line along the edge towards the next lane, which runs beside it before joining
+      tapers.push(gnode('path', { 'class': 'gtaper', 'data-lane': l.lane, d: gl.taper.d, fill: '#2a2d35' }));
+      taperEdges.push(gpath(gl.taper.leftD, 3, '#ffffff90', { 'stroke-dasharray': '18 14' }), gpath(gl.taper.rightD, 3, '#ffffff90', { 'stroke-dasharray': '18 14' }));
+      if (k < g.roads.links.length - 1) taperEdges.push(gnode('g', { 'class': 'gdouble', 'data-lane': l.lane }, gl.taper.double.map(function (dd) { return gpath(dd, 2, '#ffffffe0'); })));
       gl.bridges.forEach(function (br, j) {
         bridge.push(gnode('g', { 'class': 'gbridge' }, [gpath(br.d, LW + 22, '#000', { opacity: '.5' }), gpath(br.d, LW + 10, '#9aa3b2'), gpath(br.d, LW, '#2a2d35')]));
       });
@@ -3217,14 +3382,51 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         gnode('g', { transform: 'translate(' + gl.line.x + ' ' + gl.line.y + ') rotate(' + gl.line.deg + ')' }, [line]),
         stop, light]));
     });
+    // job 20626: the parking bays beside each lane: a strip of tarmac with white bay lines, as many bays as the lane shows (cars park nose to tail in them, facing the way the lane's cars face)
+    var bayNodes = (g.lanes || []).filter(function (l) { return l.bays > 0; }).map(function (l) {
+      var x0 = GRID.QX - 6, w = l.bays * GRID.SLOT, y0 = Math.round(l.y + GRID.BAYTOP), hh = GRID.BAYH, ln = [];
+      for (var q = 0; q <= l.bays; q++) ln.push('M' + (x0 + q * GRID.SLOT) + ' ' + y0 + ' L' + (x0 + q * GRID.SLOT) + ' ' + (y0 + hh));
+      return gnode('g', { 'class': 'gbays', 'data-lane': l.name, 'data-bays': l.bays }, [
+        gnode('rect', { 'class': 'gbaytar', x: x0, y: y0, width: w, height: hh, rx: 4, fill: '#2a2d35' }),
+        gnode('path', { 'class': 'gbayline', d: ln.join(' ') + ' M' + x0 + ' ' + y0 + ' L' + (x0 + w) + ' ' + y0 + ' M' + x0 + ' ' + (y0 + hh) + ' L' + (x0 + w) + ' ' + (y0 + hh), stroke: '#ffffffd0', 'stroke-width': 3, fill: 'none' })]);
+    });
+    // job 20643: the shoulder, the road above everything: a tarmac band with a dashed white line down it; the upper lane is for cars coming and going, the lower one is where the three spare cars stand
+    if (g.shoulder) {
+      var sh = g.shoulder;
+      shoulder.push(gnode('rect', { 'class': 'gshoulder', x: sh.x0, y: sh.y, width: Math.max(0, W - sh.x0), height: sh.h, fill: '#2a2d35' }));
+      shoulder.push(gpath('M' + sh.x0 + ' ' + (sh.y + sh.h / 2) + ' L' + W + ' ' + (sh.y + sh.h / 2), 3, '#ffffffd0', { 'class': 'gshline', 'stroke-dasharray': '24 16' }));
+      shoulder.push(gpath('M' + sh.x0 + ' ' + (sh.y + 1) + ' L' + W + ' ' + (sh.y + 1) + ' M' + sh.x0 + ' ' + (sh.y + sh.h - 1) + ' L' + W + ' ' + (sh.y + sh.h - 1), 3, '#ffffff90', { 'stroke-dasharray': '18 14' }));
+    }
     if (g.extra) paths.push({ d: 'M' + W + ' ' + g.extra.y + ' L' + (GRID.BX - 10) + ' ' + g.extra.y, ghost: true });
     paths.forEach(function (p) { edges.push(gpath(p.d, LW + 8, p.ghost ? '#ffffff22' : '#ffffff90', { 'stroke-dasharray': '18 14' })); });
     paths.forEach(function (p) { tar.push(gpath(p.d, LW, p.ghost ? '#202227' : '#2a2d35')); });
-    return gnode('svg', { width: W, height: g.height, viewBox: '0 0 ' + W + ' ' + g.height, 'aria-hidden': 'true' }, [gnode('defs', {}, defs)].concat(edges, tar, bases, bridge, marks));
+    return gnode('svg', { width: W, height: g.height, viewBox: '0 0 ' + W + ' ' + g.height, 'aria-hidden': 'true' }, [gnode('defs', {}, defs)].concat(edges, tar, shoulder, tapers, taperEdges, bayNodes, bases, bridge, marks));
   }
   function gridSvg(g) { return gridMarkup(gridSvgTree(g)); }
   /** How far along a line cars are drawn for the part of the road in view: only cars near the view are made, the rest are counted. */
   function gridUpto(view) { return view && view.width > 0 ? Math.max(6, Math.ceil(((view.left || 0) + view.width - GRID.QX) / GRID.SLOT) + 6) : 30; }
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  /** Job 20643: a time as the branch sign says it, sentence case and full words: "Last commit Tuesday 1 December, 3:12 pm" (the clock part is the page's own time format). */
+  function lastCommitWords(x, clock) {
+    var dt = new Date(typeof x === 'number' ? x : Date.parse(x));
+    if (isNaN(dt.getTime())) return '';
+    var c = clock ? clock(dt) : (dt.getHours() % 12 || 12) + ':' + (dt.getMinutes() < 10 ? '0' : '') + dt.getMinutes() + (dt.getHours() < 12 ? ' am' : ' pm');
+    return 'Last commit ' + DAYS[dt.getDay()] + ' ' + dt.getDate() + ' ' + MONTHS[dt.getMonth()] + ', ' + String(c).replace(/ (AM|PM)$/, function (z) { return z.toLowerCase(); });
+  }
+  /**
+   * Job 20643: the road sign of one base branch, on its road, in its own band: MAIN BRANCH for the main branch, else the branch's own name in capitals, and under it the time of the branch's last commit (the newest merge into it; none: no line).
+   * x is where it stands on the road (GRID.SIGNX, never past the road's right end).
+   */
+  function gridSign(d, b, mh, lanes) {
+    var main = mainBranchOf(d), newest = 0;
+    (mh || []).forEach(function (e) {
+      var ln = lanes.filter(function (l) { return l.name === String(e.topic || e.lane || '') || l.label === e.laneName; })[0];
+      var base = clean(e.base || e.into || (ln ? ln.base : '') || main);
+      var t = Date.parse(e.at || e.finishedAt || e.time || e.mergedAt || e.when || '');
+      if (base === b.name && t > newest) newest = t;
+    });
+    return { text: b.name === main ? 'MAIN BRANCH' : String(b.name).toUpperCase(), sub: newest ? lastCommitWords(newest, typeof TF === 'object' && TF && TF.time ? function (z) { return TF.time(z); } : null) : '', x: Math.max(20, Math.min(GRID.SIGNX, b.end - 230)), y: b.y - GRID.BASEW / 2 + 8 };
+  }
   /**
    * The Grid from the page's data and its model. Lane 1 is the top road, in the order the lanes have (the numbered model: their own numbers; the named model: the lanes in the queue's order, numbered by it). Each lane has its booth, the car being built,
    * the cars in line with their slots (a car that waits for another stands behind it, with empty spaces between), the cars that have driven off, and the base branch it merges into. `roads` is the base roads and the links with their bridges.
@@ -3272,7 +3474,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var cars = by[t].map(function (r) {
         var st = gridCarState(d, r), shown = shownJob(d, r.num), kind = gridKind(r);
         var words = GRID_STATES[st].words;
-        return { key: 'c' + r.num, num: r.num, shown: shown, title: r.title, state: st, icon: GRID_STATES[st].icon, words: words, bg: GRID_STATES[st].bg, fg: GRID_STATES[st].fg, height: gridCarHeight(shown), gone: !!GRID_GONE[st], why: r.note || '', movable: !!r.movable, row: r, kind: kind, base: kind === 'merge' ? base : '', roof: gridRoof(kind, shown, base), auto: !!(r.car && r.car.auto), hold: st === 'paused', waits: '', blocking: false, pct: typeof r.pct === 'number' ? r.pct : 0, tag: (r.car && r.car.auto) ? 'auto' : (st === 'owner' || st === 'misfire' || st === 'backfire') ? words.toLowerCase() : '', slot: 0, x: 0, y: 0 };
+        return { key: 'c' + r.num, num: r.num, shown: shown, title: r.title, state: st, icon: GRID_STATES[st].icon, words: words, bg: GRID_STATES[st].bg, fg: GRID_STATES[st].fg, height: gridCarHeight(shown), leaving: !!(m && m.leaving && m.leaving[r.num]), gone: !!GRID_GONE[st], why: r.note || '', movable: !!r.movable, row: r, kind: kind, base: kind === 'merge' ? base : '', roof: gridRoof(kind, shown, base), auto: !!(r.car && r.car.auto), hold: st === 'paused', waits: '', blocking: false, pct: typeof r.pct === 'number' ? r.pct : 0, tag: (r.car && r.car.auto) ? 'auto' : (st === 'owner' || st === 'misfire' || st === 'backfire') ? words.toLowerCase() : '', slot: 0, bay: -1, x: 0, y: 0 };
       });
       var live = cars.filter(function (c) { return !c.gone; });
       var gone = cars.filter(function (c) { return c.gone; }).slice(0, 2);
@@ -3283,6 +3485,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         if (bc) { var G = GRID_STATES.building; bc.note = 'the job\u2019s row says ' + bc.words; bc.state = 'building'; bc.icon = G.icon; bc.words = G.words; bc.bg = G.bg; bc.fg = G.fg; bc.hold = false; bc.tag = ''; bc.pct = typeof card.percent === 'number' ? card.percent : bc.pct; cur = bc; }
       }
       var isBuilding = !!cur;
+      if (cur) cur.paint = gridPaintInput(d, cur, card); // job 20629: what the paint needs (the estimate, the start, the last report)
       // job 20603: hazard lights: a car that needs an operator, and the car of a lane that needs an operator (the one being built, else the first in its line)
       var laneNeeds = !!(card && (card.state === 'needs-you' || card.state === 'owner'));
       live.forEach(function (c) { c.hazard = c.state === 'owner'; });
@@ -3295,13 +3498,16 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var booth = { state: isBuilding ? 'building' : closedWhy ? 'closed' : paused ? 'paused' : 'open', pid: card && card.pid ? card.pid : 0, why: closedWhy || (card && !isBuilding && card.state === 'waiting' && card.detail ? card.detail : '') };
       var ownNo = laneNumberOf(t);
       laneNo = nl ? Number(nl.n) : ownNo !== null ? ownNo : k + 1;
-      var line = live.filter(function (c) { return c !== cur; });
+      // job 20626: a parked car stands in a bay beside the lane, in the lane's own order, and blocks nothing: the line is the cars that are not parked
+      // (a car in a closed lane shows as Parked too, but that is the lane's doing: it stays in its line behind the sign)
+      var parked = live.filter(function (c) { return c !== cur && c.state === 'paused' && !paused; });
+      var line = live.filter(function (c) { return c !== cur && !(c.state === 'paused' && !paused); });
       // job 20628: the lane's merge car waits at the give-way line before the booth while another lane's merge holds the one merge token
       var tokenWait = !!(cur && cur.kind === 'merge' && (d && Array.isArray(d.mergeWaiting) ? d.mergeWaiting : []).some(function (w) { return w && typeof w === 'object' && /merge driver/.test(String(w.why || '')) && (String(w.lane) === t || laneKey(String(w.lane)) === t); }));
       // job 20624: the lane's traffic light (status only): flashing amber when the lane needs an operator, amber while its merge car is in the booth, red while built cars wait to reach the base branch, else green
       var waitingBuilt = cars.some(function (c) { return c.state === 'built'; });
       var light = laneNeeds ? { state: 'flash', words: 'Needs operator' } : (cur && cur.kind === 'merge') ? { state: 'amber', words: 'Merging' } : waitingBuilt ? { state: 'red', words: 'Waiting to merge' } : { state: 'green', words: '' };
-      return { name: t, light: light, num: laneNo, row: k + 1, y: gridRowY(k + 1), label: hot ? '⚡ ' + t : laneShownAs(d, t), tagName: hot ? '⚡ ' + t : nl ? (nl.label ? clean(nl.label) : '') : ownNo !== null ? '' : shownLane(d, t), base: base, hotfix: hot, paused: !!paused, closed: !!paused, off: (paused ? GRID.SIGN : 0) + (tokenWait ? GRID.STOPSTEP : 0), tokenWait: tokenWait, past: false, numbered: !!nl, defaults: nl && nl.defaults && typeof nl.defaults === 'object' ? nl.defaults : null, booth: booth, held: '', cars: live, gone: gone, line: line, cur: cur, pct: cur ? cur.pct : 0, rows: live.map(function (c) { return c.row; }), cranker: card ? card.name : '' };
+      return { name: t, light: light, num: laneNo, row: k + 1, y: gridRowY(k + 1), label: hot ? '⚡ ' + t : laneShownAs(d, t), tagName: hot ? '⚡ ' + t : nl ? (nl.label ? clean(nl.label) : '') : ownNo !== null ? '' : shownLane(d, t), base: base, hotfix: hot, paused: !!paused, closed: !!paused, off: (paused ? GRID.SIGN : 0) + (tokenWait ? GRID.STOPSTEP : 0), tokenWait: tokenWait, past: false, numbered: !!nl, defaults: nl && nl.defaults && typeof nl.defaults === 'object' ? nl.defaults : null, upToDate: !(gone.length || (nl && Number(nl.ahead) > 0)), behind: !!(nl && Number(nl.behind) > 0), booth: booth, held: '', cars: live, gone: gone, line: line, parked: parked, bays: 0, cur: cur, pct: cur ? cur.pct : 0, rows: live.map(function (c) { return c.row; }), cranker: card ? card.name : '' };
     });
     lanes.forEach(function (l) {
       if (l.hotfix) return;
@@ -3321,8 +3527,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       });
     });
     var slots = gridSlots(lanes), maxSlot = 0;
+    var maxBays = 0;
     lanes.forEach(function (l) {
       l.line.forEach(function (c) { c.slot = slots[c.num] || 0; c.x = GRID.QX + l.off + c.slot * GRID.SLOT; c.y = l.y; if (c.slot > maxSlot) maxSlot = c.slot; });
+      // job 20626: the bays: at least GRID.BAYMIN, and one empty bay more than the cars parked (so there is always somewhere to drop); parked car k stands in bay k, nearer the booth the earlier it is in the lane's order
+      l.bays = Math.max(GRID.BAYMIN, l.parked.length + 1);
+      if (l.bays > maxBays) maxBays = l.bays;
+      l.parked.forEach(function (c, k) { c.bay = k; c.slot = k; c.x = GRID.QX + k * GRID.SLOT; c.y = l.y + GRID.BAYY; });
       l.maxSlot = l.line.reduce(function (a, c) { return Math.max(a, c.slot); }, -1);
       if (l.cur) { l.cur.x = l.tokenWait ? GRID.BX + GRID.GIVE + 6 : GRID.BX + 152; l.cur.y = l.y; if (l.tokenWait) l.cur.tag = 'waits for the merge driver'; }
       // job 20628: built cars drive to the stop line and wait there, the first nearest it; the merge car drives on last
@@ -3334,14 +3545,24 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (allowed !== null && lanes.length) { var en = Math.max(allowed, lanes.reduce(function (a, l) { return Math.max(a, l.num); }, 0)) + 1; extra = { n: en, row: lanes.length + 1, y: gridRowY(lanes.length + 1, top) }; }
     lanes.forEach(function (l) { l.past = allowed !== null && l.num > allowed; });
     var nrows = lanes.length + (extra ? 1 : 0);
-    var sideY = top + nrows * GRID.ROW + 10;
+    // job 20643: the shoulder, the road above everything: its upper lane (trafficY) is for cars coming and going, its lower lane (parkY) is where exactly three spare cars stand, one full test, one light test and one merge, always.
+    // A spare car is the page's own (it is not a job): the one a person drags out is replaced by a new one (its key has a new serial) that drives in from the right edge of the upper lane.
+    var shy = GRID.SHY, trafficY = Math.round(shy + GRID.SHH / 4), parkY = Math.round(shy + GRID.SHH * 3 / 4), serial = m && m.spares && typeof m.spares === 'object' ? m.spares : {};
+    var mainBase = mainBranchOf(d);
+    var SPARES = [['full', 'full-test', 'A spare full test', 'FULL'], ['light', 'light-test', 'A spare light test', 'LIGHT'], ['merge', 'merge', 'A spare merge car', mainBase]];
+    var spares = SPARES.map(function (sp, i) {
+      var sn = Number(serial[sp[0]]) || 0;
+      return { key: 'sp' + sp[0] + sn, num: 'spare-' + sp[0], shown: sp[2], title: sp[2], state: 'queued', icon: GRID_STATES.queued.icon, words: 'Spare', bg: GRID_STATES.queued.bg, fg: GRID_STATES.queued.fg, height: 64, gone: false, why: '', movable: true, spare: true, spareKind: sp[0], carKind: sp[1], row: null, kind: sp[0], base: sp[0] === 'merge' ? mainBase : '', roof: sp[3], auto: false, hold: false, hazard: false, waits: '', blocking: false, pct: 0, tag: 'spare', bay: -1, slot: i, x: GRID.QX + i * GRID.SLOT, y: parkY, holds: [], lane: '', enter: { x: 0, y: trafficY } };
+    });
     var side = sideRows.map(function (r, i) {
       var st = gridCarState(d, r), shown = shownJob(d, r.num), kind = gridKind(r);
-      return { key: 'c' + r.num, num: r.num, shown: shown, title: r.title, state: st, icon: GRID_STATES[st].icon, words: GRID_STATES[st].words, bg: GRID_STATES[st].bg, fg: GRID_STATES[st].fg, height: gridCarHeight(shown), gone: false, why: r.note || '', movable: !!r.movable, row: r, kind: kind, base: '', roof: gridRoof(kind, shown, ''), auto: !!(r.car && r.car.auto), hold: st === 'paused', hazard: st === 'owner', waits: '', blocking: false, pct: 0, tag: (r.car && r.car.auto) ? 'auto' : 'by hand', slot: i, x: GRID.QX + i * GRID.SLOT, y: sideY + 70 };
-    });
+      return { key: 'c' + r.num, num: r.num, shown: shown, title: r.title, state: st, icon: GRID_STATES[st].icon, words: GRID_STATES[st].words, bg: GRID_STATES[st].bg, fg: GRID_STATES[st].fg, height: gridCarHeight(shown), gone: false, why: r.note || '', movable: !!r.movable, row: r, kind: kind, base: '', roof: gridRoof(kind, shown, ''), auto: !!(r.car && r.car.auto), hold: st === 'paused', hazard: st === 'owner', waits: '', blocking: false, pct: 0, tag: (r.car && r.car.auto) ? 'auto' : 'by hand', bay: -1, slot: i + 3, x: GRID.QX + (i + 3) * GRID.SLOT, y: parkY };
+    }); // (a car some older job left with no lane stands on the shoulder after the spares; it is still a real car and goes into a lane as before)
     side.forEach(function (c) { c.holds = []; c.lane = ''; });
-    var width =Math.max(2400, GRID.QX + GRID.SIGN + (maxSlot + 3) * GRID.SLOT + 200, GRID.QX + (side.length + 2) * GRID.SLOT);
-    var height = sideY + GRID.SIDEH + 30;
+    var width =Math.max(2400, GRID.QX + GRID.SIGN + (maxSlot + 3) * GRID.SLOT + 200, GRID.QX + (maxBays + 3) * GRID.SLOT, GRID.QX + (side.length + 5) * GRID.SLOT);
+    var height = top + nrows * GRID.ROW + 30;
+    var shoulder = { x0: GRID.QX - 70, y: shy, h: GRID.SHH, trafficY: trafficY, parkY: parkY, spares: spares, cars: side };
+    spares.forEach(function (c) { c.enter.x = width + 120; });
     // the cars that have driven through onto each base's road: the newest three, the newest nearest the lanes
     var mh = d && Array.isArray(d.mergeHistory) ? d.mergeHistory.filter(function (e) { return e && typeof e === 'object' && e.number !== undefined; }).sort(function (a, b) { return Number(b.number) - Number(a.number); }) : [];
     var perBase = {}, merged = [];
@@ -3378,9 +3599,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       if (older.ended && !older.loading && roads.bases.length) { endNote = { x: 20 - GRID_MERGE_STEP * (far + 1) - 260, y: roads.bases[0].y - 22 }; far += 3; }
       shift = far * GRID_MERGE_STEP;
     }
+    var ln0 = lanes;
     var runs =mergeLines(d && d.mergeRunners), waits = mergeLines(d && d.mergeWaiting);
     var driver = { free: !runs.length, words: runs.length ? runs[0] : 'free', waiting: waits.length };
-    return { lanes: lanes, side: { y: sideY, cars: side }, roads: roads, merged: merged, holders: holders, endNote: endNote, shift: shift, driver: driver, extra: extra, width: width, height: height, lanesAllowed: allowed, top: top };
+    roads.bases.forEach(function (b) { b.sign = gridSign(d, b, mh, ln0); });
+    return { moreOlder: !older || (!older.ended && older.chunks < GRID_MAXCHUNK), lanes: lanes, roads: roads, merged: merged, holders: holders, endNote: endNote, shift: shift, driver: driver, extra: extra, width: width, height: height, lanesAllowed: allowed, top: top, shoulder: shoulder };
   }
   /** Where a car dropped at height `y` lands among the cars of its lane: the index it would take (0 to cars). `rects` are the cars' boxes in order. */
   function gridDropIndex(rects, y) {
@@ -3398,44 +3621,93 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     return dropPlan(lane.rows, num, index);
   }
   /**
-   * Job 20602: where a pointer is over the Grid (`x`, `y` in the stage's own measures): the sidelines, a lane with the car it would go in front of (the first car of that line, never the one dragged, whose slot is the pointer's slot or later; null: the end of the line),
+   * Job 20602: where a pointer is over the Grid (`x`, `y` in the stage's own measures): the shoulder, a lane with the car it would go in front of (the first car of that line, never the one dragged, whose slot is the pointer's slot or later; null: the end of the line),
    * the closed lane past the plan, or nothing.
    */
   function gridDropAt(gm, x, y, skip) {
-    if (y >= gm.side.y) return { side: true, lane: '', before: null, slot: Math.max(0, Math.floor((x - GRID.QX) / GRID.SLOT)) };
+    if (y >= gm.shoulder.y && y < gm.shoulder.y + gm.shoulder.h) return { shoulder: true, lane: '', before: null, slot: Math.max(0, Math.floor((x - GRID.QX) / GRID.SLOT)) }; // (job 20643: the shoulder is the road above everything)
     var row = y < gm.top ? 0 : Math.floor((y - gm.top) / GRID.ROW) + 1;
     var l = gm.lanes.filter(function (o) { return o.row === row; })[0];
     if (!l) return gm.extra && gm.extra.row === row ? { none: true, extra: true, n: gm.extra.n } : { none: true };
+    // job 20626: low in the lane's row the pointer is over the parking bays: the car it would go in front of is the first other parked car whose bay is at or after the pointer's
+    if (y - gm.top - (row - 1) * GRID.ROW >= GRID.LANEH - 2) { // (job 20643: a lane's row is its road, then its strip of bays)
+      var bslot = Math.max(0, Math.min(l.bays - 1, Math.floor((x - GRID.QX) / GRID.SLOT)));
+      var bnext = l.parked.filter(function (c) { return c.num !== String(skip) && c.bay >= bslot; })[0];
+      return { lane: l.name, row: l.row, bay: true, slot: bslot, before: bnext ? bnext.num : null };
+    }
     var slot = Math.max(0, Math.floor((x - GRID.QX - l.off) / GRID.SLOT));
     var next = l.line.filter(function (c) { return c.num !== String(skip) && c.slot >= slot; })[0];
     return { lane: l.name, row: l.row, slot: slot, before: next ? next.num : null };
   }
+  var GRID_WORDS = { jobOnShoulder: 'A job stays in a lane: only a test or merge car can go to the shoulder.', nextToMerge: 'A merge car cannot go next to another merge car.', upToDate: 'Nothing to merge: this lane is up to date.', spareInBay: 'A spare car goes in the line, not in a parking bay.' };
+  /**
+   * Job 20643: the drops that are refused, from the lane's own line (plain code; `at` is where gridDropAt said, `car` the car dragged, a spare car or a car already in a lane). Returns the plain words, or '' when the drop is fine.
+   * A merge car does not go directly behind another merge car (nor directly in front of one); a merge car does not go at the front of a line when the lane is up to date with its base (nothing to merge), unless the lane has no merge car yet and is behind its base.
+   * A test car (light or full) goes anywhere, at any time, even after a merge. A car dropped on the bays is not judged here.
+   */
+  function gridRefuse(l, car, at) {
+    if (at.bay) return car.spare ? GRID_WORDS.spareInBay : '';
+    if (car.kind !== 'merge') return '';
+    var line = l.line.filter(function (c) { return c.num !== car.num; });
+    var idx = at.before ? line.map(function (c) { return c.num; }).indexOf(String(at.before)) : line.length;
+    if (idx < 0) idx = line.length;
+    var prev = idx > 0 ? line[idx - 1] : (l.cur && l.cur.num !== car.num ? l.cur : null), next = line[idx] || null;
+    if ((prev && prev.kind === 'merge') || (next && next.kind === 'merge')) return GRID_WORDS.nextToMerge;
+    if (idx === 0) {
+      var hasMerge = l.cars.some(function (c) { return c.kind === 'merge' && c.num !== car.num; });
+      if (l.upToDate && !(!hasMerge && l.behind)) return GRID_WORDS.upToDate;
+    }
+    return '';
+  }
   /**
    * The command a drop (or the Move buttons of the card) makes: the same commands the job list sends. Within a lane it is the list's own move (dropPlan over the lane's rows: the pinned rows, urgent jobs and what a job waits for are the list's rules);
-   * to another lane (or from the sidelines into a lane) it is change-lane, in front of a car when dropped before one; to the sidelines it is change-lane to "sideline" (a test, merge or script car only).
+   * to another lane (or from the sidelines into a lane) it is change-lane, in front of a car when dropped before one; to the shoulder it is a cancel of a test or merge car (a spare car dropped in a lane is add-car).
    * Returns { none: true, toast? } or { cmd, kind: 'move' | 'lane', plan?, toLane?, before? }.
    */
   function gridDropCommand(gm, car, at) {
     var n = Number(car.num);
     if (!at || at.none) return at && at.extra ? { none: true, toast: 'Lane ' + at.n + ' is past the lanes this plan allows.' } : { none: true };
     if (car.state === 'building') return { none: true, toast: 'A car that is building cannot be moved: End task is for that.' };
-    if (at.side) {
-      if (!car.lane) return { none: true };
-      if (car.kind === 'job') return { none: true, toast: 'A job stays in a lane: only a test, merge or script car can wait on the sidelines.' };
-      return { cmd: { type: 'change-lane', id: n, lane: 'sideline' }, kind: 'lane', toLane: '0' };
+    if (at.shoulder) {
+      // job 20643: a test or merge car dragged up from a lane to the shoulder is taken out of its lane (the spare it stands for is already there: it drives off to the left along the shoulder's upper road); a job stays in its lane
+      if (car.spare || !car.lane) return { none: true };
+      if (car.kind === 'job') return { none: true, toast: GRID_WORDS.jobOnShoulder };
+      return { cmd: { type: 'cancel', id: n, why: 'taken off its lane from the status page' }, kind: 'leave', num: car.num };
     }
     var l = gm.lanes.filter(function (o) { return o.name === at.lane; })[0];
     if (!l) return { none: true };
     if (l.hotfix) return { none: true, toast: 'A car does not go in a hot-fix lane.' };
+    var refused = gridRefuse(l, car, at);
+    if (refused) return { none: true, toast: refused };
+    if (car.spare) return { cmd: { type: 'add-car', kind: car.carKind, lane: l.name, before: at.before ? Number(at.before) : undefined }, kind: 'add', spare: car.spareKind, toLane: l.name }; // (a new car is made at the place; a new spare drives in)
+    // job 20626: the parking bays. A drop on a lane's bays parks a car that is not parked; a drop on its line unparks a car that is parked. Each is its own command, sent before the move (park, then move; unpark, then move), the same commands the job list sends.
+    var isParked = car.bay >= 0, toBay = !!at.bay, park = toBay && !isParked, unpark = !toBay && isParked;
+    if (park && car.holds && car.holds.length) return { none: true, toast: 'A job that another job waits for cannot be parked.' };
+    var steps = [];
     if (car.lane === l.name) {
-      var idx = l.rows.length;
+      var idx = -1;
       if (at.before) l.rows.forEach(function (r, k) { if (r.num === String(at.before)) idx = k; });
-      var plan = dropPlan(l.rows, car.num, idx);
-      return plan.none ? plan : { cmd: moveCommand(n, plan), kind: 'move', plan: plan };
+      if (idx < 0) {
+        if (toBay) { // (after the last other parked car; with none parked there is nothing to move past)
+          var others = l.parked.filter(function (c) { return c !== car; });
+          if (others.length) l.rows.forEach(function (r, k) { if (r.num === others[others.length - 1].num) idx = k + 1; });
+        } else idx = l.rows.length;
+      }
+      var plan = idx < 0 ? { none: true } : dropPlan(l.rows, car.num, idx);
+      if (!park && !unpark) return plan.none ? plan : { cmd: moveCommand(n, plan), kind: 'move', plan: plan };
+      if (park) steps.push({ cmd: { type: 'pause', id: n, why: 'parked from the status page' }, kind: 'park' });
+      if (unpark) steps.push({ cmd: { type: 'unpause', id: n }, kind: 'unpark' });
+      if (!plan.none) steps.push({ cmd: moveCommand(n, plan), kind: 'move', plan: plan });
+      return { cmd: steps[0].cmd, kind: steps[0].kind, steps: steps, plan: plan.none ? undefined : plan, toast: plan.toast || '' };
     }
     var cmd = { type: 'change-lane', id: n, lane: l.name };
     if (at.before) cmd.before = Number(at.before);
-    return { cmd: cmd, kind: 'lane', toLane: l.name, before: at.before ? Number(at.before) : undefined };
+    var one = { cmd: cmd, kind: 'lane', toLane: l.name, before: at.before ? Number(at.before) : undefined };
+    if (!park && !unpark) return one;
+    steps.push(one);
+    if (park) steps.push({ cmd: { type: 'pause', id: n, why: 'parked from the status page' }, kind: 'park' });
+    if (unpark) steps.push({ cmd: { type: 'unpause', id: n }, kind: 'unpark' });
+    return Object.assign({}, one, { steps: steps });
   }
   /** One step earlier (dir -1) or later (dir 1) in the car's lane: the Move buttons of the card (the keyboard's way to move a car). */
   function gridStepCommand(gm, car, dir) {
@@ -3459,31 +3731,143 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     /** The line under the lane's name in its booth. */
     function boothLine(l) {
       if (l.held) return l.held;
-      if (l.booth.state === 'building') return 'Building ' + l.pct + '%';
+      if (l.booth.state === 'building') return ''; // job 20629: no percent anywhere: the car in the booth is the whole picture
       if (l.booth.state === 'closed') return 'Closed: ' + l.booth.why;
       if (l.closed) return 'Lane closed';
       if (l.booth.why) return l.booth.why;
       return l.line.length ? 'Open' : 'Open, nothing in line';
     }
     function put(e, x, y, w, hh) { e.style.left = x + 'px'; e.style.top = y + 'px'; if (w) e.style.width = w + 'px'; if (hh) e.style.height = hh + 'px'; }
+    // ---- job 20627: the drives. `places` is where each car stood in the last drawing seen by a person; `anim` holds the drives going or waiting their turn ----
+    var places = null, anim = {}, ghosts = {}, lastCars = {}, elOf = {}, running = false, paints = {}, calmTimer = null;
+    function nowMs() { return Date.now(); }
+    function posOf(a, now) { return a.t0 > now ? a.from : gridAt(a.path, gridEase((now - a.t0) / a.dur)); }
+    function clearEl(key) { var e = elOf[key]; if (e && e._key === key) { if (e.style) { e.style.translate = ''; e.style.opacity = ''; } } }
+    function stopCar(key) { if (anim[key]) { delete anim[key]; clearEl(key); } if (ghosts[key]) { delete ghosts[key]; } }
+    function stopAll() { Object.keys(anim).forEach(function (k) { clearEl(k); }); anim = {}; ghosts = {}; }
+    // ---- job 20629: the paint. `paints` holds a paint state for every car that is in a booth (or has just left one and is finishing its paint); ONE loop moves the drives and the paint ----
+    function setPaint(e, v) { var t = (Math.round(v * 10000) / 100) + '%'; if (e.style.setProperty) e.style.setProperty('--p', t); else e.style['--p'] = t; }
+    /** Called for each car as it is drawn: a car that is building gets (or keeps) a paint state; one that has just been built is given the rest of its paint (done); any other car loses it. */
+    function paintTrack(c) {
+      var now = nowMs(), p = paints[c.key];
+      if (c.state === 'building' && c.paint) {
+        if (!p) p = paints[c.key] = { st: gridPaintNew(c.paint, now), inp: c.paint };
+        else { c.paint.done = false; p.inp = c.paint; }
+      } else if (p && !p.inp.done) {
+        if (c.gone) p.inp = { estimateMin: p.inp.estimateMin, startedMs: p.inp.startedMs, mark: 0, done: true };
+        else { delete paints[c.key]; p = null; }
+      }
+      return p || null;
+    }
+    /** Steps every paint to `now`; true while any car still has paint to put on. A finished one is dropped (the car is then the one finished colour). */
+    function paintFrame(now) {
+      var any = false;
+      Object.keys(paints).forEach(function (k) {
+        var p = paints[k], e = elOf[k];
+        if (!e || e._key !== k || !e.style) { delete paints[k]; return; }
+        if (calm && p.inp.done && !p.st.doneAt) { p.st.from = p.st.level; p.st.doneAt = now - GRID_PAINT.FILL; } // (reduced motion: the rest of the paint is put on at once)
+        var lv = gridPaintStep(p.st, p.inp, now);
+        setPaint(e, lv);
+        if (p.inp.done && lv >= 1) { delete paints[k]; if (typeof e.className === 'string') e.className = e.className.replace(/ painting\b/, ''); return; }
+        any = true;
+      });
+      return any;
+    }
+    /** Keeps the paint going: every animation frame (the one loop), or every few seconds under reduced motion. */
+    function paintKick() {
+      if (!Object.keys(paints).length) { if (calmTimer && typeof clearTimeout === 'function') clearTimeout(calmTimer); calmTimer = null; return; }
+      if (!calm) { loop(); return; }
+      if (!calmTimer && typeof setTimeout === 'function') calmTimer = setTimeout(function () { calmTimer = null; paintFrame(nowMs()); paintKick(); }, 4000);
+    }
+    /** Moves every car that is driving to where its drive has it now; a finished drive is dropped (a car that left is dropped from the stage by one more drawing). */
+    function frame(now) {
+      var left = false;
+      Object.keys(anim).forEach(function (k) {
+        var a = anim[k], e = elOf[k];
+        if (now >= a.t0 + a.dur) {
+          delete anim[k];
+          if (a.kind === 'exit') { delete ghosts[k]; if (e && e._key === k) { var par = e.parentNode || e.parent; if (par && par.removeChild) par.removeChild(e); } delete elOf[k]; } // (a car that has left the road is taken off the stage)
+          else clearEl(k);
+          return;
+        }
+        left = true;
+        if (!e || e._key !== k || !e.style) return;
+        var t = Math.max(0, Math.min(1, (now - a.t0) / a.dur)), p = posOf(a, now);
+        e.style.translate = (p.x - a.to.x) + 'px ' + (p.y - a.to.y) + 'px';
+        e.style.opacity = a.kind === 'enter' ? String(Math.min(1, t * 4)) : a.kind === 'exit' ? String(Math.min(1, (1 - t) * 4)) : '';
+      });
+      if (paintFrame(now)) left = true;
+      return left;
+    }
+    function loop() {
+      if (running || typeof requestAnimationFrame !== 'function') return;
+      running = true;
+      var step = function () { if (!frame(nowMs())) { running = false; return; } requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+    /** Every car of the model as a place: { key: { x, y, at, ghost, gone, enter } }. */
+    function placesOf(gm) {
+      var out = {}, cars = {};
+      function add(c, l) { out[c.key] = { x: c.x, y: c.y, at: Date.parse(c.row && (c.row.finishedAt || c.row.startedAt) || '') || 0, ghost: true, gone: !!c.gone, leave: !!c.leaving }; cars[c.key] = { c: c, l: l }; }
+      gm.lanes.forEach(function (l) {
+        if (l.cur) add(l.cur, l);
+        l.gone.forEach(function (c) { add(c, l); });
+        l.line.forEach(function (c) { add(c, l); });
+        l.parked.forEach(function (c) { add(c, l); });
+      });
+      gm.shoulder.cars.forEach(function (c) { add(c, null); });
+      gm.shoulder.spares.forEach(function (c) { out[c.key] = { x: c.x, y: c.y, at: 0, ghost: false, gone: false, enter: c.enter }; cars[c.key] = { c: c, l: null }; }); // (job 20643: a spare car that is replaced is just gone; the new one comes in from the right edge of the shoulder's upper road)
+      gm.merged.forEach(function (c) {
+        if (c.older) return;
+        var ln = gm.lanes.filter(function (l) { return l.num === c.lane; })[0];
+        out[c.key] = { x: c.x, y: c.y, at: 0, ghost: false, enter: ln ? { x: GRID.STOPX, y: ln.y } : null };
+      });
+      return { places: out, cars: cars };
+    }
+    /** Called by `draw` before the stage is synced: plans the drives for what changed since the last drawing a person saw. */
+    function plan(gm, hidden) {
+      var cur = placesOf(gm);
+      if (calm || hidden) { stopAll(); if (!hidden) places = cur.places; lastCars = cur.cars; return; } // (reduced motion: the cars just stand in their places; a hidden tab keeps the older drawing to compare with)
+      var now = nowMs();
+      if (places === null) { places = cur.places; lastCars = cur.cars; return; } // (the first drawing of a page that has just loaded plays nothing)
+      var prev = {};
+      Object.keys(places).forEach(function (k) { prev[k] = places[k]; });
+      var after = 0, used = 0;
+      Object.keys(anim).forEach(function (k) {
+        var a = anim[k];
+        if (prev[k]) { var q = cur.places[k]; if (!q || Math.abs(q.x - a.to.x) > 1 || Math.abs(q.y - a.to.y) > 1) prev[k] = { x: posOf(a, now).x, y: posOf(a, now).y, at: prev[k].at, ghost: prev[k].ghost, gone: prev[k].gone }; }
+        if (a.t0 + a.dur > now) { after = Math.max(after, a.t0 + a.dur - now); used++; }
+      });
+      Object.keys(anim).forEach(function (k) { var q = cur.places[k]; if (q && prev[k] && Math.abs(q.x - anim[k].to.x) <= 1 && Math.abs(q.y - anim[k].to.y) <= 1) { prev[k] = q; } else if (anim[k].kind === 'exit' && !q) { delete prev[k]; } }); // (a drive still going to the right place is left alone: never replayed)
+      var res = gridDrivePlan(prev, cur.places, { edgeX: gm.width + 120, leftX: -140, leaveY: gm.shoulder.trafficY, nearX: GRID.BX, after: after, used: used });
+      res.drives.forEach(function (d) {
+        if (d.kind === 'exit' && lastCars[d.key]) ghosts[d.key] = lastCars[d.key];
+        anim[d.key] = { kind: d.kind, from: d.from, to: d.to, path: gridPath(d.from, d.to, d.vfirst), t0: now + d.delay, dur: d.dur };
+      });
+      res.jumped.forEach(function (k) { delete anim[k]; clearEl(k); });
+      places = cur.places;
+      lastCars = cur.cars;
+      if (Object.keys(anim).length) loop();
+    }
     function carSpec(c, l, hooks) {
       return { key: c.key, make: function () {
         var e = h('div', 'gcar');
         e.setAttribute('role', 'button');
         e.setAttribute('tabindex', '0');
-        e.append(sp('glights'), sp('glamp a'), sp('glamp b'), sp('gcone'), sp('groof'), sp('gtag'), sp('gamb tl'), sp('gamb tr'), sp('gamb bl'), sp('gamb br'), sp('gbar'), sp('gstripe'), sp('gbeacon'), sp('gpanel'), sp('gwheels'), sp('gmirrors'), sp('gtail'));
+        e.append(sp('glights'), sp('glamp a'), sp('glamp b'), sp('gcone'), sp('groof'), sp('gtag'), sp('gglow tl'), sp('gglow tr'), sp('gglow bl'), sp('gglow br'), sp('gbar'), sp('gstripe'), sp('gbeacon'), sp('gpanel'), sp('gwheels'), sp('gmirrors'), sp('gtail'));
         e.addEventListener('click', function () { if (e._car && hooks.open) hooks.open(e._car, e._lane); });
-        e.addEventListener('pointerdown', function (ev) { if (e._car && e._car.movable && hooks.down) hooks.down(e._car, e._lane, ev); });
+        e.addEventListener('pointerdown', function (ev) { if (e._car && e._car.movable && hooks.down) { stopCar(e._key); hooks.down(e._car, e._lane, ev); } }); // (job 20627: a car that is picked up stops driving and is under the pointer)
         e.addEventListener('keydown', function (ev) {
           if (!ev || !e._car) return;
           if (ev.key === 'Enter' || ev.key === ' ') { if (ev.preventDefault) ev.preventDefault(); if (hooks.open) hooks.open(e._car, e._lane); }
         });
         return e;
       }, update: function (e) {
-        e._car = c; e._lane = l;
-        D.setCls(e, 'gcar ' + (c.gone ? 'done' : c.kind) + (c.hold ? ' hold' : '') + (c.hazard ? ' hazard' : '') + (c.state === 'building' ? ' building' : '') + (c.blocking ? ' blocking' : '') + (c.waits ? ' blocked' : '') + (c.movable ? ' mv' : '') + (c.row && c.row.moving ? ' moving' : '') + ' st-' + c.state);
+        e._car = c; e._lane = l; e._key = c.key; elOf[c.key] = e;
+        var pe = paintTrack(c);
+        D.setCls(e, 'gcar ' + (c.gone ? 'done' : c.kind) + (c.spare ? ' spare' : '') + (c.hold ? ' hold' : '') + (c.bay >= 0 ? ' parked' : '') + (c.hazard ? ' hazard' : '') + (c.state === 'building' ? ' building' : '') + (pe ? ' painting' : '') + (c.blocking ? ' blocking' : '') + (c.waits ? ' blocked' : '') + (c.movable ? ' mv' : '') + (c.row && c.row.moving ? ' moving' : '') + ' st-' + c.state);
         put(e, c.x, c.y - (c.gone ? 19 : 23));
-        if (e.style.setProperty) e.style.setProperty('--p', c.pct + '%'); else e.style['--p'] = c.pct + '%';
+        if (pe) { setPaint(e, pe.st.level); paintKick(); } // (job 20629: the paint level; no percent text anywhere)
         e.setAttribute('aria-label', (c.kind === 'job' ? 'Job ' + c.shown : c.roof) + ', ' + c.words + (c.title ? ', ' + c.title : ''));
         e.setAttribute('title', c.shown + ' · ' + c.words);
         D.setText(e.children[4], c.roof);
@@ -3521,6 +3905,26 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         e.setAttribute('title', 'Lane ' + l.num + ' · merges into ' + l.base);
       } };
     }
+    /** The words under a base's name on its sign: how many merges stand on that road, or "older merges" while more can be loaded by scrolling left. */
+    function fingerSub(b, g) {
+      var n = g.merged.filter(function (c) { return c.base === b.name && !c.older; }).length;
+      return g.moreOlder ? 'older merges' : n + (n === 1 ? ' merge' : ' merges');
+    }
+    function fingerSpec(b, g, hooks) {
+      var shown = b.name === 'main' ? 'main branch' : b.name;
+      return { key: 'fp' + b.name, make: function () {
+        var e = h('button', 'gfinger');
+        e.type = 'button';
+        e.append(h('span', 'gfn'), h('span', 'gfs'));
+        e.addEventListener('click', function () { if (hooks.toRoads) hooks.toRoads(e._base); });
+        return e;
+      }, update: function (e) {
+        e._base = b.name;
+        e.setAttribute('aria-label', 'Go to the ' + shown + '\u2019s road');
+        D.setText(e.children[0], shown.toUpperCase());
+        D.setText(e.children[1], fingerSub(b, g));
+      } };
+    }
     function driverSpec(g) {
       var row = g.lanes.length > 1 ? 2 : 1;
       return { key: 'gate', make: function () { var e = h('div', 'ggate'); e.append(h('b', '', 'Merge driver'), h('span', '', 'one merge at a time'), h('span', 'gfree')); return e; }, update: function (e) {
@@ -3546,7 +3950,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     /** The open card of one car: number and title (links to the job's page), size and estimate, the cranker and its PID, why it is held, and the buttons the job list has. */
     function carWords(c) { return c.kind === 'job' ? 'A job' : c.kind === 'light' ? 'A light test' : c.kind === 'full' ? 'A full test' : c.kind === 'merge' ? 'A merge into ' + c.base : 'A script'; }
     function cardEl(c, l, hooks, gm) {
-      function shownOf(n) { var f = null; if (gm) gm.lanes.concat([{ cars: gm.side.cars, gone: [] }]).forEach(function (o) { o.cars.concat(o.gone).forEach(function (x) { if (x.num === n) f = x; }); }); return f ? f.shown : n; }
+      function shownOf(n) { var f = null; if (gm) gm.lanes.concat([{ cars: gm.shoulder.cars, gone: [] }]).forEach(function (o) { o.cars.concat(o.gone).forEach(function (x) { if (x.num === n) f = x; }); }); return f ? f.shown : n; }
       var e = h('div', 'gcard' + (calm ? ' calm' : ''));
       e.setAttribute('role', 'dialog');
       e.setAttribute('aria-label', 'Job ' + c.shown);
@@ -3560,7 +3964,8 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var r = c.row || {};
       e.append(h('div', 'gcline gcstate', c.icon + ' ' + c.words));
       e.append(h('div', 'gcline', 'What: ' + carWords(c)));
-      e.append(h('div', 'gcline', 'Lane: ' + (l ? 'Lane ' + l.num + (l.tagName ? ' · ' + l.tagName : '') : 'The sidelines (no lane)')));
+      e.append(h('div', 'gcline', 'Lane: ' + (l ? 'Lane ' + l.num + (l.tagName ? ' · ' + l.tagName : '') : 'The shoulder (no lane)')));
+      if (c.bay >= 0) e.append(h('div', 'gcline', 'Parked in bay ' + (c.bay + 1)));
       if (c.waits) e.append(h('div', 'gcline', 'Waits for: ' + shownOf(c.waits)));
       if (c.holds && c.holds.length) e.append(h('div', 'gcline', 'Holds up: ' + c.holds.map(shownOf).join(', ')));
       e.append(h('div', 'gcline', 'Placed by: ' + (c.auto ? 'the lane (auto)' : 'a person')));
@@ -3572,7 +3977,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var bar = h('div', 'gcbtns');
       function btn(word, fn, disabled, busyWords) { var b = h('button', 'wbtn', busyWords ? '' : word); b.type = 'button'; if (busyWords) { b.className = 'wbtn sending'; var bz = h('span', 'busy', '◔'); bz.setAttribute('aria-hidden', 'true'); b.append(bz, h('span', '', busyWords)); b.setAttribute('aria-label', busyWords.replace(/…$/, '') + ' job ' + c.shown); } if (disabled) b.disabled = true; b.addEventListener('click', function () { if (fn) fn(); }); bar.append(b); }
       btn('Open job page', function () { if (hooks.openJob) hooks.openJob(c.num); });
-      if (r.pause && hooks.pause) btn(hooks.pauseWord(r) + ' job ' + c.shown, function () { hooks.pause(r); }, !!r.busy || r.pause === 'merging', r.busy || '');
+      if (r.pause && hooks.pause && !(c.state === 'building' && r.pause === 'hold-building')) btn(hooks.pauseWord(r) + ' job ' + c.shown, function () { hooks.pause(r); }, !!r.busy || r.pause === 'merging', r.busy || '');
       if (hooks.watch) btn((r.watched ? 'Unwatch job ' : 'Watch job ') + c.shown, function () { hooks.watch(r); });
       var dragable = c.movable && c.state !== 'building' && !c.gone;
       if (dragable && l && hooks.step) { btn('Move earlier', function () { hooks.step(c, -1); }); btn('Move later', function () { hooks.step(c, 1); }); }
@@ -3585,7 +3990,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
           var mv = h('div', 'gcmove'), sel = h('select');
           sel.setAttribute('aria-label', 'Move ' + c.shown + ' to');
           opts.forEach(function (o) { var op = h('option', '', 'Lane ' + o.num + (o.tagName ? ' · ' + o.tagName : '')); op.value = o.name; sel.append(op); });
-          if (sideOk) { var os = h('option', '', 'The sidelines'); os.value = '~side'; sel.append(os); }
+          if (sideOk) { var os = h('option', '', 'The shoulder'); os.value = '~side'; sel.append(os); }
           var go = h('button', 'wbtn', 'Move'); go.type = 'button';
           go.addEventListener('click', function () { hooks.moveTo(c, sel.value === '~side' ? '' : sel.value); });
           mv.append(h('span', '', 'Move to'), sel, go);
@@ -3650,16 +4055,13 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     }
     /** `road` is the box that scrolls and `host` is the place the card opens. Returns the car whose card is open, or null. `view` ({ left, width }) says which part of the road is in view. */
     function draw(road, host, gm, hooks, openNum, view, openLaneName) {
+      plan(gm, typeof document === 'object' && document && document.hidden === true);
       if (!road.children[1]) {
-        var hb = h('div', 'ghintbox'), pill = h('button', 'ghint');
-        pill.type = 'button';
-        pill.addEventListener('click', function () { if (hooks.toRoads) hooks.toRoads(); });
-        hb.append(pill);
-        road.append(hb, h('div', 'gstage'));
+        road.append(h('div', 'ghintbox'), h('div', 'gstage'));
       }
       var stage = road.children[1];
-      var bases = gm.roads.bases.map(function (b) { return b.name; });
-      D.setText(road.children[0].children[0], '◀ ' + (bases.length ? bases.join(' and ') + ' roads' : 'roads'));
+      // job 20626: one yellow fingerpost for each base branch, pointing left, the nearest road's on top; it scrolls the Grid to that road
+      D.sync(road.children[0], gm.roads.bases.map(function (b) { return fingerSpec(b, gm, hooks); }));
       stage.style.width = gm.width + 'px';
       stage.style.height = gm.height + 'px';
       var upto = gridUpto(view);
@@ -3684,6 +4086,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         l.line.forEach(function (c) { used[c.slot] = true; });
         for (var s = 0; s <= Math.min(l.maxSlot, upto); s++) if (!used[s]) specs.push(boxSpec('gp' + l.name + '_' + s, 'ggap', GRID.QX + l.off + s * GRID.SLOT, l.y - 23));
         shown.forEach(function (c) { specs.push(carSpec(c, l, hooks)); });
+        l.parked.forEach(function (c) { if (c.bay <= upto) specs.push(carSpec(c, l, hooks)); }); // (job 20626: the parked cars stand in their bays)
         var more = l.line.length - shown.length;
         if (more > 0) specs.push(boxSpec('mo' + l.name, 'gmore', GRID.QX + l.off + (upto + 1) * GRID.SLOT, l.y - 14, 0, 0, '+' + more + ' more'));
       });
@@ -3693,15 +4096,27 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         specs.push(boxSpec('barx', 'gbarrier', GRID.BX - 28, ex.y - 35));
         specs.push({ key: 'signx', make: function () { var e = h('div', 'gsign'); e.append(h('div', ''), h('span', '', 'LANE CLOSED')); return e; }, update: function (e) { D.setCls(e, 'gsign'); put(e, GRID.QX + 20, ex.y - 46); } });
       }
-      specs.push(boxSpec('side', 'gside', 0, gm.side.y, gm.width, GRID.SIDEH));
-      specs.push(boxSpec('sidel', 'growlabel', GRID.BX, gm.side.y + 6, 0, 0, 'Sidelines'));
-      gm.side.cars.forEach(function (c) { specs.push(carSpec(c, null, hooks)); });
+      // job 20643: the shoulder (its road is in the picture): its label, its three spare cars and any car an older job left with no lane
+      specs.push(boxSpec('sidel', 'growlabel', gm.shoulder.x0 + 10, gm.shoulder.y + 6, 0, 0, 'The shoulder'));
+      gm.shoulder.spares.forEach(function (c) { specs.push(carSpec(c, null, hooks)); });
+      gm.shoulder.cars.forEach(function (c) { specs.push(carSpec(c, null, hooks)); });
+      // job 20643: each branch's road sign stands on its road, in its own band
+      gm.roads.bases.forEach(function (b) {
+        specs.push({ key: 'bs' + b.name, make: function () { var e = h('div', 'gbsign'); e.append(h('div', 'gbn'), h('div', 'gbl')); return e; }, update: function (e) {
+          put(e, b.sign.x, b.sign.y);
+          D.setText(e.children[0], b.sign.text);
+          D.setText(e.children[1], b.sign.sub);
+          e.setAttribute('aria-label', 'The ' + b.sign.text.toLowerCase() + (b.sign.sub ? ': ' + b.sign.sub.toLowerCase() : ''));
+        } });
+      });
+      Object.keys(ghosts).forEach(function (k) { if (!places || !places[k]) specs.push(carSpec(ghosts[k].c, ghosts[k].l, hooks)); }); // (job 20627: a car that is leaving stays on the stage until its drive ends)
       specs.push(linkSpec(gm, upto));
       specs.push(boxSpec('gdrop', 'gdrop', 0, 0)); // (the mark where a dragged car would land: the page moves it while a car is dragged)
       D.sync(stage, specs);
+      frame(nowMs()); // (a car that has just been given a drive is put back where it starts at once, before the first frame)
       var found = null, foundLane = null;
       gm.lanes.forEach(function (l) { l.cars.concat(l.gone).forEach(function (c) { if (c.num === openNum) { found = c; foundLane = l; } }); });
-      gm.side.cars.forEach(function (c) { if (c.num === openNum) { found = c; foundLane = null; } });
+      gm.shoulder.cars.forEach(function (c) { if (c.num === openNum) { found = c; foundLane = null; } });
       var laneOpen = openLaneName ? gm.lanes.filter(function (o) { return o.name === openLaneName; })[0] : null;
       if (laneOpen) {
         var lsig = 'L|' + JSON.stringify([laneOpen.name, laneOpen.closed, laneOpen.past, laneOpen.tagName, laneOpen.base, laneOpen.defaults, laneOpen.numbered, boothWords(laneOpen), ['open', 'close', 'label', 'base', 'defaults'].map(function (k) { return hooks.busy ? hooks.busy('L' + laneOpen.name + ':' + k) : ''; })]);
@@ -3718,11 +4133,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       host.append(el);
       return found;
     }
-    return { draw: draw, cardEl: cardEl, laneEl: laneEl, boothWords: boothWords, boothLine: boothLine };
+    return { stop: function () { stopAll(); places = null; paints = {}; if (calmTimer && typeof clearTimeout === 'function') clearTimeout(calmTimer); calmTimer = null; }, frame: frame, anim: function () { return anim; }, draw: draw, cardEl: cardEl, laneEl: laneEl, boothWords: boothWords, boothLine: boothLine };
   }
 
   if (typeof __crankExports === 'object' && __crankExports) {
-    __crankExports.GRID_STATES = GRID_STATES; __crankExports.gridModel = gridModel; __crankExports.gridDropIndex = gridDropIndex; __crankExports.gridLaneAt = gridLaneAt; __crankExports.gridPlan = gridPlan; __crankExports.gridContrast = gridContrast; __crankExports.gridCarHeight = gridCarHeight; __crankExports.makeGrid = makeGrid; __crankExports.makeOlder = makeOlder; __crankExports.GRID = GRID; __crankExports.gridKind = gridKind; __crankExports.gridRoads = gridRoads; __crankExports.gridLink = gridLink; __crankExports.gridLinkAt = gridLinkAt; __crankExports.gridSvg = gridSvg; __crankExports.gridSvgTree = gridSvgTree; __crankExports.gridMarkup = gridMarkup; __crankExports.gridUpto = gridUpto; __crankExports.gridSlots = gridSlots; __crankExports.gridDropAt = gridDropAt; __crankExports.gridDropCommand = gridDropCommand; __crankExports.gridStepCommand = gridStepCommand;
+    __crankExports.GRID_FINISHED = GRID_FINISHED; __crankExports.GRID_PRIMER = GRID_PRIMER; __crankExports.GRID_PAINT = GRID_PAINT; __crankExports.gridPaintCurve = gridPaintCurve; __crankExports.gridPaintPace = gridPaintPace; __crankExports.gridPaintNew = gridPaintNew; __crankExports.gridPaintStep = gridPaintStep; __crankExports.gridPaintInput = gridPaintInput; __crankExports.GRID_STATES = GRID_STATES; __crankExports.gridModel = gridModel; __crankExports.gridDropIndex = gridDropIndex; __crankExports.gridLaneAt = gridLaneAt; __crankExports.gridPlan = gridPlan; __crankExports.gridContrast = gridContrast; __crankExports.gridCarHeight = gridCarHeight; __crankExports.makeGrid = makeGrid; __crankExports.gridDrivePlan = gridDrivePlan; __crankExports.gridPath = gridPath; __crankExports.gridAt = gridAt; __crankExports.gridEase = gridEase; __crankExports.GRID_DRIVE = GRID_DRIVE; __crankExports.makeOlder = makeOlder; __crankExports.GRID = GRID; __crankExports.gridKind = gridKind; __crankExports.gridRoads = gridRoads; __crankExports.gridTaper = gridTaper; __crankExports.gridSign = gridSign; __crankExports.lastCommitWords = lastCommitWords; __crankExports.gridLink = gridLink; __crankExports.gridLinkAt = gridLinkAt; __crankExports.gridSvg = gridSvg; __crankExports.gridSvgTree = gridSvgTree; __crankExports.gridMarkup = gridMarkup; __crankExports.gridUpto = gridUpto; __crankExports.gridSlots = gridSlots; __crankExports.gridDropAt = gridDropAt; __crankExports.gridDropCommand = gridDropCommand; __crankExports.gridStepCommand = gridStepCommand; __crankExports.gridRefuse = gridRefuse; __crankExports.GRID_WORDS = GRID_WORDS;
     __crankExports.makeSignIn = makeSignIn; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.makeLive = makeLive;
     __crankExports.runnerControls = runnerControls; __crankExports.shownJob = shownJob; __crankExports.runnersEnded = runnersEnded; __crankExports.leaseView = leaseView; __crankExports.controllerWords = controllerWords; __crankExports.apiProblem = apiProblem; __crankExports.apiBackoff = apiBackoff; __crankExports.buildModel = buildModel; __crankExports.isSpinning = isSpinning; __crankExports.makeDraw = makeDraw; __crankExports.holdState = holdState; __crankExports.pendingState = pendingState; __crankExports.intentsOf = intentsOf; __crankExports.estimateLine = estimateLine; __crankExports.estimateVsActual = estimateVsActual; __crankExports.accuracyWords = accuracyWords; __crankExports.routeOf = routeOf; __crankExports.waitsFor = waitsFor; __crankExports.pickable = pickable; __crankExports.pinRows = pinRows; __crankExports.dropPlan = dropPlan; __crankExports.stepPlan = stepPlan; __crankExports.moveCommand = moveCommand; __crankExports.markStarts = markStarts; __crankExports.stopHint = stopHint; __crankExports.setTurning = setTurning; __crankExports.dataFresh = dataFresh; __crankExports.fastFetchDue = fastFetchDue; __crankExports.parseFragment = parseFragment; __crankExports.commandFile = commandFile; __crankExports.projectTitles = projectTitles; __crankExports.makeLive = makeLive; __crankExports.applyChange = applyChange; __crankExports.quickStart = quickStart; __crankExports.stampFromInput = stampFromInput; __crankExports.windowText = windowText; __crankExports.windowCommand = windowCommand; __crankExports.windowKindOf = windowKindOf; __crankExports.startCommand = startCommand; __crankExports.clockWords = clockWords; __crankExports.baseOfTopic = baseOfTopic; __crankExports.topicSquashOf = topicSquashOf; __crankExports.projectSquash = projectSquash; __crankExports.baseNameWhy = baseNameWhy; __crankExports.mergeLines = mergeLines; __crankExports.sentence = sentence; __crankExports.stalledWords = stalledWords; __crankExports.stalledOf = stalledOf; __crankExports.countdownWords = countdownWords; __crankExports.needsWords = needsWords; __crankExports.jobNeeds = jobNeeds; __crankExports.watchState = function () { return watch; }; __crankExports.formDirty = formDirty; __crankExports.agoLong = agoLong; __crankExports.ctlLine = ctlLine; __crankExports.orderedTopics = orderedTopics; __crankExports.countWords = countWords; __crankExports.mergeConditionOf = mergeConditionOf; __crankExports.topicCls = topicCls; __crankExports.TOPIC_NOWRAP_MAX = TOPIC_NOWRAP_MAX; __crankExports.runnerName = runnerName; __crankExports.codeInfoFor = codeInfoFor; __crankExports.commitUrl = commitUrl; __crankExports.commitLinkProblem = commitLinkProblem; __crankExports.commitLinkHint = commitLinkHint; __crankExports.commitLinkCurrent = commitLinkCurrent; __crankExports.mergeColour = mergeColour; __crankExports.repoWords = repoWords; __crankExports.noRepo = noRepo; __crankExports.restoreWords = restoreWords; __crankExports.momentOf = momentOf; __crankExports.removeAtOf = removeAtOf; __crankExports.historyOf = historyOf; __crankExports.remainingWords = remainingWords;
     __crankExports.laneWords = laneWords; __crankExports.scriptJobCards = scriptJobCards; __crankExports.modelsOf = modelsOf; __crankExports.modelInfoFor = modelInfoFor;
@@ -3759,7 +4174,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   var topicPlanDraft = {}, data = null, model = null, gotGood = false, lastSent = null, lastFetchAt = 0, fastTimer = null, fastTicks = 0, starts = null, wasFresh = null, topicSent = {}, topicText = {}, view = routeNow ? 'job' : mergeRouteNow ? 'merge' : 'main', wasAway = false, jobNo = routeNow ? routeNow.job : 0, routeId = routeNow ? routeNow.id : mergeRouteNow ? mergeRouteNow.id : '', jobDraft = null, afterSent = null, startSent = null, topicWin = {}, topicBaseDraft = {}, topicSquashDraft = {}, topicMergeDraft = {}, topicTestDraft = {}, topicMtDraft = {}, jobSig = '', shownRows = [], shownMerges = [], drag = null, mvSent = {}, toastTimer = null;
 
   // ---------- job 20601: the Grid layout, in the page: the switch, the drawing (read-only: the card of a car is the only thing that opens) ----------
-  var LAYOUT_KEY = 'crank-layout', layout = 'list', gridOpen = null, gridLaneOpen = null, gdrag = null, gridUi = null, gridUiCalm = null, gridLast = null, gridScrolled = false, gridBucket = -1, gridScrollOn = false;
+  var LAYOUT_KEY = 'crank-layout', layout = 'list', gridOpen = null, gridLaneOpen = null, gdrag = null, gridUi = null, gridUiCalm = null, gridLast = null, gridScrolled = false, gridBucket = -1, gridScrollOn = false, gridSpares = { full: 0, light: 0, merge: 0 }, gridLeaving = {};
   try { if (localStorage.getItem(LAYOUT_KEY) === 'grid') layout = 'grid'; } catch (e) { /* (the List layout) */ }
   function pickLayout(v) { layout = v; gridOpen = null; gridLaneOpen = null; try { localStorage.setItem(LAYOUT_KEY, v); } catch (e) { /* (not remembered) */ } draw(); }
   function layoutSpec(v, word) {
@@ -3817,7 +4232,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     close: function () { gridOpen = null; gridLaneOpen = null; draw(); },
     cancel: function (r) { askCancel(r.num); },
     step: function (c, dir) { gridDo(c, gridLast ? gridStepCommand(gridLast, c, dir) : { none: true }); },
-    moveTo: function (c, lane) { gridDo(c, gridLast ? gridDropCommand(gridLast, c, lane === '' ? { side: true } : { lane: lane, before: null }) : { none: true }); },
+    moveTo: function (c, lane) { gridDo(c, gridLast ? gridDropCommand(gridLast, c, lane === '' ? { shoulder: true } : { lane: lane, before: null }) : { none: true }); },
     down: function (c, l, ev) { gridDown(c, ev); },
     busy: function (key) { var rec = mvSent[key]; return rec && pendingState(rec, data, Date.now()).phase === 'sending' ? rec.sending : ''; },
     laneCmd: function (l, cmd, what, words) { if (!canMove()) { toast('This page can only look: it cannot send changes.'); return; } sendMove('L' + l.name + ':' + what, cmd, words, {}); draw(); },
@@ -3825,7 +4240,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     pause: function (r) { rowHooks.pause(r); },
     pauseWord: function (r) { return D.pauseWord(r); },
     watch: function (r) { toggleWatch(r.num); },
-    toRoads: function () { var road = $('road'); if (road && road.scrollTo) road.scrollTo({ left: 0, behavior: 'smooth' }); else if (road) road.scrollLeft = 0; }
+    toRoads: function () { var road = $('road'); if (road && road.scrollTo) road.scrollTo({ left: 0, behavior: reducedMotion() ? 'auto' : 'smooth' }); else if (road) road.scrollLeft = 0; } // (the roads are at the Grid's left edge; under reduce-motion it goes at once)
   };
   // ---------- job 20602: the Grid works: a car dropped sends the same command the job list sends (a move within its lane), or a change of lane (also to and from the sidelines) ----------
   /** Sends what a drop, or a Move button of the card, planned: the toast when it was refused on the page's own rules, else the command (the car is already where it was put until the answer comes; a refusal puts it back with the toast). */
@@ -3833,9 +4248,31 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (p.toast) toast(p.toast);
     if (p.none) return;
     gridOpen = null; gridLaneOpen = null;
+    if (p.kind === 'add') { // job 20643: a spare car dropped in a lane: a new car is made at that place, and a new spare of the same kind drives in from the right
+      var ak = 'a' + p.spare;
+      if (mvSent[ak] && pendingState(mvSent[ak], data, Date.now()).phase === 'sending') { toast('The last spare car is still being put in its lane.'); return; }
+      sendMove(ak, p.cmd, 'Adding…', { toLane: p.toLane });
+      gridSpares[p.spare] = (gridSpares[p.spare] || 0) + 1;
+      draw();
+      return;
+    }
+    if (p.kind === 'leave') { // job 20643: a test or merge car taken up to the shoulder is taken off its lane and drives off to the left along the shoulder's upper road
+      gridLeaving[p.num] = true;
+      sendMove('p' + p.num, p.cmd, 'Taking off…', { opt: 'cancelled', untilGone: Number(p.num), timeoutMs: 60 * 1000 });
+      draw();
+      return;
+    }
+    if (p.steps) { p.steps.forEach(function (st) { gridSend(c, st); }); draw(); return; } // (job 20626: park or unpark, and the move or the change of lane: each its own command, in this order)
     if (p.kind === 'move') { doMove(c.num, p.plan); return; }
     sendMove('l' + c.num, p.cmd, 'Moving…', { toLane: p.toLane, before: p.before });
     draw();
+  }
+  /** Job 20626: one step of a drop that is more than one command: the same keys and records the job list's own park, unpark and move use. */
+  function gridSend(c, st) {
+    if (st.kind === 'move') sendMove('j' + c.num, st.cmd, 'Moving…', { slide: st.plan.snapped || 'move', plan: st.plan.cmd });
+    else if (st.kind === 'lane') sendMove('l' + c.num, st.cmd, 'Moving…', { toLane: st.toLane, before: st.before });
+    else if (st.kind === 'park') sendMove('p' + c.num, st.cmd, 'Moving…', { opt: 'paused' });
+    else if (st.kind === 'unpark') sendMove('p' + c.num, st.cmd, 'Moving…', { opt: 'queued' });
   }
   function gridStagePoint(ev) { var road = $('road'), r = rectOf(road && road.children[1]); return { x: (ev.clientX || 0) - r.left, y: (ev.clientY || 0) - r.top }; }
   function gridEls() {
@@ -3848,18 +4285,19 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var g = gdrag;
     if (!g || !g.active || !gridLast) return;
     var els = gridEls(), still = reducedMotion(), at = g.at || { none: true };
-    var group = at.none ? null : at.side ? '' : at.lane;
+    var group = at.none ? null : at.shoulder ? '' : at.lane, inBay = !!at.bay;
     els.cars.forEach(function (e) {
       var c = e._car;
       if (c.num === g.car.num) {
         e.className = e.className.replace(' gdragging', '') + ' gdragging';
         e.style.transform = 'translate(' + Math.round(g.px - g.x0) + 'px,' + Math.round(g.py - g.y0) + 'px)';
-      } else e.style.transform = !still && group !== null && c.lane === group && !c.gone && c.state !== 'building' && c.slot >= at.slot ? 'translateX(' + GRID.SLOT + 'px)' : '';
+      } else e.style.transform = !still && group !== null && c.lane === group && !c.gone && c.state !== 'building' && (inBay ? c.bay >= at.slot : c.bay < 0 && c.slot >= at.slot) ? 'translateX(' + GRID.SLOT + 'px)' : ''; // (job 20626: over the bays the parked cars after it make room; over the line the line's cars do)
     });
     if (els.drop) {
-      var l = at.none || at.side ? null : gridLast.lanes.filter(function (o) { return o.name === at.lane; })[0];
-      if (l) { els.drop.className = 'gdrop on'; els.drop.style.left = (GRID.QX + l.off + at.slot * GRID.SLOT - 10) + 'px'; els.drop.style.top = (l.y - 30) + 'px'; }
-      else if (at.side) { els.drop.className = 'gdrop on side'; els.drop.style.left = (GRID.QX + at.slot * GRID.SLOT) + 'px'; els.drop.style.top = (gridLast.side.y + 47) + 'px'; }
+      var l = at.none || at.shoulder ? null : gridLast.lanes.filter(function (o) { return o.name === at.lane; })[0];
+      if (l && at.bay) { els.drop.className = 'gdrop on'; els.drop.style.left = (GRID.QX + at.slot * GRID.SLOT - 10) + 'px'; els.drop.style.top = (l.y + GRID.BAYY - 30) + 'px'; }
+      else if (l) { els.drop.className = 'gdrop on'; els.drop.style.left = (GRID.QX + l.off + at.slot * GRID.SLOT - 10) + 'px'; els.drop.style.top = (l.y - 30) + 'px'; }
+      else if (at.shoulder) { els.drop.className = 'gdrop on side'; els.drop.style.left = (GRID.QX + at.slot * GRID.SLOT) + 'px'; els.drop.style.top = (gridLast.shoulder.parkY - 23) + 'px'; }
       else els.drop.className = 'gdrop';
     }
   }
@@ -3921,20 +4359,20 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (onList) D.sync(sw, [layoutSpec('list', 'List'), layoutSpec('grid', 'Grid')]);
     var grid = onList && layout === 'grid';
     gw.hidden = !grid;
-    if (!grid) return;
+    if (!grid) { if (gridUi) gridUi.stop(); return; } // (job 20627: the drives stop with the Grid; it is drawn in place when it is shown again)
     $('listwrap').hidden = true;
     var can = canMove();
-    var picked = Object.keys(topicsOn).length;
-    var rows = optimisticRows(m.rows.list.filter(function (r) { return !picked || topicsOn[r.topicId]; }), nowMs);
-    rows.forEach(function (r) { r.watched = isWatched(r.num); r.pause = can ? r.pause : ''; var pr = mvSent['p' + r.num]; r.busy = pr && pendingState(pr, data, nowMs).phase === 'sending' ? pr.sending : ''; r.movable = r.movable && can; r.moving = !!mvSent['j' + r.num] && pendingState(mvSent['j' + r.num], data, nowMs).phase === 'sending'; });
+    var rows = optimisticRows(m.rows.list.slice(), nowMs); // (job 20626: the Grid reads no chip: every lane and every car is drawn)
+    rows.forEach(function (r) { r.watched = isWatched(r.num); r.pause = can ? r.pause : ''; var pr = mvSent['p' + r.num]; r.busy = pr && pendingState(pr, data, nowMs).phase === 'sending' ? pr.sending : ''; r.movable = r.movable && can; r.moving = ['j', 'l'].some(function (k) { return !!mvSent[k + r.num] && pendingState(mvSent[k + r.num], data, nowMs).phase === 'sending'; }); });
     var calm = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!gridUi || gridUiCalm !== calm) { gridUi = makeGrid(D, calm); gridUiCalm = calm; }
     D.setCls(gw, calm ? 'calm' : '');
-    var gm = gridModel(data, { rows: { list: rows }, cards: m.cards, older: gridOlder.state, picked: picked ? topicsOn : null });
+    var gm = gridModel(data, { rows: { list: rows }, cards: m.cards, older: gridOlder.state, picked: null, spares: gridSpares, leaving: gridLeaving });
     gridLast = gm;
     var view = gridViewOf(road);
     gridBucket = Math.floor(gridUpto(view) / 4);
     if (!gridUi.draw(road, host, gm, gridHooks, gridOpen, view, gridLaneOpen)) { gridOpen = null; gridLaneOpen = null; }
+    Object.keys(gridLeaving).forEach(function (n) { if (!rows.some(function (r) { return r.num === n; })) delete gridLeaving[n]; }); // (a car taken off has driven away: forget it)
     if (gridScrolled && (gm.shift || 0) !== gridShift) road.scrollLeft = (road.scrollLeft || 0) + (gm.shift || 0) - gridShift; // (job 20603: older merges came in on the left: the view stays on the same cars, with no jump)
     gridShift = gm.shift || 0;
     if (!gridScrolled && gm.lanes.length) { gridScrolled = true; road.scrollLeft = GRID.BX - 200 + gridShift; } // (the booths at the left; the roads are just out of view)
@@ -4190,7 +4628,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       all.append(D.h('span', 'rn', 'All runners'));
       if (rc.all) {
         mk(all, 'all-tasks', 'End all tasks', 'Ending…', 'End every task now', function () {
-          if (!askRs('End every task now? Their work is saved to the job branches, and the jobs go back On hold.')) return;
+          if (!askRs('End every task now? Their work is saved to the job branches, and the jobs are Parked.')) return;
           sendRs('all-tasks', { type: 'runners-end-all' }, 'Ending…', 'End all tasks could not be sent: no connection, or the link is no longer valid.');
         });
       }
@@ -4205,7 +4643,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     qSent[key] = { want: 'answer', sending: sendingWords, choice: choiceKey };
     if (choiceKey === 'cancel') { qSent[key].timeoutMs = 60 * 1000; qSent[key].untilGone = Number(q.item); qCancelled[key] = true; } // (job 20570: a cancel waits for the job to be really cancelled; with no answer in about 60 seconds the button works again)
     var cmd = { type: 'answer', item: q.item, question: q.id };
-    if (extra.cmd) cmd = extra.cmd; // (job 673: Put on hold and Cancel job on a Needs operator card go through the same record, so the card shows the same sending words)
+    if (extra.cmd) cmd = extra.cmd; // (job 673: Park and Cancel job on a Needs operator card go through the same record, so the card shows the same sending words)
     else if (extra.text !== undefined) cmd.text = extra.text; else cmd.choice = extra.choice;
     putCommand(cmd, qSent[key], 'The answer could not be sent: no connection, or the link is no longer valid.');
   }
@@ -4234,12 +4672,12 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
   /** Sends one move (a job or a topic): the record says where it is (job 20); a refusal puts the row back and the toast says why. */
   function jobWritable(n) { var it = (data && Array.isArray(data.items) ? data.items : []).filter(function (i) { return i && String(i.number) === String(n); })[0]; return !it || it.state === 'waiting' || it.state === 'queued' || it.state === 'paused'; }
   function sendMove(key, cmd, label, extra) {
-    if (cmd && (cmd.type === 'pause' || cmd.type === 'move') && !jobWritable(cmd.id)) { toast('The job has already started: only a queued job can be moved or put on hold.'); return; } // (job 20537: Building, Built, Merged, Done and Cancelled jobs cannot be held or moved)
+    if (cmd && (cmd.type === 'pause' || cmd.type === 'move') && !jobWritable(cmd.id)) { toast('The job has already started: only a queued job can be moved or parked.'); return; } // (job 20537: Building, Built, Merged, Done and Cancelled jobs cannot be held or moved)
     if (mvSent[key] && pendingState(mvSent[key], data, Date.now()).phase === 'sending') return;
     mvSent[key] = Object.assign({ want: 'move', sending: label, base: revOf() }, extra || {}); // (job 20501: extra says what the page shows meanwhile: plan or opt)
     putCommand(cmd, mvSent[key], 'The move could not be sent: no connection, or the link is no longer valid.');
   }
-  /** Job 20501: what the page shows before the controller answers. A job whose move is on its way is already in its new place; a job being put on hold, taken off hold or restored already shows its new state. The data is never changed: when the answer is refused, or does not come, the record goes and the rows are drawn from the data as they were (the toast says why); a later live update from the controller is the truth. */
+  /** Job 20501: what the page shows before the controller answers. A job whose move is on its way is already in its new place; a job being parked, unparked or restored already shows its new state. The data is never changed: when the answer is refused, or does not come, the record goes and the rows are drawn from the data as they were (the toast says why); a later live update from the controller is the truth. */
   /** Job 20537: does the data already show what a committed event did? (a move: the job is where it was put; a hold or release: its state; a cancel: it is gone) */
   function intentCaughtUp(rec, k, rows) {
     var n = k.slice(1), me = rows.filter(function (r) { return r.num === n; })[0];
@@ -4281,11 +4719,11 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
           if (r.num !== n) return r;
           var st = rec.opt;
           if (st === 'cancelled') return Object.assign({}, r, { state: st, group: GROUP[st], pause: '', note: 'Cancelled' }); // (job 20546: Cancel job on the job page)
-          return Object.assign({}, r, { state: st, group: GROUP[st], pause: st === 'paused' ? 'resume' : 'pause', note: st === 'paused' ? 'On hold' : 'Queued' });
+          return Object.assign({}, r, { state: st, group: GROUP[st], pause: st === 'paused' ? 'resume' : 'pause', note: st === 'paused' ? 'Parked' : 'Queued' });
         });
       }
     });
-    // job 20518: a job being cancelled (End task with Cancelled) already says so, and cannot be put on hold meanwhile
+    // job 20518: a job being cancelled (End task with Cancelled) already says so, and cannot be parked meanwhile
     Object.keys(rsSent).forEach(function (k) {
       var rec = rsSent[k];
       if (!rec || !rec.cancel || k.indexOf('task:') !== 0 || pendingState(rec, data, nowMs).phase !== 'sending') return;
@@ -4447,15 +4885,15 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     pause: function (r) { if (!canMove()) return; if (r.pause === 'end') openEndAsk(r.num, shownJob(data, r.num), r.topic === 'no topic' ? '' : r.topic, false); else if (r.pause === 'hold-building') openHoldAsk(r.num); else if (r.pause === 'merging') return; else if (r.pause === 'restore') askRestore(r.num); else sendPause(r); },
     watch: function (r) { toggleWatch(r.num); },
   };
-  /** Job 668: Put on hold on a Building job asks once, in the page: its runner stops now, the work is kept, and Release puts it back to Queued. It sends the pause command (job 667's engine does the stopping). */
+  /** Job 668: Park on a Building job asks once, in the page: its cranker stops now, the work is kept, and Unpark puts it back to Queued. It sends the pause command (job 667's engine does the stopping). */
   function closeHoldAsk() { var b = $('holdask'); if (b && b.parentNode) b.parentNode.removeChild(b); }
   function openHoldAsk(n) {
     closeHoldAsk();
     var box = D.h('div', 'askbox');
     box.id = 'holdask';
     box.setAttribute('role', 'alertdialog');
-    box.setAttribute('aria-label', 'Put job ' + shownJob(data, n) + ' on hold');
-    var yes = D.h('button', '', 'Put on hold'), no = D.h('button', '', 'Cancel');
+    box.setAttribute('aria-label', 'Park job ' + shownJob(data, n));
+    var yes = D.h('button', '', 'Park'), no = D.h('button', '', 'Cancel');
     yes.type = 'button'; no.type = 'button';
     yes.addEventListener('click', function () { closeHoldAsk(); sendPause({ num: n, pause: 'pause' }); });
     no.addEventListener('click', closeHoldAsk);
@@ -4564,12 +5002,12 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (mvSent[key] && pendingState(mvSent[key], data, Date.now()).phase === 'sending') return;
     sendMove(key, { type: 'cancel', id: Number(n), why: 'cancelled from the job page' }, 'Cancelling…', { opt: 'cancelled', untilGone: Number(n), timeoutMs: 60 * 1000 });
   }
-  /** Job 99: Put one job on hold or take it off hold: the page's pause and unpause commands, sent like a move (job 20's pressed feedback; a refusal puts the row back and the toast says why). */
+  /** Job 99: Park one job or unpark it: the page's pause and unpause commands, sent like a move (job 20's pressed feedback; a refusal puts the row back and the toast says why). */
   function sendPause(r) {
     var key = 'p' + r.num;
     if (mvSent[key] && pendingState(mvSent[key], data, Date.now()).phase === 'sending') return;
     var pausing = r.pause === 'pause';
-    sendMove(key, pausing ? { type: 'pause', id: Number(r.num), why: 'put on hold from the status page' } : { type: 'unpause', id: Number(r.num) }, pausing ? 'Holding…' : 'Taking off hold…', { opt: pausing ? 'paused' : 'queued' });
+    sendMove(key, pausing ? { type: 'pause', id: Number(r.num), why: 'parked from the status page' } : { type: 'unpause', id: Number(r.num) }, pausing ? 'Parking…' : 'Unparking…', { opt: pausing ? 'paused' : 'queued' });
   }
   // ---------- job 39: a page for each job, at /project/{projectId}/job/{number}; the secret stays in the # part and is carried along ----------
   /** The job and the project named by a path, or null. */
@@ -4760,6 +5198,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     return { rec: null, ps: pendingState(null, data, nowMs) };
   }
   function sendModel(n, id, name) {
+    if (!settingsRoleOk()) { toast(OWNER_WORDS); return; } // (job 20641)
     if (modelSent && pendingState(modelSent, data, Date.now()).phase === 'sending') return;
     modelSent = { want: 'model', sending: 'Saving…', n: n, model: id || '', name: name || '' };
     putCommand({ type: 'set-model', id: n, model: id || null }, modelSent, 'The change could not be sent: no connection, or the link is no longer valid.');
@@ -4984,9 +5423,9 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var st = rowState(data, it, openSet);
     usageRow(box, row, jobNo, st === 'built' || st === 'merged' || st === 'done'); // (job 20519)
     if (st === 'building' && API_ON && hs.can) {
-      var hrow = row('On hold'), hbtn = D.h('button', '', 'Put on hold');
+      var hrow = row('Parked'), hbtn = D.h('button', '', 'Park');
       hbtn.type = 'button';
-      hbtn.setAttribute('aria-label', 'Put on hold job ' + shownJob(data, jobNo));
+      hbtn.setAttribute('aria-label', 'Park job ' + shownJob(data, jobNo));
       var hsent = mvSent['p' + jobNo], hbusy = hsent && pendingState(hsent, data, Date.now()).phase === 'sending' ? hsent.sending : '';
       if (hbusy) markBusy(hbtn, hbusy, hbusy.replace(/…$/, '') + ' job ' + shownJob(data, jobNo));
       else if (isMerging(it)) { hbtn.disabled = true; hbtn.setAttribute('title', HOLD_MERGING_TIP); } else hbtn.addEventListener('click', function () { openHoldAsk(jobNo); });
@@ -5392,6 +5831,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     if (formLoaded === null) formLoaded = settingsSnapshot();
     var cfg = settingsOf(data);
     var hs = holdState(data, inbox);
+    if (!settingsRoleOk()) hs = { can: false, why: OWNER_WORDS }; // (job 20641: the owner alone changes settings)
     var run = settingState('runners', nowMs), pre = settingState('prefix', nowMs), mrg = settingState('mergers', nowMs), sqz = settingState('squash', nowMs), us = settingState('usage', nowMs);
     var live = liveRunnerCount(data);
     var rs = restartView(nowMs);
@@ -6159,7 +6599,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
       var asked = q.kind === 'text' && /\?/.test(String(q.say || ''));
       var plain = q.kind === 'text' && !asked;
       card.append(D.h('div', 'qh', 'Job ' + shownJob(data, q.item) + ': Needs operator'), D.h('div', 'ql', clean(q.title)), D.h('div', 'ql qwhat', (asked ? 'The runner asked: ' : plain ? 'What happened: ' : '') + clean(q.say)));
-      if (plain) card.append(D.h('div', 'ql qdo', 'What can be done: try the job again, put it on hold, or cancel it.'));
+      if (plain) card.append(D.h('div', 'ql qdo', 'What can be done: try the job again, park it, or cancel it.'));
       var btns = D.h('div', 'qb');
       var mk = function (label, choiceKey, sendingWords, fn) {
         var bt = D.h('button', '', label);
@@ -6197,7 +6637,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
         } else {
           mk('Try again', 'retry', 'Sending…', function () { sendAnswer(q, { text: 'Try again' }, 'retry', 'Sending…'); });
         }
-        mk('Put on hold', 'hold', 'Holding…', function () { sendAnswer(q, { cmd: { type: 'pause', id: Number(q.item), why: 'put on hold from the status page' } }, 'hold', 'Holding…'); });
+        mk('Park', 'hold', 'Parking…', function () { sendAnswer(q, { cmd: { type: 'pause', id: Number(q.item), why: 'parked from the status page' } }, 'hold', 'Parking…'); });
         mk('Cancel job', 'cancel', 'Cancelling…', function () { if (!askRs('Cancel job ' + shownJob(data, q.item) + '? The job is taken off the queue.')) return; sendAnswer(q, { cmd: { type: 'cancel', id: Number(q.item), why: 'cancelled from the status page' } }, 'cancel', 'Cancelling…'); });
       } else {
         if (q.command) card.append(D.h('span', 'qc', clean(q.command)));
@@ -6317,7 +6757,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     var dropped = false; Object.keys(topicsOn).forEach(function (id) { if (!known[id]) { var nl = 'topic:' + shownLane(data, id.replace(/^topic:/, '')); delete topicsOn[id]; dropped = true; if (nl !== id && known[nl]) topicsOn[nl] = true; /* (job 20617: a filter saved under an old lane name carries over to the lane it reads as) */ } });
     if (dropped && tab === 'list') saveTopics();
     var topicsPicked = Object.keys(topicsOn).length;
-    $('chips').hidden = !chips.length;
+    $('chips').hidden = !chips.length || (tab === 'list' && layout === 'grid'); // (job 20626: the chips belong to the List only; the Grid shows every lane and every car, and their saved choice stays as it was)
     // job 149: a topic with no jobs under the chosen state chips stays in its place, greyed (still clickable)
     if (tab === 'list') chips = chips.map(function (c) { var g = c.groups || {}; var any = Object.keys(groupsOn).some(function (k) { return groupsOn[k] && g[k] > 0; }); return Object.assign({}, c, { empty: !any }); });
     var chipSpecs = chips.map(function (c) { return D.chipSpec(c, topicsOn, pickChip); });
@@ -6325,14 +6765,14 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     D.sync($('chips'), chipSpecs);
     // job 99: the state chips (list tab only), then the topic chip; Merged rows are cut to the first doneShown with "Show more"
     var sc = $('statechips');
-    sc.hidden = tab !== 'list';
+    sc.hidden = tab !== 'list' || layout === 'grid';
     D.sync(sc, tab === 'list' ? GROUPS.map(function (g) { return D.stateChipSpec(g, m.states[g[0]], !!groupsOn[g[0]], m.states.needs, pickGroup, showActive); }) : []);
     finLoad(false); if (tab === 'merges') mergeLoad(false); if (view === 'merge') mergeOneAsk(mergeNo); // (job 20529: what the chips ask for are fetched when shown; job 20590: so are the merge history, 100 at a time, and one merge's page)
     var rows = (m.rows[tab] || []).filter(function (r) { return (!topicsPicked || topicsOn[r.topicId]) && (tab !== 'list' || groupsOn[r.group]); });
     var total = rows.length;
     // job 146: how many jobs the filters leave: "No jobs", "1 job", "23 jobs", in a polite live region (it is written only when the words change, so a poll that changes nothing announces nothing)
     var lc = $('listcount');
-    if (lc) { lc.hidden = tab !== 'list'; if (tab === 'list') D.setText(lc, countWords(total)); }
+    if (lc) { lc.hidden = tab !== 'list' || layout === 'grid'; if (tab === 'list') D.setText(lc, countWords(total)); }
     if (tab === 'list' && !paged()) { var mergedSeen = 0; rows = rows.filter(function (r) { if (r.state !== 'merged' && r.state !== 'done') return true; mergedSeen += 1; return mergedSeen <= doneShown; }); }
     // job 18: the Merge history tab has its own table (topic, branch, started, run time, result, issue)
     var mwrap = $('mergewrap');
@@ -6580,8 +7020,28 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     $('failed').textContent = words + (status === 401 ? '.' : '');
   }
   /** After a good status: the lease and the controllers (at most every 30 s, and every poll while a take over waits), and a fresh listening address when the last is nearly over. */
+  // ---------- job 20642: the project's settings are read from GET /project-settings (an unchanged fetch is a 304 by its ETag) ----------
+  var projSet = null, projTag = '', projBusy = false;
+  function loadProjSettings() {
+    if (projBusy || !API_ON) return;
+    projBusy = true;
+    apiCall('GET', '/project-settings', undefined, projTag && projSet ? { 'If-None-Match': projTag } : null)
+      .then(function (r) {
+        if (r.status === 304 || !r.ok) return null; // (unchanged, or an API with no such route or a refusal: the settings stay as they were)
+        var tag = r.headers && r.headers.get ? r.headers.get('ETag') || '' : '';
+        return r.json().then(function (j) { return j && j.settings && typeof j.settings === 'object' ? { s: j.settings, tag: tag } : null; });
+      })
+      .then(function (got) {
+        projBusy = false;
+        if (!got) return;
+        projTag = got.tag; projSet = got.s;
+        if (data && typeof data === 'object') { data.settings = projSet; formLoaded = null; draw(); }
+      })
+      .catch(function () { projBusy = false; });
+  }
   function apiMore() {
     var now = Date.now();
+    loadProjSettings();
     var waiting = ctls && ctls.some(function (c) { return c && c.state === 'taking-over'; });
     if (now - leaseAt >= 30000 || waiting || takeSent) {
       leaseAt = now; takeSent = false;
@@ -6910,6 +7370,7 @@ if (typeof module === 'object' && module && module.exports) module.exports = { m
     gotGood = true;
     $('page').hidden = false;
     $('failed').textContent = '';
+    if (API_ON) j.settings = projSet; // (job 20642: with the API on, the settings come only from GET /project-settings; the status data's own copy is never read)
     keepSameJobs(data, j);
     data = j;
     fixAddress();
