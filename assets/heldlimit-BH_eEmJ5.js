@@ -1,0 +1,1 @@
+var e=`Held`,t=e=>typeof e==`string`&&e.trim().toLowerCase().startsWith(`held by the follow-up limit`),n=e=>typeof e==`string`?e.trim().replace(/^held by the follow-up limit:?\s*/i,``):``,r=e=>e===``||e===`owner`||e===`operator`,i=e=>({type:`unpark`,id:e});export{r as a,i,t as n,n as r,e as t};
