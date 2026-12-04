@@ -1,0 +1,1 @@
+import e from"./Project-D-ZDfsmz.js";import{m as t}from"./index-DBry3f04.js";var n=t();function r(){return(0,n.jsx)(e,{deployment:!0})}export{r as default};

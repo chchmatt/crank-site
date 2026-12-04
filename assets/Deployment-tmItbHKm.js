@@ -1,1 +1,0 @@
-import e from"./Project-Dk0TVS8J.js";import{m as t}from"./index-BiTQXBHy.js";var n=t();function r(){return(0,n.jsx)(e,{deployment:!0})}export{r as default};
