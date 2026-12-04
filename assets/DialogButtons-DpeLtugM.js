@@ -1,1 +1,0 @@
-import{h as e}from"./index-COm8Iblw.js";var t=e();function n({cancel:e,main:n,className:r}){return(0,t.jsxs)(`div`,{className:`dlgbtns`+(r?` `+r:``),children:[e,n]})}export{n as t};
