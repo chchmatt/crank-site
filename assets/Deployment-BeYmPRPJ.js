@@ -1,1 +1,0 @@
-import e from"./Project-BYmDK4aa.js";import{h as t}from"./index-CaBbHcA3.js";var n=t();function r(){return(0,n.jsx)(e,{deployment:!0})}export{r as default};
