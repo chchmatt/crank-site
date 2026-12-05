@@ -1,0 +1,1 @@
+import{$ as e}from"./index-Be1r9xOc.js";var t=()=>e();export{t};
