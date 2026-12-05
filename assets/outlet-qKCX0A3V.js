@@ -1,1 +1,0 @@
-import{K as e}from"./index-BCweYoyp.js";var t=()=>e();export{t};
