@@ -1,0 +1,1 @@
+import{v as e}from"./index-C69wKtp9.js";var t=e();function n({cancel:e,main:n,className:r}){return(0,t.jsxs)(`div`,{className:`dlgbtns`+(r?` `+r:``),children:[e,n]})}export{n as t};
