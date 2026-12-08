@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 760" role="img" aria-label="The round loop of a merge: merge the base in, run the tests, check whether the base moved, check again just before the move, then merge into the base; after six rounds it fails.">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f4efe2"/></marker>
+  </defs>
+  <rect width="640" height="760" rx="12" fill="#1c1b29"/>
+  <g font-family="Inter, system-ui, Segoe UI, sans-serif" font-size="16" fill="#f4efe2" text-anchor="middle">
+    <g stroke="#f4efe2" stroke-width="2" fill="none" marker-end="url(#a)">
+      <path d="M260 62V92"/>
+      <path d="M260 148V182"/>
+      <path d="M260 238V282"/>
+      <path d="M260 352V392"/>
+      <path d="M260 462V502"/>
+      <path d="M260 572V612"/>
+      <path d="M260 668V700"/>
+      <path d="M150 317H60V120H131" stroke="#ff5a36"/>
+      <path d="M150 427H40V120H131" stroke="#ff5a36"/>
+    </g>
+    <rect x="160" y="22" width="200" height="40" rx="20" fill="#25243a" stroke="#3a3957" stroke-width="2"/>
+    <text x="260" y="48">A lane is ready to merge</text>
+    <rect x="130" y="92" width="260" height="56" rx="8" fill="#25243a" stroke="#ff5a36" stroke-width="2"/>
+    <text x="260" y="116">1. Merge the base (main)</text>
+    <text x="260" y="136" font-size="14" fill="#a9a5bf">into the lane's branch</text>
+    <rect x="130" y="182" width="260" height="56" rx="8" fill="#25243a" stroke="#ff5a36" stroke-width="2"/>
+    <text x="260" y="206">2. Run the tests</text>
+    <text x="260" y="226" font-size="14" fill="#a9a5bf">at the lane's level: full, light or none</text>
+    <polygon points="260,282 370,317 260,352 150,317" fill="#25243a" stroke="#3a3957" stroke-width="2"/>
+    <text x="260" y="312">3. Did the base</text>
+    <text x="260" y="332">move meanwhile?</text>
+    <text x="108" y="305" font-size="14" fill="#ff8a70">yes: next round</text>
+    <text x="290" y="378" font-size="14" fill="#a9a5bf">no</text>
+    <polygon points="260,392 370,427 260,462 150,427" fill="#25243a" stroke="#3a3957" stroke-width="2"/>
+    <text x="260" y="422">4. Did it move at</text>
+    <text x="260" y="442">the last moment?</text>
+    <text x="92" y="415" font-size="14" fill="#ff8a70">yes: next round</text>
+    <text x="290" y="488" font-size="14" fill="#a9a5bf">no</text>
+    <rect x="130" y="502" width="260" height="70" rx="8" fill="#25243a" stroke="#ff5a36" stroke-width="2"/>
+    <text x="260" y="528">5. The lane is up to date:</text>
+    <text x="260" y="550">merge it into the base</text>
+    <text x="260" y="568" font-size="14" fill="#a9a5bf">(Merging: this step is never interrupted)</text>
+    <rect x="160" y="612" width="200" height="56" rx="28" fill="#25243a" stroke="#3a3957" stroke-width="2"/>
+    <text x="260" y="646">Merged</text>
+    <text x="260" y="724" font-size="14" fill="#a9a5bf">Merged: the jobs in the lane become Done and Merged.</text>
+    <rect x="440" y="130" width="180" height="150" rx="8" fill="#25243a" stroke="#3a3957" stroke-width="2"/>
+    <text x="530" y="158" font-weight="600">6. Six rounds, and</text>
+    <text x="530" y="180" font-weight="600">the base still moves:</text>
+    <text x="530" y="212" font-size="14" fill="#a9a5bf">it stops and fails with</text>
+    <text x="530" y="232" font-size="14" fill="#a9a5bf">"the main branch kept</text>
+    <text x="530" y="252" font-size="14" fill="#a9a5bf">moving"</text>
+    <rect x="440" y="320" width="180" height="170" rx="8" fill="#25243a" stroke="#3a3957" stroke-width="2"/>
+    <text x="530" y="348" font-weight="600">Stops at once, and a</text>
+    <text x="530" y="370" font-weight="600">fix job is made, if:</text>
+    <text x="530" y="402" font-size="14" fill="#a9a5bf">step 1 meets a conflict, or</text>
+    <text x="530" y="424" font-size="14" fill="#a9a5bf">step 2 has a test fail</text>
+    <text x="530" y="456" font-size="14" fill="#a9a5bf">(then it starts again</text>
+    <text x="530" y="476" font-size="14" fill="#a9a5bf">from step 1)</text>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page not found | Crank</title><meta name="robots" content="noindex">
-<link rel="icon" href="/favicon.ico"><style>*{box-sizing:border-box}body{margin:0;background:#1c1b29;color:#f4efe2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#ff5a36}.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}.proj #nf{display:none}#skel{display:none}.proj #skel{display:block}.proj body{background:#1c1b29}
+<title>Crank</title><meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico"><style>html{background:#1c1b29}*{box-sizing:border-box}body{margin:0;background:#1c1b29;color:#f4efe2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#ff5a36}.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}#nf{display:none}.show #nf{display:block}#skel{display:none}.proj #skel{display:block}.proj body{background:#1c1b29}
 #skel{--sk-bg:#1c1b29;--sk-surface:#25243a;--sk-line:#3a3957;--sk-text:#f4efe2;--sk-shape:#2e2d46;--sk-shine:#3a3957;background:var(--sk-bg);color:var(--sk-text);min-height:100vh}
 #skel .sk-head{border-bottom:1px solid var(--sk-line);padding:16px 0}
 #skel .sk-wrap{max-width:1160px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:12px}
@@ -14,10 +14,17 @@
 #skel .sk-card,#skel .sk-row,#skel .sk-mark{animation:sk-shine 1.4s ease-in-out infinite alternate}
 @keyframes sk-shine{from{background-color:var(--sk-shape)}to{background-color:var(--sk-shine)}}
 @media (prefers-reduced-motion:reduce){#skel .sk-card,#skel .sk-row,#skel .sk-mark{animation:none}}
-#page:not([hidden])~#skel,#lost:not([hidden])~#skel,#signinbox:not([hidden])~#skel{display:none}</style>
+#page:not([hidden])~#skel,#lost:not([hidden])~#skel,#signinbox:not([hidden])~#skel{display:none}</style><noscript><style>#nf{display:block}</style></noscript>
 <script>
-function crankRoute(p) { p = String(p || ''); var k = ["project", "invite", "none"], r = {"project":"^/project/[a-z0-9][a-z0-9-]{0,39}/(?:(?:job/[0-9]{1,6}|merge/[0-9]{1,9}|settings|grid)/?)?$","invite":"^/invite/[A-Za-z0-9_-]{32,64}/?$","none":"^/project(/|$)"}; for (var i = 0; i < k.length; i++) if (new RegExp(r[k[i]]).test(p)) return k[i]; return 'other'; }
-if (crankRoute(location.pathname) === 'project' || crankRoute(location.pathname) === 'invite') document.documentElement.className = 'proj';
+function crankRoute(p) { p = String(p || ''); var k = ["project", "invite", "app", "none"], r = {"project":"^/project/[a-z0-9][a-z0-9-]{0,39}(?:/(?:(?:job/[0-9]{1,6}|merge/[0-9]{1,9}|settings|grid|deployment|jobs|workers|history)/?)?)?$","invite":"^/invite/[A-Za-z0-9_-]{32,64}/?$","app":"^/profile/?$","none":"^/project(/|$)"}; for (var i = 0; i < k.length; i++) if (new RegExp(r[k[i]]).test(p)) return k[i]; return 'other'; }
+(function () {
+  var p = location.pathname, r = crankRoute(p), h = document.documentElement;
+  if (r === 'project' || r === 'invite' || r === 'app') h.className = 'proj';
+  else if (p.indexOf('/app/') !== 0 || p.indexOf('.') >= 0) {
+    h.className = 'show';
+    document.title = (r === 'none' ? 'No project here' : 'Page not found') + ' | Crank';
+  }
+})();
 </script></head>
 <body><div id="skel" role="status" aria-label="Loading the project"><div class="sk-head"><div class="sk-wrap"><span class="sk-mark"></span><h1 id="skname">Crank</h1></div></div><div class="sk-main"><div class="sk-cards"><div class="sk-card"></div><div class="sk-card"></div><div class="sk-card"></div></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div><div class="sk-row"></div></div></div><script>try{var skm=/^\/project\/([a-z0-9][a-z0-9-]{0,39})\//.exec(location.pathname),skn=skm&&localStorage.getItem('crank.projname.'+skm[1]);if(skn&&skn.length<=80)document.getElementById('skname').textContent=skn}catch(e){}</script>
 <div class="wrap" id="nf"><nav><a href="/">Crank</a> <a href="/help/">Help</a></nav>
@@ -31,11 +38,20 @@ if (crankRoute(location.pathname) === 'project' || crankRoute(location.pathname)
     // job 20675: the app used to be at /app/; the same address without /app is the real one (the app itself is /dashboard/)
     var rest = location.pathname.slice(4);
     location.replace((rest === '/' ? '/dashboard/' : rest) + location.search + location.hash);
-  } else if (r === 'project' || r === 'invite') {
+  } else if (r === 'project' || r === 'invite' || r === 'app') {
     // job 20675: the app's shell page (published by crank site build) is written into this window; the address stays and the app's router reads it
-    fetch('/shell.html', { cache: 'no-cache' }).then(function (x) { return x.ok ? x.text() : Promise.reject(); }).then(function (html) { document.open(); document.write(html); document.close(); }, function () { document.documentElement.className = ''; document.getElementById('nfp').textContent = 'The page could not be loaded. Check your connection and reload.'; });
+    // job 20800: only if the shell cannot be had are the words shown, and they say the app could not be loaded
+    var fail = function () {
+      document.documentElement.className = 'show';
+      document.title = 'Crank';
+      document.getElementById('nft').textContent = 'The app could not be loaded';
+      document.getElementById('nfp').textContent = 'Check your connection and reload.';
+      var a = document.getElementById('nfa'); a.href = location.href; a.textContent = 'Reload';
+      var d = document.createElement('a'); d.href = '/dashboard/'; d.textContent = 'Go to your dashboard';
+      a.parentNode.appendChild(document.createTextNode(' ')); a.parentNode.appendChild(d);
+    };
+    fetch('/shell.html', { cache: 'no-cache' }).then(function (x) { return x.ok ? x.text() : Promise.reject(); }).then(function (html) { if (html.indexOf('<div id="root"') < 0 && html.indexOf('/assets/') < 0) throw 0; document.open(); document.write(html); document.close(); }).catch(fail);
   } else if (r === 'none') {
-    document.title = 'No project here | Crank';
     document.getElementById('nft').textContent = 'No project here';
     document.getElementById('nfp').textContent = 'This address is not a project.';
     var a = document.getElementById('nfa'); a.href = '/dashboard/'; a.textContent = 'Go to your dashboard';
