@@ -1,0 +1,1 @@
+import{Pt as e,kt as t,mt as n}from"./index-BkZIm0-w.js";var r=n();function i(){let{projectId:n=``}=e();return(0,r.jsx)(t,{to:`/project/${n}/history?show=deployments`,replace:!0})}export{i as default};
