@@ -1,1 +1,0 @@
-import{In as e,Qn as t,rr as n}from"./index--1BJXDqh.js";var r=e();function i(){let{projectId:e=``}=n();return(0,r.jsx)(t,{to:`/project/${e}/history?show=deployments`,replace:!0})}export{i as default};
