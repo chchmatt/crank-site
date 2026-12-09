@@ -1,1 +1,0 @@
-import{Or as e,Qr as t,qr as n}from"./index-CpNAYgCw.js";var r=e();function i(){let{projectId:e=``}=t();return(0,r.jsx)(n,{to:`/project/${e}/history?show=deployments`,replace:!0})}export{i as default};
