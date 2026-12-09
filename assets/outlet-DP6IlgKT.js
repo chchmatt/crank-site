@@ -1,1 +1,0 @@
-import{Qr as e}from"./index-D2NYFd8z.js";var t=()=>e();export{t};
