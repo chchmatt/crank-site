@@ -1,0 +1,1 @@
+import{$r as e,Jr as t,kr as n}from"./index-C5--_4p9.js";var r=n();function i(){let{projectId:n=``}=e();return(0,r.jsx)(t,{to:`/project/${n}/history?show=deployments`,replace:!0})}export{i as default};
