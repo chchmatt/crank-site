@@ -32,7 +32,7 @@ footer.sitefoot{margin-top:48px;padding:0;border-top:1px solid #3a3957;color:#f4
 <h2 id="keep-up-to-date">Keep up to date</h2>
 <p><strong>Keep up to date</strong> (a switch in a lane's settings, off by default) tests the lane again each time its base branch changes while the lane waits to merge. Off, the lane is tested again only when its merge is due. <em>Why off by default:</em> each test uses your computer's processor.</p>
 <h2 id="merge-tests">Merge tests</h2>
-<p><strong>Tests before merge</strong> says what a lane runs before it merges: a quick set or the full set. A lane's own choice beats the project's. You can also ask for a test on its own:</p>
+<p>A lane runs the full tests before it merges. You can also ask for a test on its own:</p>
 <ul><li><strong>Test after current job</strong> runs the full tests once the lane's current job is done, and merges nothing.</li><li><strong>Test and merge after current job</strong> tests and then merges.</li></ul>
 <p>If the tests fail, a fix is made first and the tests run again. See <a href="merging.html#testing-and-merging-on-request">Merging</a>.</p>
 <h2 id="conflicts-and-needs-operator">Conflicts and &quot;Needs operator&quot;</h2>
@@ -42,14 +42,12 @@ footer.sitefoot{margin-top:48px;padding:0;border-top:1px solid #3a3957;color:#f4
 <p>If it says the lane is <strong>not synced with GitHub</strong> or that both sides moved, Crank never forces anything: look at the lane's folder and GitHub, put right which side you want, then try again. See <a href="branches.html">Branches and GitHub</a>.</p>
 <h2 id="base-branches">Base branches</h2>
 <p>Each lane has a <strong>Base branch</strong>, <code>main</code> unless you set another (for example <code>version-2</code>). The lane is started from it, tested against it and merged back into it. A new base branch is made from <code>main</code> once; after that <code>main</code> is never merged into it for you. A job shows <strong>Merged into version-2</strong> when its base is not <code>main</code>. A lane's base cannot be changed once its branch holds built work. See <a href="lane-settings.html#base-branch">Base branch</a> and <a href="merging.html#base-branches-other-than-main">Merging</a>.</p>
-<h2 id="merge-and-deploy">Merge and deploy</h2>
-<p>On the Jobs list, <strong>Merge and deploy...</strong> opens a dialog with three actions:</p>
-<ol><li><strong>Merge:</strong> merges the lanes that need it. You can pick just some lanes.</li><li><strong>Merge and deploy:</strong> merges, then sends a deploy truck once every merge has finished.</li><li><strong>Deploy:</strong> sends only the deploy truck.</li></ol>
-<p>The dialog lets you choose lanes. See <a href="the-jobs-list.html">The Jobs list</a>.</p>
+<h2 id="ship-it">Ship it</h2>
+<p>On the Jobs list and on the Grid, <strong>Ship it...</strong> opens a dialog with a grid of tests (None, Light or Full) and a Merge box for each lane, and a <strong>Deploy</strong> box below it. <strong>Add jobs</strong> adds ordinary jobs for what you ticked: the tests job, then the merge job, then the deploy. See <a href="the-jobs-list.html">The Jobs list</a>.</p>
 <h2 id="the-deploy-truck">The deploy truck</h2>
-<p>A <strong>deploy truck</strong> is the job that deploys. The <strong>Deploy</strong> action of the <strong>Merge and deploy...</strong> dialog sends one, and a small dialog asks which <strong>parts</strong> to deploy:</p>
+<p>A <strong>deploy truck</strong> is the job that deploys. The <strong>Deploy</strong> box of the <strong>Ship it...</strong> dialog adds one, and the deploy goes out in three <strong>parts</strong>:</p>
 <div class="table"><table><thead><tr><th>Part</th><th>What it sends</th></tr></thead><tbody><tr><td><strong>API</strong></td><td>The Crank API, the service every controller and page talks to.</td></tr><tr><td><strong>Website</strong></td><td>The website you are reading: the pages, the help and the app.</td></tr><tr><td><strong>Controller</strong></td><td>Brings the project's folder up to the main branch and restarts the controller on your computer so it runs the new code.</td></tr></tbody></table></div>
-<p>All three are ticked to begin with. You may deploy all three together or one part alone. Two-part choices that leave out only one of the other two are refused, with &quot;choose all three parts, the API and the site, or one part alone&quot;.</p>
+<p>The deploy that <strong>Ship it...</strong> adds sends all three parts together. A deploy truck dragged into a lane from the car park still asks which parts to deploy: all three together or one part alone (a choice that leaves out only one of the other two is refused, with &quot;choose all three parts, the API and the site, or one part alone&quot;).</p>
 <h3 id="the-order">The order</h3>
 <p>The truck goes in a fixed order: it waits until no merge is going, stops the controller, deploys the API and the website, brings the project's folder up to the main branch, starts the controller again, and checks that everything answers with the new version.</p>
 <h3 id="when-does-the-truck-start">When does the truck start?</h3>
