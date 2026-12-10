@@ -1,0 +1,1 @@
+import{yi as e}from"./index-BEIufDGd.js";var t=()=>e();export{t};

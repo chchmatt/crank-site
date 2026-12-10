@@ -1,1 +1,0 @@
-import{li as e}from"./index-DGp8wi6c.js";var t=()=>e();export{t};

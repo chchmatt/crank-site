@@ -1,1 +1,0 @@
-import{Rr as e,ai as t,t as n,ti as r}from"./index-DGp8wi6c.js";var i=e();function a(){let e=n();return(0,i.jsx)(t,{to:r(e,`history`)+`?show=deployments`,replace:!0})}export{a as default};
