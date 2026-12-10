@@ -31,10 +31,11 @@ footer.sitefoot{margin-top:48px;padding:0;border-top:1px solid #3a3957;color:#f4
 <p>How do I make a lane wait for me? Open the lane's settings, choose <strong>Hold</strong>, save. When you are ready, press <strong>Merge now</strong> on the lane's card.</p>
 <h2 id="keep-up-to-date">Keep up to date</h2>
 <p><strong>Keep up to date</strong> (a switch in a lane's settings, off by default) tests the lane again each time its base branch changes while the lane waits to merge. Off, the lane is tested again only when its merge is due. <em>Why off by default:</em> each test uses your computer's processor.</p>
-<h2 id="merge-tests">Merge tests</h2>
-<p>A lane runs the full tests before it merges. You can also ask for a test on its own:</p>
+<h2 id="tests-and-merges">Tests and merges</h2>
+<p>A merge never runs tests: it brings the base in, stops on a clash, and merges. Tests are their own jobs, <strong>Light tests</strong> or <strong>Full tests</strong>, which &quot;Ship it...&quot; adds in front of the merge. Light tests check the files the lane changed (and the type check of the parts it changed); Full tests run the whole suite. You can also ask for a test on its own:</p>
 <ul><li><strong>Test after current job</strong> runs the full tests once the lane's current job is done, and merges nothing.</li><li><strong>Test and merge after current job</strong> tests and then merges.</li></ul>
 <p>If the tests fail, a fix is made first and the tests run again. See <a href="merging.html#testing-and-merging-on-request">Merging</a>.</p>
+<p><em>Why:</em> a test and a merge are different work, so each is its own job you can see, order and re-run.</p>
 <h2 id="conflicts-and-needs-operator">Conflicts and &quot;Needs operator&quot;</h2>
 <p>If a lane's merge hits a clash or a failed check, the merge car tries to fix it itself. If it cannot fix it after its tries (the project's <strong>Merge retries</strong> setting is how many failed merges in a row are allowed), the lane stops and says <strong>Needs operator</strong>, with the reason in plain words. Nothing is lost: the finished jobs stay Built on the lane's branch.</p>
 <p>What do I do?</p>
