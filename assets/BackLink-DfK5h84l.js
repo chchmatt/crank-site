@@ -1,1 +1,0 @@
-import{Jr as e,pi as t}from"./index-BEIufDGd.js";var n=e();function r({to:e,children:r}){return(0,n.jsxs)(t,{className:`backlink`,to:e,children:[(0,n.jsx)(`span`,{"aria-hidden":`true`,children:`← `}),r]})}export{r as t};
