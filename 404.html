@@ -16,11 +16,11 @@
 @media (prefers-reduced-motion:reduce){#skel .sk-card,#skel .sk-row,#skel .sk-mark{animation:none}}
 #page:not([hidden])~#skel,#lost:not([hidden])~#skel,#signinbox:not([hidden])~#skel{display:none}</style><noscript><style>#nf{display:block}</style></noscript>
 <script>
-function crankRoute(p) { p = String(p || ''); var k = ["project", "invite", "app", "none"], r = {"project":"^/project/[a-z0-9][a-z0-9-]{0,39}(?:/(?:(?:job/[0-9]{1,6}|merge/[0-9]{1,9}|settings|grid|deployment|jobs|workers|history)/?)?)?$","invite":"^/invite/[A-Za-z0-9_-]{32,64}/?$","app":"^/profile/?$","none":"^/project(/|$)"}; for (var i = 0; i < k.length; i++) if (new RegExp(r[k[i]]).test(p)) return k[i]; return 'other'; }
+function crankRoute(p) { p = String(p || ''); var k = ["project", "invite", "app", "none"], r = {"project":"^/project/[A-Za-z0-9][A-Za-z0-9-]{0,39}(?:/(?:(?:job/[0-9]{1,6}|merge/[0-9]{1,9}|settings|grid|deployment|jobs|workers|performance|usage|history|heatmap)/?)?)?$","invite":"^/invite/[A-Za-z0-9_-]{32,64}/?$","app":"^/profile/?$","none":"^/project(/|$)"}; for (var i = 0; i < k.length; i++) if (new RegExp(r[k[i]]).test(p)) return k[i]; return 'other'; }
 (function () {
   var p = location.pathname, r = crankRoute(p), h = document.documentElement;
   if (r === 'project' || r === 'invite' || r === 'app') h.className = 'proj';
-  else if (p.indexOf('/app/') !== 0 || p.indexOf('.') >= 0) {
+  else if ((p.indexOf('/app/') !== 0 && !/^[/]docs[/]?$/.test(p)) || p.indexOf('.') >= 0) {
     h.className = 'show';
     document.title = (r === 'none' ? 'No project here' : 'Page not found') + ' | Crank';
   }
@@ -34,7 +34,10 @@ function crankRoute(p) { p = String(p || ''); var k = ["project", "invite", "app
 <script>
 (function () {
   var r = crankRoute(location.pathname);
-  if (location.pathname.indexOf('/app/') === 0 && location.pathname.indexOf('.') < 0) {
+  if (/^[/]docs[/]?$/.test(location.pathname)) {
+    // the help home is /help/; /docs is another way to ask for it
+    location.replace('/help/' + location.search);
+  } else if (location.pathname.indexOf('/app/') === 0 && location.pathname.indexOf('.') < 0) {
     // job 20675: the app used to be at /app/; the same address without /app is the real one (the app itself is /dashboard/)
     var rest = location.pathname.slice(4);
     location.replace((rest === '/' ? '/dashboard/' : rest) + location.search + location.hash);

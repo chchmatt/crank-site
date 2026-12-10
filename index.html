@@ -86,7 +86,11 @@ footer{border-top:1px solid var(--border)}
 footer .wrap{padding-top:36px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 .foot-q{font-weight:600;font-size:18px}
 .foot-mail{color:var(--accent);font-size:18px;text-decoration:none;font-weight:600;display:inline-block;padding:8px 0;min-height:44px}
-.social{display:flex;gap:10px;flex-wrap:wrap}
+.social{display:flex;gap:0 28px;flex-wrap:wrap;align-items:center}
+.foot-group{display:flex;flex-wrap:wrap;align-items:center}
+.foot-link{color:var(--muted);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
+.foot-link+.foot-link::before{content:"\00b7";margin:0 10px;color:var(--muted);display:inline-block}
+.foot-link:hover,.foot-link:focus-visible{color:var(--accent);text-decoration:underline}
 #account{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:flex-end}
 .acct{position:relative}
 .avatar{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font:600 17px Inter,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
@@ -175,7 +179,7 @@ footer .wrap{padding-top:36px;padding-bottom:48px;display:flex;flex-wrap:wrap;ga
 </div>
 <div>
 <h2>What it needs today</h2>
-<p>Everything is built on your own PC or server. You control it from crankbuild.com. It needs Windows (Mac is planned), git, Claude Code and Node 22 or later. Claude can walk you through setup.</p>
+<p>Everything is built on your own PC or server. You control it from crankbuild.com. It needs Windows, git, Claude Code and Node 22 or later. Claude can walk you through setup.</p>
 </div>
 </div>
 </section>
@@ -184,13 +188,10 @@ footer .wrap{padding-top:36px;padding-bottom:48px;display:flex;flex-wrap:wrap;ga
 <footer>
 <div class="wrap">
 <div><div class="foot-q">Have a crank.</div><a class="foot-mail" href="mailto:hello@crankbuild.com">hello@crankbuild.com</a></div>
-<div class="social">
-<a class="btn" href="/help/">Help</a>
-<a class="btn" href="/help/words.html">Glossary</a>
-<a class="btn" href="/privacy.html">Privacy</a>
-<a class="btn" href="https://x.com/crankbuildapp">X &middot; @crankbuildapp</a>
-<a class="btn" href="https://instagram.com/crankbuild">Instagram &middot; @crankbuild</a>
-</div>
+<nav class="social" aria-label="Site links">
+<span class="foot-group"><a class="foot-link" href="/download/">Download</a><a class="foot-link" href="/help/">Help</a><a class="foot-link" href="/help/words.html">Glossary</a><a class="foot-link" href="/privacy.html">Privacy</a></span>
+<span class="foot-group"><a class="foot-link" href="https://x.com/crankbuildapp" title="@crankbuildapp" target="_blank" rel="noopener noreferrer">X</a><a class="foot-link" href="https://instagram.com/crankbuild" title="@crankbuild" target="_blank" rel="noopener noreferrer">Instagram</a></span>
+</nav>
 </div>
 </footer>
 

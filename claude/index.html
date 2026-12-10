@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crank for Claude: one address to read</title><meta name="description" content="One sentence to give Claude Desktop or VS Code so it can plan jobs for Crank.">
+<link rel="canonical" href="https://crankbuild.com/claude">
+<link rel="icon" href="/favicon.ico"><style>*{box-sizing:border-box}body{margin:0;background:#1c1b29;color:#f4efe2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#ff5a36}.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}nav a{margin-right:16px}code,pre{font-family:"JetBrains Mono",Consolas,monospace;background:#2a2940;border-radius:4px}code{padding:1px 5px}pre{padding:12px;overflow:auto}h1{font-size:28px}h2{margin-top:32px}.copy{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#2a2940;border-radius:8px;padding:14px}.copy code{background:none;flex:1;min-width:240px}button{background:#ff5a36;color:#1c1b29;border:0;border-radius:6px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}footer{margin-top:40px;font-size:14px}</style></head>
+<body><div class="wrap"><nav><a href="/">Crank</a><a href="/claude">Claude start page</a><a href="/help/">Help</a></nav>
+<main>
+<h1>Give Claude one address</h1>
+<p>Crank is a build queue: you write jobs, workers build each one on its own git branch, run the checks and merge what passes. Claude Desktop, or the Claude extension in VS Code, can plan those jobs for you once it has read how Crank works.</p>
+<p>Give Claude this one sentence:</p>
+<div class="copy"><code id="sentence">Read https://crankbuild.com/claude/start.md and follow it</code><button type="button" id="copy">Copy</button></div>
+<p id="copied" aria-live="polite"></p>
+<p>Claude reads the page itself and then knows how to plan jobs, ask for job numbers, and walk you through setup.</p>
+<h2>The pages</h2>
+<ul>
+<li><a href="/claude/start.html">Start prompt</a> (<a href="/claude/start.md">as plain text</a>): What Claude needs to know to plan jobs for Crank, in about 400 words.</li>
+<li><a href="/claude/rules.html">Planner rules</a> (<a href="/claude/rules.md">as plain text</a>): The full rules, the same text <code>crank rules</code> prints, with the reasons.</li>
+<li><a href="/claude/setup.html">Setup</a> (<a href="/claude/setup.md">as plain text</a>): From nothing to a first job, one question at a time.</li>
+</ul>
+<script>document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('sentence').textContent;var done=function(m){document.getElementById('copied').textContent=m};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done('Copied.')},function(){done('Select the sentence and copy it.')})}else{done('Select the sentence and copy it.')}});</script>
+</main>
+<footer><a href="/claude">Claude start page</a> &middot; <a href="/">crankbuild.com</a> &middot; <a href="/privacy.html">Privacy</a></footer></div></body></html>

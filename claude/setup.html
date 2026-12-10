@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Setup | Crank for Claude</title><meta name="description" content="From nothing to a first job, one question at a time.">
+<link rel="canonical" href="https://crankbuild.com/claude/setup.html">
+<link rel="icon" href="/favicon.ico"><style>*{box-sizing:border-box}body{margin:0;background:#1c1b29;color:#f4efe2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:#ff5a36}.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}nav a{margin-right:16px}code,pre{font-family:"JetBrains Mono",Consolas,monospace;background:#2a2940;border-radius:4px}code{padding:1px 5px}pre{padding:12px;overflow:auto}h1{font-size:28px}h2{margin-top:32px}.copy{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#2a2940;border-radius:8px;padding:14px}.copy code{background:none;flex:1;min-width:240px}button{background:#ff5a36;color:#1c1b29;border:0;border-radius:6px;padding:8px 16px;font:inherit;font-weight:600;cursor:pointer}footer{margin-top:40px;font-size:14px}</style></head>
+<body><div class="wrap"><nav><a href="/">Crank</a><a href="/claude">Claude start page</a><a href="/help/">Help</a></nav>
+<main>
+<h1 id="setting-up-crank-from-nothing-to-a-first-job">Setting up Crank: from nothing to a first job</h1>
+<p>For Claude to walk a person through. Go one step at a time. At each step say what the command does before you run it, ask the question, and wait for the answer. Number your questions. Never ask the person to paste a key into the chat.</p>
+<h2 id="step-1-what-is-needed">Step 1. What is needed</h2>
+<p>Ask: &quot;Are you on Windows?&quot; Crank runs on Windows with PowerShell 7 (not the older Windows PowerShell 5.1). It needs git, Node 22 or later, and Claude Code signed in. Check each with <code>git --version</code>, <code>node --version</code>, <code>pwsh --version</code> and <code>claude --version</code>. If one is missing, tell the person what to install and stop until it is there. The exact Node requirement is in Crank's <code>package.json</code> under <code>engines</code>.</p>
+<h2 id="step-2-install-the-crank-command">Step 2. Install the crank command</h2>
+<p>Crank is one folder of code with no packages to fetch. From inside that folder, <code>npm link</code> puts the <code>crank</code> command on the PATH. Check with <code>crank help</code>. Crank holds nothing of any project; a command finds its project from the folder it is run in.</p>
+<h2 id="step-3-the-project-folder">Step 3. The project folder</h2>
+<p>Ask: &quot;Which folder is the project? Is it a git repository?&quot; If not, make one with <code>git init</code> (say what it does). Ask: &quot;Does it have a remote on GitHub?&quot; If yes, check with <code>git remote -v</code>. Crank pushes each lane's branch to that remote and keeps the main branch in step with it; with no remote, Crank works locally and says &quot;not synced with GitHub&quot;. Ask: &quot;Which branch is the main branch?&quot; Usually <code>main</code>. That is where finished lanes are merged.</p>
+<h2 id="step-4-the-project-settings">Step 4. The project settings</h2>
+<p>A project has one tracked file at its root, <code>crank.project.json</code>. It holds the project's name, its main branch, its check commands (light checks for each job, full checks before a merge to main) and the other settings. It never holds a secret. A project may add an adapter file of its own for checks that need code. The keys are listed in Crank's <code>docs/project-settings.md</code>. Check the file with <code>node scripts/queue/project.js check</code> from Crank's folder.</p>
+<h2 id="step-5-lanes-and-work-folders">Step 5. Lanes and work folders</h2>
+<p>A lane is a line of work; jobs of one lane are built one after another. Each lane has its own git worktree: a separate work folder beside the project, with a branch of its own (<code>lane-1</code>, <code>lane-2</code> and so on). A worker builds each job on a job branch in that folder, and the job is merged into the lane's branch. When the lane is ready, a merge car merges it to the main branch after the checks pass. So the project's main folder is never edited by a worker or by you: all changes go through jobs.</p>
+<h2 id="step-6-the-api-key">Step 6. The API key</h2>
+<p>The controller talks to the Crank API with a key. The owner makes it with <code>crank api key</code> (the command prints its own usage). The key is kept in a git-ignored file in the project's folder. It is never pasted into a chat, a job or a commit.</p>
+<h2 id="step-7-the-controller">Step 7. The controller</h2>
+<p>Only the owner starts the controller, from the shortcut &quot;Crank - Controller&quot; (a window that stays open) or from the Crank desktop app. You never start it. If it is not running, jobs are written down and wait.</p>
+<h2 id="step-8-a-first-test-job">Step 8. A first test job</h2>
+<p>Give the planner rules to Claude (below), then ask: &quot;What small change would you like as a first job?&quot; Queue it with <code>crank queue add --title &quot;...&quot; --body-file job.md</code>, tell the person the job number, and show them where to watch it on the status page at crankbuild.com.</p>
+<h2 id="giving-claude-the-rules-next-time">Giving Claude the rules next time</h2>
+<ul><li><code>crank rules --install</code> adds a short block to the project's <code>CLAUDE.md</code>.</li><li><code>crank rules --skill</code> prints a skill file for Claude Desktop.</li><li><code>crank rules --claude-md</code> prints the block to paste into a Claude project's instructions.</li></ul>
+<h2 id="what-this-page-does-not-cover">What this page does not cover</h2>
+<p>How a brand-new user gets Crank's folder onto their PC, and how the first project and its <code>crank.project.json</code> are created for them, are not described anywhere in Crank's own files. If the person has neither, ask them to contact the owner rather than guess.</p>
+</main>
+<footer><a href="/claude">Claude start page</a> &middot; <a href="/">crankbuild.com</a> &middot; <a href="/privacy.html">Privacy</a></footer></div></body></html>
