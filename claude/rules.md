@@ -12,7 +12,7 @@ For any session that adds or changes jobs in a Crank project: Claude in VS Code,
 
 4. **A change to the project is a job, never an edit.** Do not edit the project's files in its main folder, and do not commit there. Say what is wanted, queue it as a job, say the job number. A worker builds it on the lane's branch.
 5. **Use the helper commands; they check the rules for you.** Run them in the project's folder (or set `CRANK_PROJECT`):
-   - `crank queue add --title "..." --body-file job.md [--lane N|label] [--size Small|Medium|Large|Huge] [--after N]`
+   - `crank queue add --title "..." --body-file job.md [--lane N|label] [--size Small|Medium|Large|XL|Huge] [--after N]`
    - `crank queue amend N --body-file job.md` (new text for job N) and `crank queue amend N --title "..."`
    - `crank queue cancel N --why "..."`
    - `crank queue move N --before M | --after M | --top | --end`
@@ -30,7 +30,7 @@ For any session that adds or changes jobs in a Crank project: Claude in VS Code,
 | no lane at all | the one open lane named by its label or key as a whole word in the first line of the title ("Site: ..."); otherwise the open lane with the fewest open jobs | a lane given always wins, and a job that already has a lane is never moved |
 
 8. **A title is one line of at most 200 characters.** Put the detail in the body. Write the body so a builder can do the job alone: what, where, how it is tested, and what is left out.
-9. **Sizes** are Small, Medium, Large or Huge (any letter case; stored right). A size is a guess for the estimate, not a promise.
+9. **Sizes** are Small, Medium, Large, XL or Huge (any letter case; stored right; XL is the rare extra large job, about twice a Large, shown as the pill XL in the Jobs list). A size is a guess for the estimate, not a promise.
 10. **Jobs of one lane never conflict if you keep them apart.** A lane builds its jobs one after another; two jobs in two lanes must not change the same files. If one job needs another, say `--after N`; do not rely on the order.
 11. **A batch is atomic.** One command file with several commands is applied whole or not at all: any refusal leaves everything as it was and lists each refusal with its position. Put jobs that must go together in one file.
 12. **Cancel of a Done job is refused.** Cancel before it is built; after that, add a new job (and say `Replaces` in its body).
