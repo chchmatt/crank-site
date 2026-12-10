@@ -21,7 +21,7 @@ footer.sitefoot{margin-top:48px;padding:0;border-top:1px solid #3a3957;color:#f4
 <ul><li><strong>All:</strong> merges and deployments together, in time order.</li><li><strong>Merges:</strong> only merges.</li><li><strong>Deployments:</strong> only deployments.</li></ul>
 <p>The chip you choose is kept in the page address (<code>?show=merges</code> or <code>?show=deployments</code>), so a link shows the same view to the person you send it to. An older address that opened the Deployment page now opens History with the <strong>Deployments</strong> chip.</p>
 <h2 id="a-merge-row">A merge row</h2>
-<p>A merge row shows the merge number (&quot;Merge 399&quot;), the lane, the base branch it went into, the jobs it carried (each a link to its job page), when it happened, how long its tests took and its result. A merge that did not go in says so: <strong>Backfire</strong> (the checks failed, a conflict, or it was refused), and the lane's <strong>Backfire</strong> light is lit until that lane's next merge goes in.</p>
+<p>A merge row shows the job (a link to its job page), the job's title, the lane, the base branch it went into, the commit, the jobs it carried, when it started, how long it took and its result. A merge that did not go in says so: <strong>Backfire</strong> (the checks failed, a conflict, or it was refused), and the lane's <strong>Backfire</strong> light is lit until that lane's next merge goes in.</p>
 <h2 id="a-deployment-row">A deployment row</h2>
 <p>A deployment row shows which parts were deployed, the result, the version, and the time the run really ended (not the time Crank noticed it). A failed deployment shows a warning mark and is never shown as a good one.</p>
 <h2 id="sorting-and-paging">Sorting and paging</h2>
