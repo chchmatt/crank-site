@@ -1,0 +1,1 @@
+import{si as e}from"./index-CPHm4n70.js";var t=()=>e();export{t};

@@ -1,0 +1,1 @@
+import{$r as e,Ir as t,ri as n,t as r}from"./index-CPHm4n70.js";var i=t();function a(){let t=r();return(0,i.jsx)(n,{to:e(t,`history`)+`?show=deployments`,replace:!0})}export{a as default};
