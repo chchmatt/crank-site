@@ -1,0 +1,1 @@
+import{Ki as e}from"./index-Bc0RAkY3.js";var t=()=>e();export{t};
