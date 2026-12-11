@@ -1,0 +1,1 @@
+import{Pi as e,_i as t,t as n,zi as r}from"./index-WlrZ7LDH.js";var i=t();function a(){let t=n();return(0,i.jsx)(r,{to:e(t,`history`)+`?show=deployments`,replace:!0})}export{a as default};
