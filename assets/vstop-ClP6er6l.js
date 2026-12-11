@@ -1,1 +1,0 @@
-import"./index-TcCBNy2M.js";var e=e=>e===``||e===`owner`||e===`operator`;export{e as t};

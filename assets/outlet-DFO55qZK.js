@@ -1,1 +1,0 @@
-import{Ki as e}from"./index-TcCBNy2M.js";var t=()=>e();export{t};
