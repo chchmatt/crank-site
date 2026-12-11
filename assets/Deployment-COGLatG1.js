@@ -1,1 +1,0 @@
-import{Zr as e,mi as t,t as n,vi as r}from"./index-Vyp-lhHw.js";var i=e();function a(){let e=n();return(0,i.jsx)(r,{to:t(e,`history`)+`?show=deployments`,replace:!0})}export{a as default};

@@ -7,8 +7,8 @@
 <title>Crank</title>
 <link rel="icon" href="/favicon.ico">
 <style>body{color:#f4efe2;background:#1c1b29;margin:0;font:15px/1.4 Inter,Segoe UI,system-ui,-apple-system,Roboto,sans-serif}.banner{border-bottom:1px solid #3a3957;padding:16px 24px}.banner h1{margin:0;font-size:17px;font-weight:600}.page{max-width:1160px;margin:0 auto;padding:16px}.skel .row{background:#25243a;border-radius:6px;height:34px;margin-bottom:8px}</style>
-  <script type="module" crossorigin src="/assets/index-Vyp-lhHw.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DEIgT1bG.css">
+  <script type="module" crossorigin src="/assets/index-iNPoFI3Q.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DQPafd5s.css">
 </head>
 <body>
 <div id="root">
@@ -16,6 +16,22 @@
   <div class="banner"><h1>Crank</h1></div>
   <div class="page skel" aria-busy="true" aria-label="Loading"><div class="row"></div><div class="row"></div><div class="row"></div></div>
 </div>
+<script>
+/* job 21556: on a project's address the first frame already has the project page's shape (a tab row's height and as many rows as were last shown), so the app's own loading frame replaces it without a jump */
+(function () {
+  try {
+    var m = /^\/project\/([^/?#]+)/.exec(location.pathname);
+    if (!m) return;
+    var page = document.querySelector('.page.skel');
+    var n = parseInt(localStorage.getItem('crank.rows.' + m[1]), 10);
+    n = n >= 1 && n <= 14 ? n : 6;
+    var tabs = document.createElement('div');
+    tabs.style.minHeight = '44px';
+    page.parentNode.insertBefore(tabs, page);
+    while (page.children.length < n) { var r = document.createElement('div'); r.className = 'row'; page.appendChild(r); }
+  } catch (e) { /* (the plain first frame stays) */ }
+})();
+</script>
 <script src="/vendor/msal-browser.min.js"></script>
 </body>
 </html>
