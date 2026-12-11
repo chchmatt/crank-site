@@ -1,1 +1,0 @@
-import"./index-C6c3ic5f.js";var e=e=>e===``||e===`owner`||e===`operator`;export{e as t};
