@@ -1,1 +1,0 @@
-import{Ki as e}from"./index-DMJ8ETJs.js";var t=()=>e();export{t};
