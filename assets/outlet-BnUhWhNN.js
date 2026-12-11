@@ -1,0 +1,1 @@
+import{Vi as e}from"./index-2lVKKele.js";var t=()=>e();export{t};
