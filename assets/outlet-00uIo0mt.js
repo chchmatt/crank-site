@@ -1,0 +1,1 @@
+import{Ti as e}from"./index-BjuEZOQn.js";var t=()=>e();export{t};
