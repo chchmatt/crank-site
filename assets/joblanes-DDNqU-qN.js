@@ -1,1 +1,0 @@
-var e=e=>Array.isArray(e)?e:[];function t(t){let n=t&&t.numberedLanes||{};return e(n.lanes??n.topics).map(e=>({lane:String(e.n),label:String(e.label??``),open:e.closed!==!0&&e.open!==!1}))}function n(e,t){return t!==`owner`&&t!==`operator`?!1:[`waiting`,`queued`,`paused`,`parked`,`backlog`,`discussing`,`ready`].includes(String(e??``).toLowerCase())}export{t as n,n as t};
