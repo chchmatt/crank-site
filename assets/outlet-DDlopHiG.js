@@ -1,0 +1,1 @@
+import{zi as e}from"./index-SKXNxhR-.js";var t=()=>e();export{t};

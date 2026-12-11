@@ -1,0 +1,1 @@
+import{Ai as e,Fi as t,pi as n,t as r}from"./index-SKXNxhR-.js";var i=n();function a(){let n=r();return(0,i.jsx)(t,{to:e(n,`history`)+`?show=deployments`,replace:!0})}export{a as default};
