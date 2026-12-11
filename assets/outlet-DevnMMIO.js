@@ -1,1 +1,0 @@
-import{Ki as e}from"./index-DtDgKSo_.js";var t=()=>e();export{t};
