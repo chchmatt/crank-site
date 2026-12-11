@@ -1,0 +1,1 @@
+import{Hi as e,Li as t,bi as n,t as r}from"./index-DtDgKSo_.js";var i=n();function a(){let n=r();return(0,i.jsx)(e,{to:t(n,`history`)+`?show=deployments`,replace:!0})}export{a as default};
