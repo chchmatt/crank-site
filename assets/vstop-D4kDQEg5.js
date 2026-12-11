@@ -1,0 +1,1 @@
+import"./index-Byz6mH24.js";var e=e=>e===``||e===`owner`||e===`operator`;export{e as t};

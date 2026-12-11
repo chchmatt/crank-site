@@ -1,0 +1,1 @@
+import{Wi as e}from"./index-Byz6mH24.js";var t=()=>e();export{t};
