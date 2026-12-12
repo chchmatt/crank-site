@@ -1,1 +1,0 @@
-import{qi as e}from"./index-Cmgw7ngw.js";var t=()=>e();export{t};
