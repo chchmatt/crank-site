@@ -1,0 +1,1 @@
+import{ta as e}from"./index-PLl2Wqp5.js";var t=()=>e();export{t};

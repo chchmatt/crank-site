@@ -1,0 +1,1 @@
+import{ki as e}from"./index-PLl2Wqp5.js";var t=e();function n({label:e}){return(0,t.jsx)(`span`,{className:`spinner`,role:e?`status`:void 0,"aria-label":e,"aria-hidden":!e||void 0})}function r({words:e}){return(0,t.jsxs)(t.Fragment,{children:[(0,t.jsx)(n,{}),` `+e]})}export{n,r as t};
