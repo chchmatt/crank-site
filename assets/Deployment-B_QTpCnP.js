@@ -1,0 +1,1 @@
+import{na as e,sa as t,t as n,zi as r}from"./index-8iBb1XQg.js";var i=r();function a(){let r=n();return(0,i.jsx)(t,{to:e(r,`history`)+`?show=deployments`,replace:!0})}export{a as default};

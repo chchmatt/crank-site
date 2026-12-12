@@ -1,1 +1,0 @@
-import{Ki as e,Zi as t,ki as n,t as r}from"./index-PLl2Wqp5.js";var i=n();function a(){let n=r();return(0,i.jsx)(t,{to:e(n,`history`)+`?show=deployments`,replace:!0})}export{a as default};

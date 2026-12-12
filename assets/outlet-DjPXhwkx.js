@@ -1,0 +1,1 @@
+import{da as e}from"./index-8iBb1XQg.js";var t=()=>e();export{t};
