@@ -1,1 +1,0 @@
-import{Ki as e}from"./index-XLUPtb_u.js";var t=()=>e();export{t};

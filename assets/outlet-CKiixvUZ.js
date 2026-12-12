@@ -1,0 +1,1 @@
+import{Ki as e}from"./index-aAWQRmQl.js";var t=()=>e();export{t};
