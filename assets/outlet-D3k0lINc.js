@@ -1,0 +1,1 @@
+import{ta as e}from"./index-CWTPAsIJ.js";var t=()=>e();export{t};
