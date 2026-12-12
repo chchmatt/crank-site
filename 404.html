@@ -16,7 +16,7 @@
 @media (prefers-reduced-motion:reduce){#skel .sk-card,#skel .sk-row,#skel .sk-mark{animation:none}}
 #page:not([hidden])~#skel,#lost:not([hidden])~#skel,#signinbox:not([hidden])~#skel{display:none}</style><noscript><style>#nf{display:block}</style></noscript>
 <script>
-function crankRoute(p) { p = String(p || ''); var k = ["project", "invite", "app", "none"], r = {"project":"^/project/[A-Za-z0-9][A-Za-z0-9-]{0,39}(?:/(?:(?:job/[0-9]{1,6}|merge/[0-9]{1,9}|settings|grid|deployment|jobs|workers|performance|usage|history|heatmap)/?)?)?$","invite":"^/invite/[A-Za-z0-9_-]{32,64}/?$","app":"^/profile/?$","none":"^/project(/|$)"}; for (var i = 0; i < k.length; i++) if (new RegExp(r[k[i]]).test(p)) return k[i]; return 'other'; }
+function crankRoute(p) { p = String(p || ''); var k = ["project", "invite", "app", "none"], r = {"project":"^/project/[A-Za-z0-9][A-Za-z0-9-]{0,39}(?:/(?:(?:job/[0-9]{1,6}|merge/[0-9]{1,9}|settings(?:/(?:lanes|members|api-keys|scripts|repeating-jobs))?|grid|deployment|jobs|workers|performance|usage|history|heatmap)/?)?)?$","invite":"^/invite/[A-Za-z0-9_-]{32,64}/?$","app":"^/profile/?$","none":"^/project(/|$)"}; for (var i = 0; i < k.length; i++) if (new RegExp(r[k[i]]).test(p)) return k[i]; return 'other'; }
 (function () {
   var p = location.pathname, r = crankRoute(p), h = document.documentElement;
   if (r === 'project' || r === 'invite' || r === 'app') h.className = 'proj';
