@@ -1,0 +1,1 @@
+import{Wa as e}from"./index-D2vzq2St.js";var t=()=>e();export{t};
