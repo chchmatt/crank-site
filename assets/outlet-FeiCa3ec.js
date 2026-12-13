@@ -1,0 +1,1 @@
+import{Ja as e}from"./index-BpQ66KaP.js";var t=()=>e();export{t};
