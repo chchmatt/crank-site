@@ -1,1 +1,0 @@
-import{Ya as e}from"./index-Bmhzo2RI.js";var t=()=>e();export{t};
