@@ -1,0 +1,1 @@
+import"./index-DP3Grgej.js";var e=e=>e===``||e===`owner`||e===`operator`;export{e as t};

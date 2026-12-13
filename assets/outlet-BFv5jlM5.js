@@ -1,0 +1,1 @@
+import{Ja as e}from"./index-DP3Grgej.js";var t=()=>e();export{t};

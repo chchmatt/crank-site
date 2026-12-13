@@ -1,0 +1,1 @@
+import{Sa as e,Wa as t,i as n,za as r}from"./index-DP3Grgej.js";var i=e();function a(){let e=n();return(0,i.jsx)(t,{to:r(e,`history`)+`?show=deployments`,replace:!0})}export{a as default};
