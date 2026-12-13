@@ -1,0 +1,1 @@
+import{Ba as e,Ca as t,Ga as n,i as r}from"./index-Bmhzo2RI.js";var i=t();function a(){let t=r();return(0,i.jsx)(n,{to:e(t,`history`)+`?show=deployments`,replace:!0})}export{a as default};

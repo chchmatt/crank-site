@@ -1,0 +1,1 @@
+import"./index-Bmhzo2RI.js";var e=e=>e===``||e===`owner`||e===`operator`;export{e as t};
