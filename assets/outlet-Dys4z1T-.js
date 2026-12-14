@@ -1,1 +1,0 @@
-import{Xa as e}from"./index-Dax2jqkF.js";var t=()=>e();export{t};

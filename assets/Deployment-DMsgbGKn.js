@@ -1,1 +1,0 @@
-import{Ca as e,Ka as t,Va as n,i as r}from"./index-Dax2jqkF.js";var i=e();function a(){let e=r();return(0,i.jsx)(t,{to:n(e,`history`)+`?show=deployments`,replace:!0})}export{a as default};

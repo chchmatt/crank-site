@@ -1,0 +1,1 @@
+import{Fa as e}from"./index-DjdoMSqn.js";var t=()=>e();export{t};
