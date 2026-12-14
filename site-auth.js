@@ -1,32 +1,15 @@
-// The top right corner of the home page (job 213): "Sign in" when nobody is signed in, an avatar menu (Dashboard, Sign out) when someone is.
-// No token is read or written here. The sign-in library (/vendor/msal-browser.min.js) keeps the signed-in person in this tab's session storage; this file only looks for
-// its account entry there (a name and a sign-in name, never a token), so signed-out visitors never download the library. The library is loaded only when
-// a person presses Sign out.
+// The top right corner of the home page (job 213): "Sign in" when nobody is signed in, an avatar menu (Dashboard) when someone is.
+// Job 22052: the email code is the only sign-in. This file reads no token and no account: it looks only at the small flag the app sets when a person signs in ("crank.signedIn" in local storage),
+// and nothing else. Signing out is in the app's own account menu (the Dashboard).
 (function () {
   'use strict';
   var slot = document.getElementById('account');
   if (!slot) return;
-  var CFG = { authority: 'https://crankbuild.ciamlogin.com/crankbuild.onmicrosoft.com', clientId: '3c327f1c-d6e8-48f0-824b-adbee2091b04' };
-
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
 
-  /** The signed-in person's account entry from this tab's session storage (name and sign-in name only), or null. */
+  /** Whether the app has set its signed-in flag in this browser (no name, no address, no token). */
   function readAccount() {
-    try {
-      var keys = JSON.parse(sessionStorage.getItem('msal.account.keys') || 'null');
-      if (!Array.isArray(keys)) {
-        keys = [];
-        for (var i = 0; i < sessionStorage.length; i++) {
-          var k = sessionStorage.key(i);
-          if (/^msal\.\d+\.account\.keys$/.test(k)) keys = keys.concat(JSON.parse(sessionStorage.getItem(k) || '[]'));
-        }
-      }
-      for (var j = 0; j < keys.length; j++) {
-        var a = JSON.parse(sessionStorage.getItem(keys[j]) || 'null');
-        if (a && (a.homeAccountId || a.username)) return { name: String(a.name || ''), username: String(a.username || '') };
-      }
-    } catch (e) { /* storage blocked or unreadable: treated as signed out */ }
-    return null;
+    try { return localStorage.getItem('crank.signedIn') === '1' ? { name: '', username: '' } : null; } catch (e) { return null; } // (storage blocked or unreadable: treated as signed out)
   }
 
   function initial(a) {
@@ -43,27 +26,6 @@
   }
 
   var SILHOUETTE = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="currentColor"/></svg>';
-
-  function signOut() {
-    var s = document.createElement('script');
-    s.src = '/vendor/msal-browser.min.js';
-    s.onload = function () {
-      try {
-        var app = new window.msal.PublicClientApplication({
-          auth: { clientId: CFG.clientId, authority: CFG.authority, knownAuthorities: [new URL(CFG.authority).host], redirectUri: location.origin + '/signed-in', postLogoutRedirectUri: location.origin + '/' },
-          cache: { cacheLocation: 'sessionStorage' }
-        });
-        Promise.resolve(app.initialize ? app.initialize() : null).then(function () {
-          var acc = app.getAllAccounts()[0];
-          var req = { account: acc };
-          if (acc && typeof acc.idToken === 'string' && acc.idToken) req.idTokenHint = acc.idToken;
-          return acc ? app.logoutRedirect(req) : null;
-        }).then(function () { }, function () { location.href = '/dashboard/'; });
-      } catch (e) { location.href = '/dashboard/'; }
-    };
-    s.onerror = function () { location.href = '/dashboard/'; };
-    document.head.appendChild(s);
-  }
 
   function drawSignedIn(acct) {
     slot.textContent = '';
@@ -85,13 +47,11 @@
     menu.hidden = true;
     var dash = el('a', '', 'Dashboard');
     dash.href = '/dashboard/'; dash.setAttribute('role', 'menuitem');
-    var out = el('button', '', 'Sign out');
-    out.type = 'button'; out.setAttribute('role', 'menuitem');
-    menu.appendChild(dash); menu.appendChild(out);
+    menu.appendChild(dash);
     wrap.appendChild(btn); wrap.appendChild(menu);
     slot.appendChild(wrap);
 
-    var list = [dash, out];
+    var list = [dash];
     function open() { menu.hidden = false; btn.setAttribute('aria-expanded', 'true'); }
     function close(focusBtn) { menu.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (focusBtn) btn.focus(); }
     btn.addEventListener('click', function () { if (menu.hidden) { open(); dash.focus(); } else close(false); });
@@ -104,7 +64,6 @@
       else if (e.key === 'Tab') close(false);
     });
     document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(false); });
-    out.addEventListener('click', function () { out.disabled = true; out.textContent = 'Signing out...'; signOut(); });
   }
 
   function draw() { var a = readAccount(); if (a) drawSignedIn(a); else drawSignedOut(); }
