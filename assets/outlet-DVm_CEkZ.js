@@ -1,0 +1,1 @@
+import{Wa as e}from"./index-B15GIWkd.js";var t=()=>e();export{t};
