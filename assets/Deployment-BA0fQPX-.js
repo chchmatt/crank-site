@@ -1,1 +1,0 @@
-import{Ea as e,ca as t,i as n,ja as r}from"./index-DjdoMSqn.js";var i=t();function a(){let t=n();return(0,i.jsx)(r,{to:e(t,`history`)+`?show=deployments`,replace:!0})}export{a as default};
