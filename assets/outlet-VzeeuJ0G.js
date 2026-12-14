@@ -1,0 +1,1 @@
+import{Ga as e}from"./index-D0IEiTr1.js";var t=()=>e();export{t};
