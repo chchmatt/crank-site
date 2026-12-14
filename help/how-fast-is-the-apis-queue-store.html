@@ -17,17 +17,17 @@ footer.sitefoot{margin-top:48px;padding:0;border-top:1px solid #3a3957;color:#f4
 <h1 id="how-fast-is-the-apis-queue-store">How fast is the API's queue store</h1>
 <p>Crank keeps the working queue (the jobs, the lanes and their order) in the API's own storage, and every change to it is one small, all-or-nothing write. How quickly that write finishes decides how fast a click on the status page reaches the queue. You can measure it from your own PC with one command.</p>
 <h2 id="measure-it">Measure it</h2>
-<p>Type this on the PC where your controller runs:</p>
+<p>Type this on a computer where you are signed in with <code>crank worker login</code>:</p>
 <pre><code>crank api measure</code></pre>
 <p>Crank asks the API to do 20 test writes on its real storage (a dummy row, removed afterwards: no project is touched) and tells you in plain words:</p>
 <ul><li>how many writes were done;</li><li>for <strong>one lane</strong> and for <strong>two lanes together</strong>, the middle time and the slowest time;</li><li>how many writes had to try again because another write got in first;</li><li>a short verdict.</li></ul>
 <p>Use <code>crank api measure --count 40</code> for more writes (1 to 60). Use <code>crank api measure --whatif</code> to see what it would call without calling anything.</p>
 <p><em>Why:</em> one run gives a handful of times, and a handful is not a promise. The middle time is what you will usually feel; the slowest is the worst of this run.</p>
 <h2 id="who-can-run-it">Who can run it</h2>
-<p>Only the platform owner. Crank uses the controller's key on that PC and never prints it. If the key is not the platform owner's, the command says so in one sentence and does nothing.</p>
+<p>Only the platform owner. Crank uses the worker's sign-in on that computer and never prints it. If the key is not the platform owner's, the command says so in one sentence and does nothing.</p>
 <h2 id="reading-the-verdict">Reading the verdict</h2>
 <p>Crank has set no limit for the middle time, so the verdict says &quot;no limit set&quot; and leaves the judging to you. It does tell you when the slowest write was at or over 5 seconds, the time Crank already calls a slow call. A slow first run can be the API waking up: run it twice and look at the second.</p>
 <h2 id="where-to-go-next">Where to go next</h2>
-<ul><li>A slow call anywhere else: <code>crank api ping</code> shows where the time goes.</li><li>The keys: <a href="api-keys-and-controllers.html">API keys and controllers</a>.</li></ul>
+<ul><li>A slow call anywhere else: <code>crank api ping</code> shows where the time goes.</li><li>The keys: <a href="api-keys-and-controllers.html">API keys</a>.</li></ul>
 </main>
 </div><footer class="sitefoot"><div class="foot-wrap"><div><div class="foot-q">Have a crank.</div><a class="foot-mail" href="mailto:hello@crankbuild.com">hello@crankbuild.com</a></div><div class="social"><a class="btn" href="/download/">Download</a><a class="btn" href="/help/">Help</a><a class="btn" href="/help/words.html">Glossary</a><a class="btn" href="/privacy.html">Privacy</a><a class="btn" href="https://x.com/crankbuildapp">X &middot; @crankbuildapp</a><a class="btn" href="https://instagram.com/crankbuild">Instagram &middot; @crankbuild</a></div></div></footer></body></html>
