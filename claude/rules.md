@@ -69,7 +69,7 @@ A command file is written to `queue/inbox/<id>.json` (a temporary file, then a r
 
 26. Say the job number, title and lane (number and label) for each job added, and the refusal for each one refused, in plain words.
 27. If the controller is not running, say so once: the job is written and starts when the owner starts the controller.
-28. Cross-check a rule you are unsure of against `docs/build-controller.md` (the commands table) and the job's own text; a tool that refuses is right over a rule you remember.
+28. Cross-check a rule you are unsure of against `docs/crank-api.md` (the commands) and the job's own text; a tool that refuses is right over a rule you remember.
 
 ## Why the rules are what they are
 

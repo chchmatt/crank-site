@@ -1,18 +1,6 @@
 {
-  "latest": "2026.12.8",
+  "latest": "2026.12.9",
   "minimum": "2026.12.1",
   "downloadUrl": "https://crankbuild.com/download.html",
-  "builtAt": "2026-12-14T09:57:40.896Z",
-  "installer": {
-    "version": "2026.12.8",
-    "file": "updates/Crank-Setup-2026.12.8.exe",
-    "sha512": "t4OJaR6fccRl1Jd/SKbPgQizik1dKWwr/kL7n3RvJxENE4qF3hVeJHMTU/XETQruB3Bu3bBcHmaji+1TzGZyyw==",
-    "size": 102242982,
-    "commit": "fed1ef2d25e43cdc7542e9759e46ce5dc8d6faf9",
-    "sha256": "100eda972ff7fdb96a013959e9d1a87ab19eba926db1412611d687d1bcb52706",
-    "signature": {
-      "signed": false,
-      "signatureNote": "The setup file is not signed yet."
-    }
-  }
+  "builtAt": "2026-12-14T12:34:08.066Z"
 }
