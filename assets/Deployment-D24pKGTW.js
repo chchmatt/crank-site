@@ -1,1 +1,0 @@
-import{Da as e,Ma as t,i as n,la as r}from"./index-DEYwlOr2.js";var i=r();function a(){let r=n();return(0,i.jsx)(t,{to:e(r,`history`)+`?show=deployments`,replace:!0})}export{a as default};

@@ -1,0 +1,1 @@
+import{Ea as e,i as t,ja as n,la as r}from"./index-C1X-yUEr.js";var i=r();function a(){let r=t();return(0,i.jsx)(n,{to:e(r,`history`)+`?show=deployments`,replace:!0})}export{a as default};

@@ -1,1 +1,0 @@
-import{Ia as e}from"./index-DEYwlOr2.js";var t=()=>e();export{t};

@@ -1,0 +1,1 @@
+import{Fa as e}from"./index-C1X-yUEr.js";var t=()=>e();export{t};
