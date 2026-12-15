@@ -1,1 +1,0 @@
-import{vo as e}from"./index-2C-7_Iki.js";var t=()=>e();export{t};
