@@ -1,0 +1,1 @@
+import{yo as e}from"./index-BAddzWUf.js";var t=()=>e();export{t};
