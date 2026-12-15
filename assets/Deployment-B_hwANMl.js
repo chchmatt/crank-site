@@ -1,1 +1,0 @@
-import{Ha as e,La as t,ba as n,i as r}from"./index-CC3GlWkk.js";var i=n();function a(){let n=r();return(0,i.jsx)(e,{to:t(n,`history`)+`?show=deployments`,replace:!0})}export{a as default};

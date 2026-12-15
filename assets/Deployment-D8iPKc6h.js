@@ -1,0 +1,1 @@
+import{Ha as e,ao as t,i as n,uo as r}from"./index-CwIMEBel.js";var i=e();function a(){let e=n();return(0,i.jsx)(r,{to:t(e,`history`)+`?show=deployments`,replace:!0})}export{a as default};

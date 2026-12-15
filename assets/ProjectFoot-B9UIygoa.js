@@ -1,1 +1,0 @@
-import{ba as e}from"./index-CC3GlWkk.js";var t=e();function n({summary:e}){let n=Number(e?.eventsQueued);return!Number.isFinite(n)||n<=20?null:(0,t.jsx)(`div`,{className:`projfoot`,"aria-label":`Project footer`,children:(0,t.jsxs)(`div`,{className:`leaseline`,role:`status`,children:[n,` events are waiting to reach the API`]})})}export{n as default};

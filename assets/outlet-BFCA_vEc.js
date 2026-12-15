@@ -1,1 +1,0 @@
-import{Ka as e}from"./index-CC3GlWkk.js";var t=()=>e();export{t};
