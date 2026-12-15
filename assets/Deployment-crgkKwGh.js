@@ -1,0 +1,1 @@
+import{Ga as e,a as t,co as n,po as r}from"./index-Bj5x4vfM.js";var i=e();function a(){let e=t();return(0,i.jsx)(r,{to:n(e,`history`)+`?show=deployments`,replace:!0})}export{a as default};
