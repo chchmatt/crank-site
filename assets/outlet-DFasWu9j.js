@@ -1,1 +1,0 @@
-import{mo as e}from"./index-CwIMEBel.js";var t=()=>e();export{t};
