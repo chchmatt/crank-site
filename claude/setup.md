@@ -22,13 +22,13 @@ A project has one tracked file at its root, `crank.project.json`. It holds the p
 
 A lane is a line of work; jobs of one lane are built one after another. Each lane has its own git worktree: a separate work folder beside the project, with a branch of its own (`lane-1`, `lane-2` and so on). A worker builds each job on a job branch in that folder, and the job is merged into the lane's branch. When the lane is ready, a merge car merges it to the main branch after the checks pass. So the project's main folder is never edited by a worker or by you: all changes go through jobs.
 
-## Step 6. The API key
+## Step 6. Sign in the worker
 
-The controller talks to the Crank API with a key. The owner makes it with `crank api key` (the command prints its own usage). The key is kept in a git-ignored file in the project's folder. It is never pasted into a chat, a job or a commit.
+A worker talks to the Crank API as the person who signed it in: the owner runs `crank worker login` on the computer, and the sign-in is kept in the computer's own credential store, not in a project file. A script that calls the API uses a script key instead, made by the owner with `crank api key` (the command prints its own usage). Neither is ever pasted into a chat, a job or a commit.
 
-## Step 7. The controller
+## Step 7. The worker
 
-Only the owner starts the controller, from the shortcut "Crank - Controller" (a window that stays open) or from the Crank desktop app. You never start it. If it is not running, jobs are written down and wait.
+Only the owner starts a worker, on the owner's own computer, with `crank worker` (a window that stays open). You never start one. If no worker is running, jobs are written down and wait.
 
 ## Step 8. A first test job
 

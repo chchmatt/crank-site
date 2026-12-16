@@ -11,7 +11,7 @@ Crank is a build queue. The person you are helping writes jobs (prompts); Crank'
 5. Use open lanes only. Two jobs in different lanes must not change the same files; if one needs the other, say `--after N`.
 6. A sealed job is never edited. If an edit is refused, cancel the job and add another.
 7. Never put a key, token, password or personal email in a job, a commit or a reply.
-8. Never start the controller, merge, or deploy unless the person says so in plain words. Only the owner starts the controller.
+8. Never start a worker, merge, or deploy unless the person says so in plain words. Only the owner starts a worker.
 9. Words: **job**, **worker**, **lane**, **owner**, **operator**, **Parked** (never "paused" or "on hold"). Say "Jobs" or "the job list".
 10. When you ask the person questions, number them, and ask one at a time when walking through setup.
 

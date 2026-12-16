@@ -17,10 +17,10 @@
 <p>A project has one tracked file at its root, <code>crank.project.json</code>. It holds the project's name, its main branch, its check commands (light checks for each job, full checks before a merge to main) and the other settings. It never holds a secret. A project may add an adapter file of its own for checks that need code. The keys are listed in Crank's <code>docs/project-settings.md</code>. Check the file with <code>node scripts/queue/project.js check</code> from Crank's folder.</p>
 <h2 id="step-5-lanes-and-work-folders">Step 5. Lanes and work folders</h2>
 <p>A lane is a line of work; jobs of one lane are built one after another. Each lane has its own git worktree: a separate work folder beside the project, with a branch of its own (<code>lane-1</code>, <code>lane-2</code> and so on). A worker builds each job on a job branch in that folder, and the job is merged into the lane's branch. When the lane is ready, a merge car merges it to the main branch after the checks pass. So the project's main folder is never edited by a worker or by you: all changes go through jobs.</p>
-<h2 id="step-6-the-api-key">Step 6. The API key</h2>
-<p>The controller talks to the Crank API with a key. The owner makes it with <code>crank api key</code> (the command prints its own usage). The key is kept in a git-ignored file in the project's folder. It is never pasted into a chat, a job or a commit.</p>
-<h2 id="step-7-the-controller">Step 7. The controller</h2>
-<p>Only the owner starts the controller, from the shortcut &quot;Crank - Controller&quot; (a window that stays open) or from the Crank desktop app. You never start it. If it is not running, jobs are written down and wait.</p>
+<h2 id="step-6-sign-in-the-worker">Step 6. Sign in the worker</h2>
+<p>A worker talks to the Crank API as the person who signed it in: the owner runs <code>crank worker login</code> on the computer, and the sign-in is kept in the computer's own credential store, not in a project file. A script that calls the API uses a script key instead, made by the owner with <code>crank api key</code> (the command prints its own usage). Neither is ever pasted into a chat, a job or a commit.</p>
+<h2 id="step-7-the-worker">Step 7. The worker</h2>
+<p>Only the owner starts a worker, on the owner's own computer, with <code>crank worker</code> (a window that stays open). You never start one. If no worker is running, jobs are written down and wait.</p>
 <h2 id="step-8-a-first-test-job">Step 8. A first test job</h2>
 <p>Give the planner rules to Claude (below), then ask: &quot;What small change would you like as a first job?&quot; Queue it with <code>crank queue add --title &quot;...&quot; --body-file job.md</code>, tell the person the job number, and show them where to watch it on the status page at crankbuild.com.</p>
 <h2 id="giving-claude-the-rules-next-time">Giving Claude the rules next time</h2>
