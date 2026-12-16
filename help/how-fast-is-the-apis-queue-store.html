@@ -24,7 +24,7 @@ footer.sitefoot{margin-top:48px;padding:0;border-top:1px solid #3a3957;color:#f4
 <p>Use <code>crank api measure --count 40</code> for more writes (1 to 60). Use <code>crank api measure --whatif</code> to see what it would call without calling anything.</p>
 <p><em>Why:</em> one run gives a handful of times, and a handful is not a promise. The middle time is what you will usually feel; the slowest is the worst of this run.</p>
 <h2 id="who-can-run-it">Who can run it</h2>
-<p>Only the platform owner. Crank uses the worker's sign-in on that computer and never prints it. If the key is not the platform owner's, the command says so in one sentence and does nothing.</p>
+<p>Only the platform owner. Crank uses the worker's sign-in on that computer and never prints it. If the person signed in on that computer is not the platform owner, the command says so in one sentence and does nothing.</p>
 <h2 id="reading-the-verdict">Reading the verdict</h2>
 <p>Crank has set no limit for the middle time, so the verdict says &quot;no limit set&quot; and leaves the judging to you. It does tell you when the slowest write was at or over 5 seconds, the time Crank already calls a slow call. A slow first run can be the API waking up: run it twice and look at the second.</p>
 <h2 id="where-to-go-next">Where to go next</h2>
