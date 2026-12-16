@@ -1,0 +1,1 @@
+import{mo as e}from"./index-CbQwL8-D.js";var t=()=>e();export{t};

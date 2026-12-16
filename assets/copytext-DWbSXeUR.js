@@ -1,0 +1,1 @@
+async function e(e,t){try{return e?(await e.writeText(t),`copied`):`failed`}catch{return`failed`}}export{e as t};
