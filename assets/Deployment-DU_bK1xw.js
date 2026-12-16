@@ -1,1 +1,0 @@
-import{Ka as e,a as t,lo as n,mo as r}from"./index-BAddzWUf.js";var i=e();function a(){let e=t();return(0,i.jsx)(r,{to:n(e,`history`)+`?show=deployments`,replace:!0})}export{a as default};

@@ -1,0 +1,1 @@
+import{Ka as e,Va as t,o as n,wa as r}from"./index-DJglDZ7N.js";var i=r();function a(){let r=n();return(0,i.jsx)(e,{to:t(r,`history`)+`?show=deployments`,replace:!0})}export{a as default};
