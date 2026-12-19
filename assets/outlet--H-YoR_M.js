@@ -1,0 +1,1 @@
+import{mo as e}from"./index-Brza4gw6.js";var t=()=>e();export{t};
