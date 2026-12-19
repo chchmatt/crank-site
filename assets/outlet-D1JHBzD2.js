@@ -1,0 +1,1 @@
+import{Ro as e}from"./index-BGhc7OvH.js";var t=()=>e();export{t};
