@@ -1,1 +1,0 @@
-import{co as e,m as t,ro as n,za as r}from"./index-CbQwL8-D.js";var i=r();function a(){let r=t();return(0,i.jsx)(e,{to:n(r,`history`)+`?show=deployments`,replace:!0})}export{a as default};
