@@ -1,1 +1,0 @@
-import{Ra as e,co as t,m as n,ro as r}from"./index-Brza4gw6.js";var i=e();function a(){let e=n();return(0,i.jsx)(t,{to:r(e,`history`)+`?show=deployments`,replace:!0})}export{a as default};
