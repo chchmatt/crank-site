@@ -1,1 +1,0 @@
-import{Do as e,Mo as t,co as n,m as r}from"./index-BGhc7OvH.js";var i=n();function a(){let n=r();return(0,i.jsx)(t,{to:e(n,`history`)+`?show=deployed`,replace:!0})}export{a as default};

@@ -1,1 +1,0 @@
-import{Do as e,Io as t,Mo as n,co as r,m as i}from"./index-BGhc7OvH.js";var a=r();function o(){let r=i(),{search:o}=t();return(0,a.jsx)(n,{to:e(r)+`/grid`+o,replace:!0})}export{o as default};

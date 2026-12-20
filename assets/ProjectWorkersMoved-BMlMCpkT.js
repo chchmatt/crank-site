@@ -1,0 +1,1 @@
+import{Do as e,Ko as t,Zo as n,m as r,ts as i}from"./index-D219-SW5.js";var a=e();function o(){let e=r(),{search:o}=i();return(0,a.jsx)(n,{to:t(e)+`/grid`+o,replace:!0})}export{o as default};

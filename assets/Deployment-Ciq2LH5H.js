@@ -1,0 +1,1 @@
+import{Do as e,Ko as t,Zo as n,m as r}from"./index-D219-SW5.js";var i=e();function a(){let e=r();return(0,i.jsx)(n,{to:t(e,`history`)+`?show=deployed`,replace:!0})}export{a as default};
