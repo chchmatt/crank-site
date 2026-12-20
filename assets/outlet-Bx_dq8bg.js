@@ -1,1 +1,0 @@
-import{is as e}from"./index-DOlw22_2.js";var t=()=>e();export{t};

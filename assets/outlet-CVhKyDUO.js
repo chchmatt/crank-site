@@ -1,0 +1,1 @@
+import{is as e}from"./index-DDUcI-IQ.js";var t=()=>e();export{t};
