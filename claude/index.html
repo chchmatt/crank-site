@@ -13,8 +13,8 @@
 <p>Claude reads the page itself and then knows how to plan jobs, ask for job numbers, and walk you through setup.</p>
 <h2>The pages</h2>
 <ul>
-<li><a href="/claude/start.html">Start prompt</a> (<a href="/claude/start.md">as plain text</a>): What Claude needs to know to plan jobs for Crank, in about 400 words.</li>
-<li><a href="/claude/rules.html">Planner rules</a> (<a href="/claude/rules.md">as plain text</a>): The full rules, the same text <code>crank rules</code> prints, with the reasons.</li>
+<li><a href="/claude/start.html">Start prompt</a> (<a href="/claude/start.md">as plain text</a>): What Claude needs to know to plan jobs for Crank: call the <code>guide</code> tool first.</li>
+<li><a href="/claude/rules.html">Planner rules</a> (<a href="/claude/rules.md">as plain text</a>): The full rules, the same text the connector <code>guide</code> tool gives and <code>crank rules</code> prints in a terminal, with the reasons.</li>
 <li><a href="/claude/setup.html">Setup</a> (<a href="/claude/setup.md">as plain text</a>): From nothing to a first job, one question at a time.</li>
 </ul>
 <script>document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('sentence').textContent;var done=function(m){document.getElementById('copied').textContent=m};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done('Copied.')},function(){done('Select the sentence and copy it.')})}else{done('Select the sentence and copy it.')}});</script>
