@@ -1,1 +1,0 @@
-import{Ro as e,cs as t,m as n,rs as r}from"./index-C6RoFCCl.js";var i=e();function a(){let e=n();return(0,i.jsx)(t,{to:r(e,`history`)+`?show=deployed`,replace:!0})}export{a as default};
