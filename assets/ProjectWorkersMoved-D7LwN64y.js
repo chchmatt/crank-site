@@ -1,1 +1,0 @@
-import{Oo as e,Qo as t,m as n,ns as r,qo as i}from"./index-DDUcI-IQ.js";var a=e();function o(){let e=n(),{search:o}=r();return(0,a.jsx)(t,{to:i(e)+`/grid`+o,replace:!0})}export{o as default};

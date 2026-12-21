@@ -1,0 +1,1 @@
+import{No as e,Qo as t,m as n,rs as r,ss as i}from"./index-Dtip2MEb.js";var a=e();function o(){let e=n(),{search:o}=i();return(0,a.jsx)(r,{to:t(e)+`/grid`+o,replace:!0})}export{o as default};
