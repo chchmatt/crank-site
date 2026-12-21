@@ -1,0 +1,1 @@
+import{Ro as e,cs as t,fs as n,m as r,rs as i}from"./index-C6RoFCCl.js";var a=e();function o(){let e=r(),{search:o}=n();return(0,a.jsx)(t,{to:i(e)+`/grid`+o,replace:!0})}export{o as default};

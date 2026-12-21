@@ -1,0 +1,1 @@
+import{ms as e}from"./index-C6RoFCCl.js";var t=()=>e();export{t};
