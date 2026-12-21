@@ -1,1 +1,0 @@
-import{ls as e}from"./index-Dtip2MEb.js";var t=()=>e();export{t};

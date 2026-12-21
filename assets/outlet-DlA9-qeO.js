@@ -1,0 +1,1 @@
+import{ls as e}from"./index-DAPDR9BO.js";var t=()=>e();export{t};
