@@ -1,0 +1,1 @@
+import{ls as e}from"./index-XYKM4Hdr.js";var t=()=>e();export{t};

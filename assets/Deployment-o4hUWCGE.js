@@ -1,1 +1,0 @@
-import{No as e,Qo as t,m as n,rs as r}from"./index-zasK1ZKK.js";var i=e();function a(){let e=n();return(0,i.jsx)(r,{to:t(e,`history`)+`?show=deployed`,replace:!0})}export{a as default};
