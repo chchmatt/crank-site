@@ -8,7 +8,7 @@ Ask: "Are you on Windows?" The worker runs on Windows. It needs git and Claude C
 
 ## Step 2. Get the worker
 
-The worker is one downloaded program. On the Crank website, the **Get the worker** box (on the dashboard, and on the Connections page) has the **Download** button, the file's SHA-256 and the steps. Claude can also read the same steps with the connector's `worker_install_info`. Download it, check its SHA-256, and run it once (double-click, or `crank-worker-....exe install` in a terminal): it puts itself in place, puts `crank` on the person's Path, and asks whether to sign in, start a worker and start at log-on. Open a NEW terminal and check with `crank worker status`. Later, `crank worker update` gets a newer program.
+The worker is one downloaded program. On the Crank website, the **Get the worker** box (on the dashboard, and on the Connections page) has the **Download** button, the file's SHA-256 and the steps. Claude can also read the same steps with the connector's `worker_install_info`. Download it, check its SHA-256, and run it once (double-click, or the file you downloaded (crank-worker-<version>.exe) with `install` after it, in a terminal in its folder): it puts itself in place, puts `crank` on the person's Path, and asks whether to sign in, start a worker and start at log-on. Open a NEW terminal and check with `crank worker status`. Later, `crank worker update` gets a newer program.
 
 ## Step 3. The project folder
 

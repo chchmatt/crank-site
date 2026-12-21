@@ -19,7 +19,7 @@ For any Claude session that adds or changes jobs in a Crank project: Claude in V
 10. **A job's text is sealed once a worker has sealed it.** It is never edited: `change_job_text` is the only way, and it adds a NEW job with the whole new text and cancels the old one.
 11. **A list is atomic.** `create_jobs` adds every entry or none: a refusal leaves everything as it was and says which entry and why. Put jobs that must go together in one list.
 12. **A batch runs in one lane.** `run_batch` needs `lane`, adds every car in that lane in order, and is refused whole if any car is refused. Ship it is five cars in one lane, in this order: merge, full tests, Tag, Deploy, merge.
-13. **Never tag, merge or deploy by hand unless the owner says so in plain words.** A Tag car cuts a release, a Deploy car ships it. The `releases` topic has the words Released and Deployed.
+13. **Never tag, merge or deploy by hand unless the owner says so in plain words.** A Tag car cuts a release, a Deploy car ships it. The `releases` topic has the words Released and Deployed. The same goes for a saved script: `add_script` and `set_script` are fine, but `approve_script` is called only when the owner has said "approve it" in the chat, with the 12 characters of the fingerprint `list_scripts` shows.
 14. **Secrets never go in a job, a text, a commit or a reply.** No key, token, code, password, link with a key, or personal email. A public contact address only.
 15. **Only the owner starts a worker.** A planner never starts one. If no worker is running, the job is added and is taken when a worker starts.
 16. **Money, DNS, accounts and deletes are always the owner's to approve:** never assume the answer to a worker's question (`answer_question`).
