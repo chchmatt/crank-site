@@ -1,0 +1,1 @@
+import{Ho as e,as as t,m as n,us as r}from"./index-F3mIXjM2.js";var i=e();function a(){let e=n();return(0,i.jsx)(r,{to:t(e,`history`)+`?show=deployed`,replace:!0})}export{a as default};
