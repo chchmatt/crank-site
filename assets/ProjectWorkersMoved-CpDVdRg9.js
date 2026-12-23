@@ -1,1 +1,0 @@
-import{Ho as e,as as t,m as n,ms as r,us as i}from"./index-F3mIXjM2.js";var a=e();function o(){let e=n(),{search:o}=r();return(0,a.jsx)(i,{to:t(e)+`/grid`+o,replace:!0})}export{o as default};

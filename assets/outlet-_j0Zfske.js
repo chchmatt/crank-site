@@ -1,1 +1,0 @@
-import{gs as e}from"./index-F3mIXjM2.js";var t=()=>e();export{t};

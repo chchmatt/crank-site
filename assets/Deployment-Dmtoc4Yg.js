@@ -1,0 +1,1 @@
+import{Il as e,jl as t,ml as n,yn as r}from"./index-C9uMcmBh.js";var i=n();function a(){let n=r();return(0,i.jsx)(e,{to:t(n,`history`)+`?show=deployed`,replace:!0})}export{a as default};
