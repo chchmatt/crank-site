@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Worker commands | Crank help</title><meta name="description" content="This page lists every crank worker command, what it does, its options, an example to copy and what you will see.">
+<link rel="canonical" href="https://crankbuild.com/help/worker-commands.html">
+<link rel="icon" href="/favicon.ico"><style>pre{overflow-x:auto;background:#25243a;border:1px solid #3a3957;border-radius:6px;padding:12px;line-height:1.35}pre code{background:none;border:0;padding:0;white-space:pre}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#1c1b29;color:#f4efe2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+a{color:#ff5a36}a:hover{color:#ff8a70}.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+nav.helpback{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:4px 0 16px;border-bottom:1px solid #3a3957;margin-bottom:24px}
+nav.helpback a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0 .5em}h2{font-size:1.35rem;line-height:1.3;margin:2em 0 .6em;padding-top:.4em;border-top:1px solid #3a3957}h3{font-size:1.1rem;margin:1.6em 0 .4em}
+p,ul,ol{margin:.7em 0}li{margin:.35em 0}ul ul,ol ul{margin:.3em 0}
+code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88em;background:#25243a;border:1px solid #3a3957;border-radius:4px;padding:1px 5px}
+.table{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;background:#25243a}th,td{border:1px solid #3a3957;padding:8px 10px;text-align:left;vertical-align:top}th{color:#a9a5bf;font-weight:600}
+.lead{color:#a9a5bf}/*head:start*/.sitehead{border-bottom:1px solid #3a3957;margin-bottom:24px}.sitehead .bar{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sitehead .logo{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#f4efe2;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:.01em}.sitehead nav{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-left:auto}.sitehead nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}/*head:end*//*footer:start*/.sitefoot{flex:none;margin:40px 0 0;padding:0;border-top:1px solid var(--border,#3a3957);color:var(--text,#f4efe2);font:400 16px/1.4 var(--font,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);overflow-wrap:normal}.sitefoot *{box-sizing:border-box}.sitefoot .foot-wrap{max-width:var(--max,1100px);margin:0 auto;padding:28px var(--gutter,20px) 36px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.sitefoot .foot-version{font-size:12px;color:var(--muted,#a9a5bf)}.sitefoot .foot-q{font-weight:600;font-size:18px}.sitefoot .foot-mail{color:var(--accent,#ff5a36);font-size:18px;text-decoration:none;font-weight:600;display:inline-block;padding:8px 0;min-height:44px}.sitefoot .social{display:flex;gap:0 28px;flex-wrap:wrap;align-items:center;margin:0}.sitefoot .foot-group{display:flex;flex-wrap:wrap;align-items:center}.sitefoot .foot-item{display:inline-flex;align-items:center}.sitefoot .foot-item+.foot-item::before{content:"\00b7";margin:0 10px;color:var(--muted,#a9a5bf);font-size:15px}.sitefoot .foot-link{color:var(--muted,#a9a5bf);text-decoration:none;margin:0;font-size:15px;font-weight:400;min-height:44px;display:inline-flex;align-items:center}.sitefoot .foot-link:hover,.sitefoot .foot-link:focus-visible{color:var(--accent,#ff5a36);text-decoration:underline}.sitefoot .foot-link:focus-visible{outline:2px solid var(--focus,var(--text,#f4efe2));outline-offset:2px;border-radius:4px}@media (max-width:420px){.sitefoot .social{gap:0 20px}.sitefoot .foot-item+.foot-item::before{margin:0 6px}}/*footer:end*/</style></head>
+<body><header class="sitehead"><div class="bar"><a id="logolink" class="logo" href="/"><svg class="mark" width="36" height="36" viewBox="0 0 200 200" role="img" aria-label="Crank"><rect width="200" height="200" rx="46" fill="#1c1b29"/><g transform="translate(10,10) scale(0.9)"><path d="M139.8 66.6 A52 52 0 1 0 139.8 133.4" fill="none" stroke="#f4efe2" stroke-width="14" stroke-linecap="round"/><line x1="100" y1="100" x2="158" y2="100" stroke="#ff5a36" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="100" r="14" fill="#ff5a36"/><circle cx="100" cy="100" r="5" fill="#1c1b29"/><circle cx="158" cy="100" r="17" fill="#ff5a36"/><circle cx="158" cy="100" r="6" fill="#1c1b29"/></g></svg><span>Crank</span></a><script type="text/javascript">try{if(localStorage.getItem('crank.signedIn')==='1'){var a=document.getElementById('logolink');if(a)a.href='/dashboard/'}}catch(e){}</script><nav aria-label="Main"><a href="/help/">Help</a><a href="/help/words.html">Glossary</a></nav></div></header><div class="wrap"><nav class="helpback"><a href="/help/">&larr; All help pages</a></nav>
+<main>
+<h1 id="worker-commands">Worker commands</h1>
+<p>This page lists every <code>crank worker</code> command, what it does, its options, an example to copy and what you will see.</p>
+<h2 id="where-to-type-a-command">Where to type a command</h2>
+<p>Type it in a <strong>new terminal</strong> and press Enter. A terminal is a window such as PowerShell: press the Windows key, type <code>powershell</code> and press Enter. Do not type it in a Claude chat.</p>
+<p>The worker must have been installed on the computer first: <a href="install-the-worker.html">Install the Crank worker on Windows</a>. The one command you run before that is <code>install</code>, with the file you downloaded.</p>
+<p><strong>If you see that &quot;crank&quot; is not recognised:</strong> close the terminal, or the whole program it is in (for example VS Code), and open a new one. A program that was already open when you installed does not know the <code>crank</code> command yet.</p>
+<p>In the examples, <code>1a2b3c4d</code> stands for the last 8 characters of a worker's id, and <code>CB-12</code> for a job. Use your own, which <code>crank worker status</code> shows. Words in <code>&lt;angle brackets&gt;</code> are for you to replace, without the brackets.</p>
+<h2 id="install-sign-in-and-update">Install, sign in and update</h2>
+<h3 id="install">Install</h3>
+<p>Sets the worker up on this computer. You run it with the downloaded file, in the folder the file is in. Double-clicking the file does the same, after asking first.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--yes</code></td><td>Answers Yes to every question.</td></tr><tr><td><code>--no-login</code></td><td>Does not sign in.</td></tr><tr><td><code>--no-start</code></td><td>Does not start a worker.</td></tr><tr><td><code>--no-startup</code></td><td>Does not set a worker to start when you log on.</td></tr></tbody></table></div>
+<pre><code>.\crank-worker-win-x64.exe install</code></pre>
+<p>You will see five numbered steps, then up to three Yes or No questions, then &quot;The worker is installed.&quot; and anything that is still missing.</p>
+<h3 id="uninstall">Uninstall</h3>
+<p><code>install --remove</code> takes away the <code>crank</code> command, its Path entry and the start at log-on. Stop the workers first.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--remove</code></td><td>Removes the worker, and keeps your sign-in, the program and the work folders.</td></tr><tr><td><code>--remove --all</code></td><td>Deletes those too, after listing them and asking.</td></tr><tr><td><code>--yes</code></td><td>With <code>--remove --all</code>, does not ask.</td></tr></tbody></table></div>
+<pre><code>crank worker install --remove</code></pre>
+<p>You will see a &quot;Removed:&quot; line and a &quot;Kept:&quot; line. For <code>--all</code>, use the downloaded file. Read <a href="install-the-worker.html#uninstall">Uninstall</a> first: it says what to check before you delete and what stays behind.</p>
+<h3 id="sign-in">Sign in</h3>
+<p><code>login</code> links this computer to your Crank account.</p>
+<pre><code>crank worker login</code></pre>
+<p>It asks for your email address, then for the 6-digit code that is emailed to you. You will see &quot;Signed in as&quot; with your address.</p>
+<h3 id="sign-out">Sign out</h3>
+<p><code>logout</code> signs out and forgets the sign-in on this computer. A worker cannot work without it.</p>
+<pre><code>crank worker logout</code></pre>
+<p>You will see &quot;Signed out.&quot;</p>
+<h3 id="update-the-program">Update the program</h3>
+<p><code>update</code> looks for a newer worker program now. If there is one, it downloads it, checks it and makes it the one that starts from now on.</p>
+<pre><code>crank worker update</code></pre>
+<p>You will see either &quot;You have&quot; your version &quot;, the newest. Nothing to do.&quot; or &quot;Updated&quot; the old version &quot;to&quot; the new one.</p>
+<p>A worker that is already running switches by itself after its current job, when <strong>Update workers automatically</strong> is on for the computer (it is, unless you turn it off: <a href="computers-and-lanes.html#the-computers-section">The Computers section</a>). When it is off, stop the worker and start a new one, or ask Claude to update the workers.</p>
+<h3 id="see-the-version">See the version</h3>
+<p><code>version</code> prints the version of the worker program.</p>
+<pre><code>crank worker version</code></pre>
+<p>You will see a number such as 2026.12.38.</p>
+<h2 id="start-and-stop">Start and stop</h2>
+<p>What Pit stop, Stop and Resume mean, and what happens to the computer afterwards: <a href="stopping-workers.html">Stopping workers</a>.</p>
+<h3 id="start-a-worker">Start a worker</h3>
+<p><code>start</code> starts a worker now. Without <code>--count</code> it runs in this window until you close the window or press Ctrl+C, which is the same as a Stop.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--count &lt;1-4&gt;</code></td><td>Starts that many workers in the background, with no window.</td></tr><tr><td><code>--log &lt;level&gt;</code></td><td>How much is written to the log: <code>error</code>, <code>warn</code>, <code>info</code> (the usual), <code>debug</code> or <code>trace</code>.</td></tr><tr><td><code>--stdout</code></td><td>Shows the log lines even when the output is not a terminal.</td></tr><tr><td><code>--quiet</code></td><td>Does not show the log lines in the window.</td></tr><tr><td><code>--test-command &quot;&lt;command&gt;&quot;</code></td><td>This computer uses this test command for every job, in place of the project's.</td></tr><tr><td><code>--install-command &quot;&lt;command&gt;&quot;</code></td><td>The same, for the command that installs a project's packages.</td></tr></tbody></table></div>
+<pre><code>crank worker start</code></pre>
+<pre><code>crank worker start --count 2</code></pre>
+<p>In a window you will see dated lines saying what the worker is doing, the first one &quot;worker ... starting&quot;. With <code>--count</code> you will see &quot;Worker 1a2b3c4d started.&quot; for each one, and you get your terminal back. If something is missing you will see &quot;Cannot start:&quot; and what to fix (<a href="get-ready.html">Get ready</a>). How many may run: <a href="computers-and-lanes.html#the-computers-section">Computers and lanes</a>.</p>
+<h3 id="pit-stop">Pit stop</h3>
+<p><code>pit-stop</code> lets each worker finish its job, then take no more. It stays running.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--worker &lt;id&gt;</code></td><td>Only this worker of this computer. It does not ask first.</td></tr><tr><td><code>--all</code></td><td>Every worker of your account, on every computer.</td></tr><tr><td><code>--yes</code></td><td>Does not ask first.</td></tr></tbody></table></div>
+<pre><code>crank worker pit-stop</code></pre>
+<p>Without options it acts on every worker on this computer. It says what it will do and asks &quot;Go ahead? y/N&quot;: type <code>y</code> and press Enter (Enter alone means no). Then you see one line for each worker, such as &quot;1a2b3c4d  pit stop asked&quot;.</p>
+<h3 id="resume">Resume</h3>
+<p><code>resume</code> lets workers that had a pit stop take jobs again. It has the same options as <code>pit-stop</code>.</p>
+<pre><code>crank worker resume</code></pre>
+<p>You will see the same question, then &quot;resume asked&quot; for each worker.</p>
+<h3 id="stop">Stop</h3>
+<p><code>stop</code> ends each worker now. It discards the unsaved changes of the step it is on, gives the job back and the program ends. To keep the work, use a pit stop.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--worker &lt;id&gt;</code></td><td>Only this worker of this computer. It does not ask first.</td></tr><tr><td><code>--all</code></td><td>Every worker of your account, on every computer.</td></tr><tr><td><code>--yes</code></td><td>Does not ask first.</td></tr><tr><td><code>--local</code></td><td>For when Crank cannot be reached: ends every worker program on this computer by hand.</td></tr></tbody></table></div>
+<pre><code>crank worker stop</code></pre>
+<pre><code>crank worker stop --worker 1a2b3c4d</code></pre>
+<p>You will see &quot;stop asked&quot; for each worker. With <code>--local</code> you see a warning, the workers it found and a question, then &quot;ended&quot; for each one.</p>
+<h2 id="check-on-it">Check on it</h2>
+<h3 id="status">Status</h3>
+<p><code>status</code> says what this computer has set up, what its workers are doing and which project folders the worker keeps. <code>crank status</code> is the same.</p>
+<pre><code>crank worker status</code></pre>
+<p>You will see the version, whether you are signed in, where the logs are, a line marked <code>OK</code> or <code>MISSING</code> for Git, Claude and your sign-in, one line for each worker (for example &quot;Worker 1a2b3c4d: running CB-12&quot;) and then the project folders. When a worker has no job for a reason Crank gave, the reason is listed too.</p>
+<h3 id="logs">Logs</h3>
+<p><code>logs</code> shows the last 30 lines of the workers' logs on this computer, then new lines as they happen. Press Ctrl+C to leave. That does not stop any worker.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--worker &lt;id&gt;</code></td><td>Only one worker's lines.</td></tr><tr><td><code>--level &lt;level&gt;</code></td><td>Only this level and worse: <code>error</code>, <code>warn</code>, <code>info</code>, <code>debug</code> or <code>trace</code>.</td></tr><tr><td><code>--job &lt;number&gt;</code></td><td>Only one job's lines, with its worker's general warnings and errors.</td></tr><tr><td><code>--strict</code></td><td>With <code>--job</code>, only the job's own lines.</td></tr><tr><td><code>--no-job</code></td><td>Only lines that belong to no job.</td></tr><tr><td><code>--lines &lt;number&gt;</code></td><td>How many earlier lines to show first.</td></tr><tr><td><code>--no-follow</code></td><td>Shows the lines and ends.</td></tr><tr><td><code>--no-color</code></td><td>No colours.</td></tr><tr><td><code>--folder &lt;path&gt;</code></td><td>Reads the logs in another folder.</td></tr></tbody></table></div>
+<pre><code>crank worker logs</code></pre>
+<pre><code>crank worker logs --job CB-12 --lines 100</code></pre>
+<p>Each line has the time, the level as a word, the worker, the job and what happened.</p>
+<h2 id="start-at-log-on">Start at log-on</h2>
+<p><code>startup</code> sets Windows to start a worker each time you log on. It does not start one now.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--remove</code></td><td>Takes the start at log-on away. It does not stop a running worker.</td></tr></tbody></table></div>
+<pre><code>crank worker startup</code></pre>
+<pre><code>crank worker startup --remove</code></pre>
+<p>You will see &quot;Done: a worker will start when you log on to Windows&quot;, or for <code>--remove</code>, &quot;The worker will no longer start when you log on.&quot;</p>
+<h2 id="seal-and-keys">Seal and keys</h2>
+<p>There is no command for these: there is nothing for you to run. A job's text is sealed so that only a computer that made or approved it can build it (<a href="computers-and-lanes.html#who-runs-a-job">Who runs a job</a>), and the worker looks after its seal key by itself. Your sign-in is handled by <a href="#sign-in"><code>login</code> and <code>logout</code></a>. Keys for your own scripts and tools are made on the website, not here (<a href="api-keys.html">API keys</a>).</p>
+<h2 id="anything-else">Anything else</h2>
+<h3 id="clean-up-old-folders">Clean up old folders</h3>
+<p><code>clean</code> removes old lane folders that the worker made. Without <code>--apply</code> it only says what it would remove. <code>crank clean</code> is the same. More: <a href="computers-and-lanes.html#seeing-and-cleaning-the-folders-the-worker-keeps">Seeing and cleaning the folders the worker keeps</a>.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--apply</code></td><td>Really removes.</td></tr><tr><td><code>--older-than &lt;days&gt;</code></td><td>Lane folders not used for this many days (30 if you do not say).</td></tr><tr><td><code>--all</code></td><td>Every lane folder, however recently used.</td></tr><tr><td><code>--logs</code></td><td>Also worker logs older than 14 days.</td></tr><tr><td><code>--project &lt;id or name&gt;</code></td><td>Only this project. Put a name with spaces in quotes.</td></tr><tr><td><code>--lane &lt;number&gt;</code></td><td>Only this lane number.</td></tr></tbody></table></div>
+<pre><code>crank worker clean</code></pre>
+<pre><code>crank worker clean --apply --older-than 60</code></pre>
+<p>You will see each folder with its size and why, then how much space would be freed, or was.</p>
+<h3 id="repair-missing-commits-in-history">Repair missing commits in History</h3>
+<p><code>repair-commits</code> fills in the commit of merged jobs that show a dash in <a href="history-and-merges.html">History</a>. The worker also does this by itself.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--project &lt;id&gt;</code></td><td>The project to repair. Without it, run the command inside one of the project's lane folders.</td></tr><tr><td><code>--report</code></td><td>Only counts. Nothing is changed.</td></tr></tbody></table></div>
+<pre><code>crank worker repair-commits --project &lt;id&gt; --report</code></pre>
+<p><code>crank worker status</code> shows each project's id. With <code>--report</code> you will see how many merged jobs have a commit, have none or are ambiguous. Without it you will see a line such as &quot;commit repair: repaired 11, not found 0, already right 187&quot;.</p>
+<h3 id="help">Help</h3>
+<p>Lists the commands in the terminal.</p>
+<pre><code>crank worker help</code></pre>
+<h3 id="options-for-any-command">Options for any command</h3>
+<p>You will rarely need these.</p>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--home &lt;folder&gt;</code></td><td>Keeps the worker's sign-in, settings, logs and work folders in this folder instead of the usual one.</td></tr><tr><td><code>--api &lt;address&gt;</code></td><td>Talks to a Crank at another address.</td></tr></tbody></table></div>
+<pre><code>crank worker status --home &lt;folder&gt;</code></pre>
+<p>You will see what that folder has set up, not the usual one.</p>
+</main>
+</div><footer class="sitefoot"><div class="foot-wrap"><div><div class="foot-q">Have a crank.</div><a class="foot-mail" href="mailto:hello@crankbuild.com">hello@crankbuild.com</a></div><nav class="social" aria-label="Site links"><span class="foot-group"><span class="foot-item"><a class="foot-link" href="/download/">Download</a></span><span class="foot-item"><a class="foot-link" href="/pricing.html">Pricing</a></span><span class="foot-item"><a class="foot-link" href="/help/">Help</a></span><span class="foot-item"><a class="foot-link" href="/help/words.html">Glossary</a></span><span class="foot-item"><a class="foot-link" href="/privacy.html">Privacy</a></span></span><span class="foot-group"><span class="foot-item"><a class="foot-link" href="https://x.com/crankbuildapp" title="@crankbuildapp" target="_blank" rel="noopener noreferrer">X</a></span><span class="foot-item"><a class="foot-link" href="https://instagram.com/crankbuild" title="@crankbuild" target="_blank" rel="noopener noreferrer">Instagram</a></span></span></nav></div></footer></body></html>

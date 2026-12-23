@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install the Crank worker on Windows | Crank help</title><meta name="description" content="The worker is a small program that runs on your own computer. It builds your jobs there with Claude Code, tests them and reports back to Crank. This page takes you through installing it on Windows, on">
+<link rel="canonical" href="https://crankbuild.com/help/install-the-worker.html">
+<link rel="icon" href="/favicon.ico"><style>pre{overflow-x:auto;background:#25243a;border:1px solid #3a3957;border-radius:6px;padding:12px;line-height:1.35}pre code{background:none;border:0;padding:0;white-space:pre}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#1c1b29;color:#f4efe2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+a{color:#ff5a36}a:hover{color:#ff8a70}.wrap{max-width:760px;margin:0 auto;padding:20px 16px 56px}
+nav.helpback{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:4px 0 16px;border-bottom:1px solid #3a3957;margin-bottom:24px}
+nav.helpback a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+h1{font-size:2rem;line-height:1.2;margin:.4em 0 .5em}h2{font-size:1.35rem;line-height:1.3;margin:2em 0 .6em;padding-top:.4em;border-top:1px solid #3a3957}h3{font-size:1.1rem;margin:1.6em 0 .4em}
+p,ul,ol{margin:.7em 0}li{margin:.35em 0}ul ul,ol ul{margin:.3em 0}
+code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88em;background:#25243a;border:1px solid #3a3957;border-radius:4px;padding:1px 5px}
+.table{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;width:100%;background:#25243a}th,td{border:1px solid #3a3957;padding:8px 10px;text-align:left;vertical-align:top}th{color:#a9a5bf;font-weight:600}
+.lead{color:#a9a5bf}/*head:start*/.sitehead{border-bottom:1px solid #3a3957;margin-bottom:24px}.sitehead .bar{max-width:760px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}.sitehead .logo{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:#f4efe2;text-decoration:none;font-weight:700;font-size:20px;letter-spacing:.01em}.sitehead nav{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;margin-left:auto}.sitehead nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}/*head:end*//*footer:start*/.sitefoot{flex:none;margin:40px 0 0;padding:0;border-top:1px solid var(--border,#3a3957);color:var(--text,#f4efe2);font:400 16px/1.4 var(--font,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);overflow-wrap:normal}.sitefoot *{box-sizing:border-box}.sitefoot .foot-wrap{max-width:var(--max,1100px);margin:0 auto;padding:28px var(--gutter,20px) 36px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.sitefoot .foot-version{font-size:12px;color:var(--muted,#a9a5bf)}.sitefoot .foot-q{font-weight:600;font-size:18px}.sitefoot .foot-mail{color:var(--accent,#ff5a36);font-size:18px;text-decoration:none;font-weight:600;display:inline-block;padding:8px 0;min-height:44px}.sitefoot .social{display:flex;gap:0 28px;flex-wrap:wrap;align-items:center;margin:0}.sitefoot .foot-group{display:flex;flex-wrap:wrap;align-items:center}.sitefoot .foot-item{display:inline-flex;align-items:center}.sitefoot .foot-item+.foot-item::before{content:"\00b7";margin:0 10px;color:var(--muted,#a9a5bf);font-size:15px}.sitefoot .foot-link{color:var(--muted,#a9a5bf);text-decoration:none;margin:0;font-size:15px;font-weight:400;min-height:44px;display:inline-flex;align-items:center}.sitefoot .foot-link:hover,.sitefoot .foot-link:focus-visible{color:var(--accent,#ff5a36);text-decoration:underline}.sitefoot .foot-link:focus-visible{outline:2px solid var(--focus,var(--text,#f4efe2));outline-offset:2px;border-radius:4px}@media (max-width:420px){.sitefoot .social{gap:0 20px}.sitefoot .foot-item+.foot-item::before{margin:0 6px}}/*footer:end*/</style></head>
+<body><header class="sitehead"><div class="bar"><a id="logolink" class="logo" href="/"><svg class="mark" width="36" height="36" viewBox="0 0 200 200" role="img" aria-label="Crank"><rect width="200" height="200" rx="46" fill="#1c1b29"/><g transform="translate(10,10) scale(0.9)"><path d="M139.8 66.6 A52 52 0 1 0 139.8 133.4" fill="none" stroke="#f4efe2" stroke-width="14" stroke-linecap="round"/><line x1="100" y1="100" x2="158" y2="100" stroke="#ff5a36" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="100" r="14" fill="#ff5a36"/><circle cx="100" cy="100" r="5" fill="#1c1b29"/><circle cx="158" cy="100" r="17" fill="#ff5a36"/><circle cx="158" cy="100" r="6" fill="#1c1b29"/></g></svg><span>Crank</span></a><script type="text/javascript">try{if(localStorage.getItem('crank.signedIn')==='1'){var a=document.getElementById('logolink');if(a)a.href='/dashboard/'}}catch(e){}</script><nav aria-label="Main"><a href="/help/">Help</a><a href="/help/words.html">Glossary</a></nav></div></header><div class="wrap"><nav class="helpback"><a href="/help/">&larr; All help pages</a></nav>
+<main>
+<h1 id="install-the-crank-worker-on-windows">Install the Crank worker on Windows</h1>
+<p>The <strong>worker</strong> is a small program that runs on your own computer. It builds your jobs there with Claude Code, tests them and reports back to Crank. This page takes you through installing it on Windows, one step at a time. You do not need to be a developer, and you do not need to be an administrator of the computer.</p>
+<p>Every command and option is listed on <a href="worker-commands.html">Worker commands</a>.</p>
+<p>You type a few commands in a <strong>terminal</strong>: a window where you type a command and press Enter. To open one, press the Windows key, type <code>powershell</code> and press Enter.</p>
+<h2 id="before-you-start">Before you start</h2>
+<p>You need two other programs on the computer.</p>
+<ol><li><strong>Git</strong>, which keeps track of the changes to your project. Get <strong>Git for Windows</strong> from <a href="https://git-scm.com">git-scm.com</a> and install it with its default choices.</li><li><strong>The Claude command line tool</strong> (Claude Code), which does the building. Get it from <a href="https://claude.com/claude-code">claude.com/claude-code</a>. Then open a terminal, run <code>claude</code> and sign in to Claude in your browser.</li></ol>
+<p>To check that both are there, open a new terminal and run these two commands. Each should answer with a version number.</p>
+<pre><code>git --version
+claude --version</code></pre>
+<p>Git also needs your name and an email address to put on the changes it saves, and it must be able to reach your project's repository (where your code is kept). If you have not set these up, see <a href="get-ready.html">Get ready</a>.</p>
+<h2 id="step-1-download-the-worker">Step 1: Download the worker</h2>
+<p>The worker is one file, <code>crank-worker-win-x64.exe</code>. Press <strong>Download</strong> on the <a href="https://crankbuild.com/download/">Download page</a>, or, when you are signed in to Crank, in the <strong>Get the worker</strong> box on the dashboard or the <strong>Connections</strong> page. You can leave the file in your Downloads folder.</p>
+<p>The file is not code signed, so Windows may warn you that the publisher is unknown. Download it only from those places.</p>
+<h2 id="step-2-check-the-file-optional">Step 2: Check the file (optional)</h2>
+<p>The <strong>SHA-256</strong> is a long code that works like a fingerprint of the file. If the code of your file is the same as the one shown beside the Download button, you have the file that was published.</p>
+<p>Open a terminal in the folder the file was saved in: open the folder in File Explorer, click the address bar, type <code>powershell</code> and press Enter. Then run:</p>
+<pre><code>certutil -hashfile crank-worker-win-x64.exe SHA256</code></pre>
+<p>If the two codes are different, do not run the file. Download it again.</p>
+<h2 id="step-3-install-it">Step 3: Install it</h2>
+<p>In the same terminal, run:</p>
+<pre><code>.\crank-worker-win-x64.exe install</code></pre>
+<p>You can also double-click the file. It then first asks <strong>Install the Crank worker on this computer?</strong></p>
+<p>The program checks for Git and Claude, puts itself in its own folder (<code>%LOCALAPPDATA%\Crank</code>) and adds the <code>crank</code> command to your Path, so that you can type <code>crank</code> in any new terminal. It says each step as it goes.</p>
+<p>Then it asks three questions. Type <code>Yes</code> or <code>No</code> and press Enter. Pressing Enter alone means Yes.</p>
+<div class="table"><table><thead><tr><th>It asks</th><th>What it means</th></tr></thead><tbody><tr><td><strong>Sign in now?</strong></td><td>Links this computer to your Crank account. It asks for your email address, then for the 6-digit code that is emailed to you.</td></tr><tr><td><strong>Start a worker now?</strong></td><td>Starts a worker straight away, in a small window of its own. It builds jobs for as long as that window stays open.</td></tr><tr><td><strong>Start a worker every time you log on to Windows?</strong></td><td>Makes Windows start a worker for you each time you log on. It does not start one now.</td></tr></tbody></table></div>
+<p>No worker is started if you are not signed in yet, or if Git or Claude is missing. At the end the program lists anything that is still missing. It is safe to run the install again.</p>
+<h2 id="step-4-check-that-it-works">Step 4: Check that it works</h2>
+<p>Close the terminal and open a <strong>new</strong> one. A terminal that was already open does not know the <code>crank</code> command yet. Then run:</p>
+<pre><code>crank worker status</code></pre>
+<p>It says what this computer has set up. If you answered No to a question, you can do that step now:</p>
+<pre><code>crank worker login
+crank worker start
+crank worker startup</code></pre>
+<p><code>login</code> signs in. <code>start</code> starts a worker now, in this window, and keeps running until you close the window or press Ctrl+C. <code>startup</code> starts nothing now: it sets Windows to start a worker each time you log on.</p>
+<h2 id="start-more-workers">Start more workers</h2>
+<p>Each worker builds one job at a time. To start more, say how many (1 to 4). They run in the background, with no window:</p>
+<pre><code>crank worker start --count 2</code></pre>
+<p>A computer never runs more workers than its <strong>Most workers at once</strong> setting on the <strong>Connections</strong> page. Crank can also start more by itself when jobs are waiting: turn on <strong>Start more workers by itself</strong> there. See <a href="computers-and-lanes.html#the-computers-section">Computers and lanes</a>.</p>
+<h2 id="turn-off-the-start-at-log-on">Turn off the start at log-on</h2>
+<pre><code>crank worker startup --remove</code></pre>
+<p>This only stops Windows from starting a worker when you log on. It does not stop a worker that is running now.</p>
+<h2 id="how-the-worker-updates-itself">How the worker updates itself</h2>
+<p>You do not have to download it again. When a newer worker is published, each running worker finishes the job it is on, then restarts on the new version. This is on by default: the setting is <strong>Update workers automatically</strong>, for each computer, on the <strong>Connections</strong> page. To look for a newer version yourself, run:</p>
+<pre><code>crank worker update</code></pre>
+<h2 id="stop-a-worker">Stop a worker</h2>
+<div class="table"><table><thead><tr><th>To</th><th>Run</th><th>What happens</th></tr></thead><tbody><tr><td>Let it finish first</td><td><code>crank worker pit-stop</code></td><td>The worker finishes its job and takes no more. It stays running, and <code>crank worker resume</code> sets it going again.</td></tr><tr><td>Stop it now</td><td><code>crank worker stop</code></td><td>The worker stops what it is doing, discards its unsaved changes, gives the job back and closes.</td></tr></tbody></table></div>
+<p>Each command acts on every worker on this computer, and asks before it does anything. Closing a worker's window, or pressing Ctrl+C in it, is the same as a Stop. More: <a href="stopping-workers.html">Stopping workers</a>.</p>
+<p>After a pit stop or a stop, Crank starts no more workers on this computer until you resume one or start one yourself.</p>
+<h2 id="uninstall">Uninstall</h2>
+<p>The worker keeps its files in one folder, <code>%LOCALAPPDATA%\Crank</code>. To open it, press the Windows key and R together, type <code>%LOCALAPPDATA%\Crank</code> and press Enter. (The start at log-on is a small file in the Windows Startup folder, not in this one.)</p>
+<p>First stop the workers:</p>
+<pre><code>crank worker stop</code></pre>
+<p>Then remove the worker:</p>
+<pre><code>crank worker install --remove</code></pre>
+<p>This takes away the <code>crank</code> command, its Path entry and the start at log-on. It <strong>keeps</strong> your sign-in, the program and the work folders.</p>
+<p>To delete those too, first check the work folders. <code>--all</code> deletes them: they are the workers' copies of your projects, in <code>%LOCALAPPDATA%\Crank\work</code>. Make sure nothing unfinished in them matters to you, because <strong>work that has not been pushed to your repository is lost</strong>.</p>
+<p>Then open a terminal in the folder where the downloaded file is and run:</p>
+<pre><code>.\crank-worker-win-x64.exe install --remove --all</code></pre>
+<p>It lists what it will delete and asks you first. Use the downloaded file for this, because the installed program cannot delete itself while it is running.</p>
+<h3 id="what-stays-behind">What stays behind</h3>
+<ul><li><strong>The seal key</strong>, the file <code>seal.key</code> in <code>%LOCALAPPDATA%\Crank</code>, is <strong>not</strong> deleted, even with <code>--all</code>. It lets this computer verify the text of your jobs, so keep it if you might install the worker again. Never show or share what is in it.</li><li><strong>The downloaded program</strong>, <code>crank-worker-win-x64.exe</code>, is not deleted. Delete it by hand when you have finished.</li><li><strong>Git and Claude Code</strong> stay on the computer.</li></ul>
+<p>The <code>%LOCALAPPDATA%\Crank</code> folder itself also stays, and may still hold a few small record files.</p>
+</main>
+</div><footer class="sitefoot"><div class="foot-wrap"><div><div class="foot-q">Have a crank.</div><a class="foot-mail" href="mailto:hello@crankbuild.com">hello@crankbuild.com</a></div><nav class="social" aria-label="Site links"><span class="foot-group"><span class="foot-item"><a class="foot-link" href="/download/">Download</a></span><span class="foot-item"><a class="foot-link" href="/pricing.html">Pricing</a></span><span class="foot-item"><a class="foot-link" href="/help/">Help</a></span><span class="foot-item"><a class="foot-link" href="/help/words.html">Glossary</a></span><span class="foot-item"><a class="foot-link" href="/privacy.html">Privacy</a></span></span><span class="foot-group"><span class="foot-item"><a class="foot-link" href="https://x.com/crankbuildapp" title="@crankbuildapp" target="_blank" rel="noopener noreferrer">X</a></span><span class="foot-item"><a class="foot-link" href="https://instagram.com/crankbuild" title="@crankbuild" target="_blank" rel="noopener noreferrer">Instagram</a></span></span></nav></div></footer></body></html>

@@ -19,17 +19,9 @@ nav{display:flex;gap:6px;align-items:center}
 .btn.primary:hover{filter:brightness(1.08)}
 .bar-track{margin-top:auto;min-height:6px;height:6px;border-radius:3px;background:var(--border)}
 .bar-fill{height:6px;border-radius:3px;background:var(--accent)}
-footer{border-top:1px solid var(--border)}
-footer .wrap{padding-top:36px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
-.foot-q{font-weight:600;font-size:18px}
-.foot-mail{color:var(--accent);font-size:18px;text-decoration:none;font-weight:600;display:inline-block;padding:8px 0;min-height:44px}
-.social{display:flex;gap:0 28px;flex-wrap:wrap;align-items:center}
-.foot-group{display:flex;flex-wrap:wrap;align-items:center}
-.foot-link{color:var(--muted);text-decoration:none;font-size:15px;min-height:44px;display:inline-flex;align-items:center}
-.foot-link+.foot-link::before{content:"\00b7";margin:0 10px;color:var(--muted);display:inline-block}
-.foot-link:hover,.foot-link:focus-visible{color:var(--accent);text-decoration:underline}
 #account{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:flex-end}
 @media (max-width:560px){.navlink{display:none}}
+/*footer:start*/.sitefoot{flex:none;margin:40px 0 0;padding:0;border-top:1px solid var(--border,#3a3957);color:var(--text,#f4efe2);font:400 16px/1.4 var(--font,Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);overflow-wrap:normal}.sitefoot *{box-sizing:border-box}.sitefoot .foot-wrap{max-width:var(--max,1100px);margin:0 auto;padding:28px var(--gutter,20px) 36px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}.sitefoot .foot-version{font-size:12px;color:var(--muted,#a9a5bf)}.sitefoot .foot-q{font-weight:600;font-size:18px}.sitefoot .foot-mail{color:var(--accent,#ff5a36);font-size:18px;text-decoration:none;font-weight:600;display:inline-block;padding:8px 0;min-height:44px}.sitefoot .social{display:flex;gap:0 28px;flex-wrap:wrap;align-items:center;margin:0}.sitefoot .foot-group{display:flex;flex-wrap:wrap;align-items:center}.sitefoot .foot-item{display:inline-flex;align-items:center}.sitefoot .foot-item+.foot-item::before{content:"\00b7";margin:0 10px;color:var(--muted,#a9a5bf);font-size:15px}.sitefoot .foot-link{color:var(--muted,#a9a5bf);text-decoration:none;margin:0;font-size:15px;font-weight:400;min-height:44px;display:inline-flex;align-items:center}.sitefoot .foot-link:hover,.sitefoot .foot-link:focus-visible{color:var(--accent,#ff5a36);text-decoration:underline}.sitefoot .foot-link:focus-visible{outline:2px solid var(--focus,var(--text,#f4efe2));outline-offset:2px;border-radius:4px}@media (max-width:420px){.sitefoot .social{gap:0 20px}.sitefoot .foot-item+.foot-item::before{margin:0 6px}}/*footer:end*/
 #nfm{padding-top:56px;padding-bottom:72px}#nft{margin:0 0 12px;font-size:clamp(28px,4vw,40px);line-height:1.15}#nf{display:none}.show #nf{display:block}#skel{display:none}.proj #skel{display:block}.proj body{background:#1c1b29}
 #skel{--sk-bg:#1c1b29;--sk-surface:#25243a;--sk-line:#3a3957;--sk-text:#f4efe2;--sk-shape:#2e2d46;--sk-shine:#3a3957;background:var(--sk-bg);color:var(--sk-text);min-height:100vh}
 #skel .sk-head{border-bottom:1px solid var(--sk-line);padding:16px 0}
@@ -49,6 +41,7 @@ function crankRoute(p) { p = String(p || ''); var k = ["project", "invite", "app
 (function () {
   var p = location.pathname, r = crankRoute(p), h = document.documentElement;
   if (r === 'project' || r === 'invite' || r === 'app') h.className = 'proj';
+  else if (/^[/](updates|download)[/]/.test(p)) { /* (an old address of the download: sent on below) */ }
   else if ((p.indexOf('/app/') !== 0 && !/^[/]docs[/]?$/.test(p)) || p.indexOf('.') >= 0) {
     h.className = 'show';
     document.title = (r === 'none' ? 'No project here' : 'Page not found') + ' | Crank';
@@ -71,19 +64,14 @@ function crankRoute(p) { p = String(p || ''); var k = ["project", "invite", "app
 <main class="wrap" id="nfm"><h1 id="nft">Page not found</h1>
 <p id="nfp">There is nothing at this address.</p>
 <p><a id="nfa" href="/">Go to the Crank home page</a></p></main>
-<footer>
-<div class="wrap">
-<div><div class="foot-q">Have a crank.</div><a class="foot-mail" href="mailto:hello@crankbuild.com">hello@crankbuild.com</a></div>
-<nav class="social" aria-label="Site links">
-<span class="foot-group"><a class="foot-link" href="/download/">Download</a><a class="foot-link" href="/pricing.html">Pricing</a><a class="foot-link" href="/help/">Help</a><a class="foot-link" href="/help/words.html">Glossary</a><a class="foot-link" href="/privacy.html">Privacy</a></span>
-<span class="foot-group"><a class="foot-link" href="https://x.com/crankbuildapp" title="@crankbuildapp" target="_blank" rel="noopener noreferrer">X</a><a class="foot-link" href="https://instagram.com/crankbuild" title="@crankbuild" target="_blank" rel="noopener noreferrer">Instagram</a></span>
-</nav>
-</div>
-</footer><script src="/site-auth.js" defer></script></div>
+<footer class="sitefoot"><div class="foot-wrap"><div><div class="foot-q">Have a crank.</div><a class="foot-mail" href="mailto:hello@crankbuild.com">hello@crankbuild.com</a></div><nav class="social" aria-label="Site links"><span class="foot-group"><span class="foot-item"><a class="foot-link" href="/download/">Download</a></span><span class="foot-item"><a class="foot-link" href="/pricing.html">Pricing</a></span><span class="foot-item"><a class="foot-link" href="/help/">Help</a></span><span class="foot-item"><a class="foot-link" href="/help/words.html">Glossary</a></span><span class="foot-item"><a class="foot-link" href="/privacy.html">Privacy</a></span></span><span class="foot-group"><span class="foot-item"><a class="foot-link" href="https://x.com/crankbuildapp" title="@crankbuildapp" target="_blank" rel="noopener noreferrer">X</a></span><span class="foot-item"><a class="foot-link" href="https://instagram.com/crankbuild" title="@crankbuild" target="_blank" rel="noopener noreferrer">Instagram</a></span></span></nav></div></footer><script src="/site-auth.js" defer></script></div>
 <script>
 (function () {
   var r = crankRoute(location.pathname);
-  if (/^[/]docs[/]?$/.test(location.pathname)) {
+  if (/^[/](updates|download)[/]/.test(location.pathname)) {
+    // job 22696: an address of the old Windows app's download (an installer in /updates/) goes to the Download page
+    location.replace('/download/');
+  } else if (/^[/]docs[/]?$/.test(location.pathname)) {
     // the help home is /help/; /docs is another way to ask for it
     location.replace('/help/' + location.search);
   } else if (location.pathname.indexOf('/app/') === 0 && location.pathname.indexOf('.') < 0) {
