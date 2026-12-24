@@ -1,1 +1,0 @@
-import{Rl as e,Ul as t,xl as n,yn as r}from"./index-DdMddO0L.js";var i=n();function a(){let n=r();return(0,i.jsx)(t,{to:e(n,`history`)+`?show=deployed`,replace:!0})}export{a as default};
