@@ -92,7 +92,12 @@ code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88e
 <pre><code>crank worker startup --remove</code></pre>
 <p>You will see &quot;Done: a worker will start when you log on to Windows&quot;, or for <code>--remove</code>, &quot;The worker will no longer start when you log on.&quot;</p>
 <h2 id="claudes-connector-on-this-computer">Claude's connector on this computer</h2>
-<p><code>crank mcp</code> is the Crank connector for Claude Code and Claude Desktop. <strong>You do not type it:</strong> Claude starts it. It needs no running worker, and it seals a build job's text on this computer before it is sent. <code>crank mcp instructions</code> prints how to set it up by hand. More: <a href="connect-claude.html#on-a-computer-with-the-crank-worker-crank-mcp">Connect Claude</a>.</p>
+<p>One command sets up Claude Code and Claude Desktop to use <code>crank mcp</code>, the Crank connector on this computer:</p>
+<pre><code>crank mcp setup</code></pre>
+<div class="table"><table><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody><tr><td><code>--remove</code></td><td>Puts back what was there before.</td></tr></tbody></table></div>
+<pre><code>crank mcp setup --remove</code></pre>
+<p>Quit the Claude apps first. You will see one line for each app it changed, then how to quit and open it again. When no Claude app is found, it prints the steps to do it by hand.</p>
+<p><code>crank mcp</code> itself <strong>you do not type:</strong> Claude starts it. It needs no running worker, and it seals a build job's text on this computer before it is sent. <code>crank mcp instructions</code> prints how to set it up by hand. More: <a href="connect-claude.html#on-a-computer-with-the-crank-worker-crank-mcp">Connect Claude</a>.</p>
 <h2 id="approve-a-job">Approve a job</h2>
 <pre><code>crank worker approve 123
 crank worker approve</code></pre>
