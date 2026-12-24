@@ -1,1 +1,0 @@
-import{Yl as e}from"./index-CVORiDe8.js";var t=()=>e();export{t};

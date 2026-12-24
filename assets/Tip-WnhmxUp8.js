@@ -1,0 +1,1 @@
+import{Sl as e,eu as t,nu as n}from"./index-HJqon4KY.js";var r=n(t(),1),i=e();function a({text:e,align:t=`left`,children:n}){let a=(0,r.useId)();return(0,i.jsxs)(`span`,{className:`tip`+(t===`right`?` tip-right`:``),children:[n(a),(0,i.jsx)(`span`,{className:`tip-text`,role:`tooltip`,id:a,children:e})]})}export{a as t};

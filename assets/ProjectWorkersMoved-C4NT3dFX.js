@@ -1,1 +1,0 @@
-import{Rl as e,Ul as t,ql as n,xl as r,yn as i}from"./index-CVORiDe8.js";var a=r();function o(){let r=i(),{search:o}=n();return(0,a.jsx)(t,{to:e(r)+`/grid`+o,replace:!0})}export{o as default};
