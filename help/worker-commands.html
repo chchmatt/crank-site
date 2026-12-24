@@ -102,8 +102,13 @@ code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88e
 <pre><code>crank worker approve 123
 crank worker approve</code></pre>
 <p>Approves a build job that was added without a seal (claude.ai, a phone), after showing its title and whole text and asking <strong>y/N</strong>. With no number it takes every waiting job, one at a time (<strong>q</strong> stops). It needs no running worker, only your sign-in, and it must be typed by you in a terminal. More: <a href="jobs.html#approving-a-job-that-arrived-without-a-seal">Approving a job</a>.</p>
+<h2 id="trust">Trust</h2>
+<pre><code>crank worker trust on
+crank worker trust off
+crank worker trust</code></pre>
+<p><strong>on</strong> lets this computer build the jobs you yourself add on claude.ai, a phone or the website without <code>crank worker approve</code>. It must be typed by you in a terminal, says what it means (whoever gets into your account or the server could then run instructions on this computer) and asks <strong>y/N</strong>; there is no <code>--yes</code>. <strong>off</strong> puts approval back. With neither word it says which it is. It is off until you turn it on, is kept only on this computer and applies to all its workers at once. More: <a href="jobs.html#building-your-own-jobs-without-approval-trust">Trust</a>.</p>
 <h2 id="seal-and-keys">Seal and keys</h2>
-<p>The worker looks after its seal key by itself; the one thing for you to run is <code>approve</code>, above. A job's text is sealed so that only a computer that made or approved it can build it (<a href="computers-and-lanes.html#who-runs-a-job">Who runs a job</a>). Your sign-in is handled by <a href="#sign-in"><code>login</code> and <code>logout</code></a>. Keys for your own scripts and tools are made on the website, not here (<a href="api-keys.html">API keys</a>).</p>
+<p>The worker looks after its seal key by itself; the one thing for you to run is <code>approve</code>, above (or <code>trust on</code>, once). A job's text is sealed so that only a computer that made or approved it can build it (<a href="computers-and-lanes.html#who-runs-a-job">Who runs a job</a>). Your sign-in is handled by <a href="#sign-in"><code>login</code> and <code>logout</code></a>. Keys for your own scripts and tools are made on the website, not here (<a href="api-keys.html">API keys</a>).</p>
 <h2 id="anything-else">Anything else</h2>
 <h3 id="clean-up-old-folders">Clean up old folders</h3>
 <p><code>clean</code> removes old lane folders that the worker made. Without <code>--apply</code> it only says what it would remove. <code>crank clean</code> is the same. More: <a href="computers-and-lanes.html#seeing-and-cleaning-the-folders-the-worker-keeps">Seeing and cleaning the folders the worker keeps</a>.</p>
