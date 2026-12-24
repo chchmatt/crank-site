@@ -1,1 +1,0 @@
-import{Hl as e,Nl as t,Rl as n,gl as r,yn as i}from"./index-B335TjKz.js";var a=r();function o(){let r=i(),{search:o}=e();return(0,a.jsx)(n,{to:t(r)+`/grid`+o,replace:!0})}export{o as default};

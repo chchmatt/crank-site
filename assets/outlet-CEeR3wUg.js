@@ -1,0 +1,1 @@
+import{Yl as e}from"./index-DdMddO0L.js";var t=()=>e();export{t};
