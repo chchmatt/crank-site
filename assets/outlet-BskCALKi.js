@@ -1,0 +1,1 @@
+import{tu as e}from"./index-C4G0sWN4.js";var t=()=>e();export{t};

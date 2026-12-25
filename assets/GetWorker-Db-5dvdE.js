@@ -1,0 +1,1 @@
+import{r as e}from"./GetWorkerBox-VhB4Z6rL.js";import"./index-C4G0sWN4.js";var t=e;export{t as default};
