@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy | Crank</title><meta name="description" content="What Crank's website, status page, phone app and alerts do with information about you and your projects.">
+<title>Privacy | Crank</title><meta name="description" content="What Crank's website, worker, phone app and alerts do with information about you and your projects.">
 <link rel="canonical" href="https://crankbuild.com/privacy.html">
 <link rel="icon" href="/favicon.ico"><style>*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:#1c1b29;color:#f4efe2;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
 a{color:#ff5a36}a:hover{color:#ff8a70}.wrap{margin:0 auto;padding:20px 16px 56px}
@@ -14,38 +14,53 @@ code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88e
 <body><header class="sitehead"><div class="bar"><a id="logolink" class="logo" href="/"><svg class="mark" width="36" height="36" viewBox="0 0 200 200" role="img" aria-label="Crank"><rect width="200" height="200" rx="46" fill="#1c1b29"/><g transform="translate(10,10) scale(0.9)"><path d="M139.8 66.6 A52 52 0 1 0 139.8 133.4" fill="none" stroke="#f4efe2" stroke-width="14" stroke-linecap="round"/><line x1="100" y1="100" x2="158" y2="100" stroke="#ff5a36" stroke-width="12" stroke-linecap="round"/><circle cx="100" cy="100" r="14" fill="#ff5a36"/><circle cx="100" cy="100" r="5" fill="#1c1b29"/><circle cx="158" cy="100" r="17" fill="#ff5a36"/><circle cx="158" cy="100" r="6" fill="#1c1b29"/></g></svg><span>Crank</span></a><script type="text/javascript">try{if(localStorage.getItem('crank.signedIn')==='1'){var a=document.getElementById('logolink');if(a)a.href='/dashboard/'}}catch(e){}</script><nav aria-label="Main"><a href="/help/">Help</a><a href="/help/words.html">Glossary</a></nav></div></header><div class="wrap">
 <main>
 <h1>Crank privacy policy</h1>
-<p class="lead">Takes effect 27 November 2026. Parts marked &ldquo;when sign-in is turned on&rdquo; describe account sign-in that is not yet switched on.</p>
+<p class="lead">Takes effect 25 December 2026.</p>
 <h2>What this policy covers</h2>
-<p>Crank is a build queue that runs on your own computer. This page says what Crank's website, status page, phone app and alerts do with information about you and your projects.</p>
+<p>Crank is a build queue whose jobs are built on your own computer. This page says what Crank's website, worker, phone app and alerts do with information about you and your projects.</p>
 <h2>Who runs Crank</h2>
 <p>Crank is run by Northern Arc Limited, New Zealand. Contact: <a href="mailto:hello@crankbuild.com">hello@crankbuild.com</a>.</p>
 <h2>What stays on your computer</h2>
-<p><strong>Everything about your computer stays on it.</strong> The computer's name, its folders and file paths, its operating system user, its IP address, its memory and usage figures, your Claude usage, and the logs of the workers are never sent to Crank's website, to the Crank API, to an alert or to any other service. Your code stays in your own repository. Runners never use the network to talk to Crank: they talk to their controller only through files on your computer.</p>
-<h2>What Crank's cloud holds for a project</h2>
-<p>The status page and the app read, and your workers write, the state of the queue: job numbers, titles and text, states, topics, notes, comments, the plain reasons shown on the page, the time a worker was last heard from, your commands, the project's settings, and your repository's web address (never a local path or a user name in it). It is kept in Azure storage in Azure’s <code>westus2</code> region (US West 2). Only the Crank API at api.crankbuild.com touches that storage, and a status page link carries a secret part after the <code>#</code> that is sent in a request header, never in an address or a log.</p>
-<h2>When you sign in</h2>
-<p>You sign in with a one-time code that Crank emails to you. There are no passwords. Crank keeps your <strong>email address</strong> and the <strong>name</strong> you give it. These personal details are stored encrypted with a key of your own. When you ask to be forgotten, that key is thrown away, so your details can never be read again; forgetting is complete within 7 days, when the last backup of the keys expires. You can ask for this with "Forget me" in your account once it is on <code>main</code>, and meanwhile by email to <a href="mailto:hello@crankbuild.com">hello@crankbuild.com</a>.</p>
-<h2>Phone alerts</h2>
-<p>Crank can alert your phone when something needs a person (for example "Job 4: Needs operator").</p>
+<p>Your code stays on your computer and in your own repository: Crank does not fetch or keep a copy of it. Your Claude sign-in and the key that seals your job texts never leave your computer. The worker's full logs stay there too.</p>
+<h2>What the worker sends to Crank</h2>
+<p>The worker on your computer talks to Crank over a secure, signed-in connection. It sends:</p>
 <ul>
-<li><strong>ntfy</strong> (<a href="https://ntfy.sh/docs/privacy/">ntfy.sh</a>). Alerts go to ntfy topics that are random names kept secret. ntfy carries the alert text (a job number and a few plain words) to the ntfy app on your phone. See ntfy's own privacy policy.</li>
-<li><strong>Expo's push service</strong> and <strong>Google's Firebase Cloud Messaging</strong> (for Android) carry alerts to the Crank phone app. The app gives Crank a push token for your phone, and the alert travels through Expo's push service and then Google's. Crank holds no phone number. See <a href="https://expo.dev/privacy">Expo's privacy policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a>.</li>
+<li>an identifier for the computer and for the worker, the operating system's type and version, the worker's version and process number, and when it was last heard from;</li>
+<li>each job's steps and progress, including the tool Claude is using and the file name or the start of the command;</li>
+<li>a job's report, the reason it stopped and the end of a failed step's output, which can hold lines of your code, file names and folder paths;</li>
+<li>how much Claude each job used (tokens, turns, time and cost), and commit identifiers;</li>
+<li>its warnings and errors, which can hold file names and folder paths. They are kept for 30 days;</li>
+<li>your Claude session and weekly usage percentages and when they reset. The percentages are held in memory for a few minutes and not stored. When Claude refuses a run because of your limit, Crank notes when the limit resets.</li>
 </ul>
-<p>Alert text holds only job numbers, titles and short plain words: never a key, a code, a link with a secret, or anything about your computer.</p>
+<p>Secrets that the worker recognises are blanked before text is sent.</p>
+<h2>What Crank's cloud holds for a project</h2>
+<p>The queue of each project: job numbers, titles and text, states, lanes, notes, comments, reports, history, your commands, the project's settings, scripts and logo, and your repository's web address (never a local path or a user name in it). The project's members can see it, according to their role. It is kept in Azure storage in Azure’s <code>westus2</code> region (US West 2), and only the Crank API at api.crankbuild.com touches that storage.</p>
+<h2>Your account</h2>
+<p>You sign in with a one-time code that Crank emails to you. There are no passwords. Crank keeps your <strong>email address</strong>, stored encrypted with a key of your own, and, if you give them, a <strong>name</strong> and a <strong>picture</strong>. It also keeps your choices (such as how dates are shown), your sign-ins, the computers that run your workers with the names you give them, and, for sign-in limits, a scrambled form of the network address a sign-in request came from. When an address with no account asks for a code, and when its account is made, Crank emails that address and the time to its own inbox, so that we know of the new sign-up. When you invite someone, Crank emails them a link and keeps a scrambled and a masked form of their address.</p>
+<h2>Services Crank uses</h2>
+<ul>
+<li><strong>Microsoft Azure</strong> runs the API and its storage, carries live updates and sends Crank's emails.</li>
+<li><strong>Claude</strong> (by Anthropic): the worker runs Claude on your computer under your own Claude account. If you connect Claude to Crank, it can read and change your projects as you; you can disconnect it on the Connections page.</li>
+<li><strong>GitHub</strong>: if a project runs GitHub actions, your computer starts them and GitHub tells Crank the result.</li>
+<li><strong>Gravatar</strong>: only if you switch on your Gravatar picture, your browser or phone asks gravatar.com for it with a scrambled form of your email address.</li>
+</ul>
+<h2>Phone alerts</h2>
+<p>The Crank phone app can alert your phone, for example when a job says Needs operator. The app gives Crank a push token and a random identifier for your phone, and Crank keeps them with the alerts you chose. Alerts travel through <strong>Expo's push service</strong> and then the phone maker's service, such as <strong>Google's Firebase Cloud Messaging</strong> for Android. Crank holds no phone number. See <a href="https://expo.dev/privacy">Expo's privacy policy</a> and <a href="https://firebase.google.com/support/privacy">Firebase's privacy information</a>.</p>
+<p>An alert holds the project's name, job numbers, titles and short plain words: never a key, a code or a commit identifier.</p>
 <h2>The phone app</h2>
-<p>The Crank phone app shows your projects read only. It keeps the status page link in your phone's secure storage. It sends no analytics, no crash reports and no usage data. Its only network calls are the reads of your project's status data.</p>
+<p>The Crank phone app shows your projects and lets you run them. It keeps your sign-in in your phone's secure storage and a few choices on the phone. It sends no analytics, no crash reports and no usage data.</p>
 <h2>The website</h2>
-<p>crankbuild.com is hosted on GitHub Pages, so GitHub receives the ordinary request details (such as your IP address) when you open it, under GitHub's policy. The pages use fonts from Google Fonts, so Google receives the same ordinary details when the font loads. <strong>No advertising, no tracking and no analytics cookies:</strong> the home page has no cookies or analytics script (checked 26 November 2026; recheck at publishing). The contact button opens your own mail program; an email you send us is read by us and kept as email is.</p>
+<p>crankbuild.com is hosted on GitHub Pages, so GitHub receives the ordinary request details (such as your IP address) when you open it, under GitHub's policy. Pages that use fonts from Google Fonts send Google the same ordinary details when the font loads. The website keeps your sign-in and a few choices in your browser's storage. <strong>No advertising, no tracking and no analytics cookies.</strong> The contact button opens your own mail program; an email you send us is read by us and kept as email is.</p>
 <h2>What we never do</h2>
 <p>We do not sell your information, share it for advertising, or build a profile of you.</p>
 <h2>How long it is kept, and how to delete it</h2>
-<p>A project's data is kept while the project exists. To delete a project or your account, or to be forgotten, email <a href="mailto:hello@crankbuild.com">hello@crankbuild.com</a> (or use "Forget me" once it is on <code>main</code>). Details are removed from use at once and fully gone within 7 days, when the last backup expires.</p>
+<p>A project's data is kept while the project exists. When its owner removes a project it is kept for 30 more days and then deleted.</p>
+<p>To delete your account, press <strong>Permanently delete my account</strong> on your profile page, or email <a href="mailto:hello@crankbuild.com">hello@crankbuild.com</a>. This destroys the key to your email address, deletes your picture, ends your sign-ins and takes you out of your projects. Details are removed from use at once and fully gone within 7 days, when the last backup expires. The name you chose is not encrypted with that key: it stops being shown, but the record of it stays in Crank's storage. Jobs, notes and comments stay with their projects. To have anything else deleted, email us.</p>
 <h2>Your rights and the laws that apply</h2>
 <p>We handle personal information under the New Zealand Privacy Act 2020, and, for people in the European Union and in California, the EU’s GDPR and California’s CCPA. You can ask us what we hold about you, ask us to correct it, or ask us to delete it, by email to <a href="mailto:hello@crankbuild.com">hello@crankbuild.com</a>.</p>
 <h2>Children</h2>
 <p>Crank is not meant for anyone under 16. We do not knowingly collect data from them, and we delete it if we find any.</p>
 <h2>Changes to this policy</h2>
-<p>When it changes, the new text is published here with its date. This version takes effect on 27 November 2026.</p>
+<p>When it changes, the new text is published here with its date. This version takes effect on 25 December 2026.</p>
 <h2>Contact</h2>
 <p><a href="mailto:hello@crankbuild.com">hello@crankbuild.com</a></p>
 </main></div><footer class="sitefoot"><div class="foot-wrap"><div><div class="foot-q">Have a crank.</div><a class="foot-mail" href="mailto:hello@crankbuild.com">hello@crankbuild.com</a></div><nav class="social" aria-label="Site links"><span class="foot-group"><span class="foot-item"><a class="foot-link" href="/download/">Download</a></span><span class="foot-item"><a class="foot-link" href="/pricing.html">Pricing</a></span><span class="foot-item"><a class="foot-link" href="/help/">Help</a></span><span class="foot-item"><a class="foot-link" href="/help/words.html">Glossary</a></span><span class="foot-item"><a class="foot-link" href="/privacy.html">Privacy</a></span></span><span class="foot-group"><span class="foot-item"><a class="foot-link" href="https://x.com/crankbuildapp" title="@crankbuildapp" target="_blank" rel="noopener noreferrer">X</a></span><span class="foot-item"><a class="foot-link" href="https://instagram.com/crankbuild" title="@crankbuild" target="_blank" rel="noopener noreferrer">Instagram</a></span></span></nav></div></footer></body></html>
