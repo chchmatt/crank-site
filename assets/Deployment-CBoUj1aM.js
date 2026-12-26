@@ -1,1 +1,0 @@
-import{Gl as e,cu as t,pu as n,wn as r}from"./index-ZaMCfeLY.js";var i=e();function a(){let e=r();return(0,i.jsx)(n,{to:t(e,`history`)+`?show=deployed`,replace:!0})}export{a as default};

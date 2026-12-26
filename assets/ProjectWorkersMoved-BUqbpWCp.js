@@ -1,1 +1,0 @@
-import{Gl as e,_u as t,cu as n,pu as r,wn as i}from"./index-ZaMCfeLY.js";var a=e();function o(){let e=i(),{search:o}=t();return(0,a.jsx)(r,{to:n(e)+`/grid`+o,replace:!0})}export{o as default};

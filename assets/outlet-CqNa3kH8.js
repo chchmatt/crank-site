@@ -1,0 +1,1 @@
+import{Du as e}from"./index-BCDvYsQC.js";var t=()=>e();export{t};
