@@ -1,1 +1,0 @@
-import{$l as e,Mn as t,gu as n,xu as r}from"./index-BCDvYsQC.js";var i=e();function a(){let e=t();return(0,i.jsx)(r,{to:n(e,`history`)+`?show=deployed`,replace:!0})}export{a as default};

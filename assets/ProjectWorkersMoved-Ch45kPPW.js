@@ -1,0 +1,1 @@
+import{Fn as e,Pu as t,Uu as n,_u as r,zu as i}from"./index-CDO_kVXV.js";var a=r();function o(){let r=e(),{search:o}=n();return(0,a.jsx)(i,{to:t(r)+`/grid`+o,replace:!0})}export{o as default};

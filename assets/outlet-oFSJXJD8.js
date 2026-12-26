@@ -1,0 +1,1 @@
+import{Gu as e}from"./index-CDO_kVXV.js";var t=()=>e();export{t};
