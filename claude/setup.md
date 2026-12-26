@@ -2,6 +2,12 @@
 
 For Claude to walk a person through. Go one step at a time. At each step say what the command does before you run it, ask the question, and wait for the answer. Number your questions. Never ask the person to paste a key into the chat.
 
+The same path, written for the person to follow alone, is https://crankbuild.com/help/start-here.html. A ready prompt for Claude in VS Code is on https://crankbuild.com/help/add-a-project-from-claude-in-vs-code.html.
+
+## Step 0. An account
+
+Ask: "Have you signed in to Crank before?" If not, the person opens https://crankbuild.com/dashboard, types their email address, presses **Send the code** and types the code that is emailed to them. There is no password and no separate sign-up: the first sign-in makes the account. You never see the code.
+
 ## Step 1. What is needed
 
 Ask: "Are you on Windows?" The worker runs on Windows. It needs git and Claude Code signed in. Check each with `git --version` and `claude --version`. If one is missing, tell the person what to install and stop until it is there.
@@ -12,11 +18,11 @@ The worker is one downloaded program. On the Crank website, the **Get the worker
 
 ## Step 3. The project folder
 
-Ask: "Which folder is the project? Is it a git repository?" If not, make one with `git init` (say what it does). Ask: "Does it have a remote on GitHub?" If yes, check with `git remote -v`. A worker clones the project from its repository address and pushes each lane's branch there, so the project needs one. Ask: "Which branch is the main branch?" Usually `main`. That is where finished lanes are merged.
+Ask: "Which folder is the project? Is it a git repository?" If not, make one with `git init` (say what it does). Ask: "Does it have a remote on a git host such as GitHub?" If yes, check with `git remote -v`. A worker never builds in this folder: it clones the project from its repository address and pushes each lane's branch there. So the project needs a repository address, the main branch must have at least one commit pushed to it (check with `git ls-remote --heads origin`: an empty answer means there is none yet), and git on the worker's computer must be able to fetch and push without asking for a password. Ask: "Which branch is the main branch?" Usually `main`. That is where finished lanes are merged. Do not make a repository or push for the person unless they ask you to.
 
 ## Step 4. Connect Claude and make the project
 
-Connect Claude to Crank once: the connector's address is `https://api.crankbuild.com/mcp`; the person signs in and ticks the projects, with **Read and change**. For a new project, use the connector's `slug_available` and `create_project`: ask the person for the project's name, its address, its project code (2 or 3 letters, the start of every job number) and its repository address. `create_project` answers with the text of the folder's `crank.project.json`: write it into the folder. It also gives a short CLAUDE.md block: offer it as an optional "write this too", at the end of the folder's CLAUDE.md. That file holds the project's identity and never a secret. The project's own settings (the Deploy script, test and check commands, the release tag prefix) are changed by the owner on the project's **Settings** page, or with `change_settings`.
+Connect Claude to Crank once. On the computer with the worker, the install offers to set up Claude Code and Claude Desktop to use `crank mcp` (later: `crank mcp setup`, typed by the person in a terminal, then the Claude app is started again). Anywhere else the connector's address is `https://api.crankbuild.com/mcp`; the person signs in and ticks the projects, with **Read and change** (a first connection has no project to tick yet: `create_project` adds the new one to it). For a new project, use the connector's `slug_available` and `create_project`: ask the person for the project's name, its address, its project code (2 or 3 letters, the start of every job number) and its repository address. Give `create_project` the time zone of the person's computer (`timeZone`, an IANA name) and the folder's default branch (`mainBranch`). It answers with the text of the folder's `crank.project.json`: write it into the folder. It also gives a one-time link to the new project on the site: open it by starting the browser with it, never print it. It also gives a short CLAUDE.md block: offer it as an optional "write this too", at the end of the folder's CLAUDE.md. That file holds the project's identity and never a secret. The project's own settings (the Deploy script, test and check commands, the release tag prefix) are changed by the owner on the project's **Settings** page, or with `change_settings`.
 
 ## Step 5. Lanes and work folders
 
@@ -24,15 +30,15 @@ A lane is a line of work; the jobs of one lane are built one after another, in o
 
 ## Step 6. Sign in the worker
 
-A worker talks to the Crank API as the person who signed it in: the person runs `crank worker login` (it asks for an email address and a code). The sign-in is kept in the computer's own credential store, not in a project file. It is never pasted into a chat, a job or a commit.
+A worker talks to the Crank API as the person who signed it in: the person runs `crank worker login` (it asks for an email address and a code), unless the install already did it. The sign-in is kept in the worker's own folder on the computer, in a file only the person's Windows account can read, not in a project file. It is never pasted into a chat, a job or a commit.
 
 ## Step 7. Start the worker
 
-Only the owner starts a worker, on the owner's own computer, with `crank worker start` in the project folder (a window that stays open), or `crank worker startup` to start one at every log-on. You never start one. If no worker is running, jobs are added and wait.
+Only the owner starts a worker, on the owner's own computer, with `crank worker start` (from any folder; a window that stays open), or `crank worker startup` to start one at every log-on. You never start one. A build job can only be added once a worker has run under the person's sign-in. If no worker is running, jobs are added and wait.
 
 ## Step 8. A first test job
 
-Have Claude read the planner rules (call `guide` with topic `rules`, see below), then ask: "What small change would you like as a first job?" Add it with `create_job`, tell the person the job number, and show them where to watch it on the Crank website.
+Have Claude read the planner rules (call `guide` with topic `rules`, see below), then ask: "What small change would you like as a first job?" Show the title and the text, add it with `create_job` when the person agrees, tell them the job number and the lane it went to, and show them where to watch it on the Crank website (the project's Grid). A job added through `crank mcp` is sealed as it is added. One added through the online connector waits for the owner's approval: tell the person to run `crank worker approve` themselves in a terminal. You never run it. When the job is Built, the person merges it with a merge bulldozer from the lane's menu on the Grid, or asks you to add one (`create_job`, kind `merge`).
 
 ## Giving Claude the rules next time
 
@@ -44,4 +50,4 @@ Have Claude read the planner rules (call `guide` with topic `rules`, see below),
 
 ## What this page does not cover
 
-How a brand-new user gets an account is not described anywhere in Crank's own files. If the person has none, ask them to contact the owner rather than guess.
+The project's own settings beyond the first job (test and check commands, the Deploy script, schedules) and what each page of the website shows: the help pages at https://crankbuild.com/help/ have them. If a step here does not match what the person sees, say so and read the help page rather than guess.

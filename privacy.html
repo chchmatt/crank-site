@@ -29,6 +29,7 @@ code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88e
 <li>a job's report, the reason it stopped and the end of a failed step's output, which can hold lines of your code, file names and folder paths;</li>
 <li>how much Claude each job used (tokens, turns, time and cost), and commit identifiers;</li>
 <li>its warnings and errors, which can hold file names and folder paths. They are kept for 30 days;</li>
+<li>if you set a computer's <strong>Root dev folder</strong>, that folder's path, and for each project the path of your dev folder found inside it (or the names of the folders that matched, when the worker cannot choose). They are used for the Update dev folder job, are shown only to you, and are kept out of logs, activity records, job reports other people can read and settings exports;</li>
 <li>your Claude session and weekly usage percentages and when they reset. The percentages are held in memory for a few minutes and not stored. When Claude refuses a run because of your limit, Crank notes when the limit resets.</li>
 </ul>
 <p>Secrets that the worker recognises are blanked before text is sent.</p>
