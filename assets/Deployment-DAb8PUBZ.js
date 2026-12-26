@@ -1,1 +1,0 @@
-import{Dl as e,Wl as t,Yl as n,wn as r}from"./index-C4G0sWN4.js";var i=e();function a(){let e=r();return(0,i.jsx)(n,{to:t(e,`history`)+`?show=deployed`,replace:!0})}export{a as default};

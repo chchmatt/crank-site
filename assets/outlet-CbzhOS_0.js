@@ -1,0 +1,1 @@
+import{yu as e}from"./index-ZaMCfeLY.js";var t=()=>e();export{t};
