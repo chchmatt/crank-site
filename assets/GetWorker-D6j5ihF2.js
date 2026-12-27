@@ -1,0 +1,1 @@
+import{r as e}from"./GetWorkerBox-PRTCcofC.js";import"./index-BQsVSLfU.js";var t=e;export{t as default};

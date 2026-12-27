@@ -1,1 +1,0 @@
-import{$u as e,Nn as t,hc as n,id as r}from"./index-a3zWBsnT.js";var i=n();function a(){let n=t();return(0,i.jsx)(r,{to:e(n,`history`)+`?show=deployed`,replace:!0})}export{a as default};

@@ -1,0 +1,1 @@
+import{Nn as e,ld as t,md as n,wc as r}from"./index-BQsVSLfU.js";var i=r();function a(){let r=e();return(0,i.jsx)(n,{to:t(r,`history`)+`?show=deployed`,replace:!0})}export{a as default};

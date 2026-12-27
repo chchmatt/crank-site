@@ -1,0 +1,1 @@
+import{bd as e}from"./index-BQsVSLfU.js";var t=()=>e();export{t};
