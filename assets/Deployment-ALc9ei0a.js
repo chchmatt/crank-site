@@ -1,1 +1,0 @@
-import{Fn as e,Pu as t,_u as n,zu as r}from"./index-CDO_kVXV.js";var i=n();function a(){let n=e();return(0,i.jsx)(r,{to:t(n,`history`)+`?show=deployed`,replace:!0})}export{a as default};
