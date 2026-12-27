@@ -1,0 +1,1 @@
+import{kd as e}from"./index-Dnl5tMsN.js";var t=()=>e();export{t};
