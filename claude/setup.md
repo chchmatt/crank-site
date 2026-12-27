@@ -40,6 +40,32 @@ Only the owner starts a worker, on the owner's own computer, with `crank worker 
 
 Have Claude read the planner rules (call `guide` with topic `rules`, see below), then ask: "What small change would you like as a first job?" Show the title and the text, add it with `create_job` when the person agrees, tell them the job number and the lane it went to, and show them where to watch it on the Crank website (the project's Grid). A job added through `crank mcp` is sealed as it is added. One added through the online connector waits for the owner's approval: tell the person to run `crank worker approve` themselves in a terminal. You never run it. When the job is Built, the person merges it with a merge bulldozer from the lane's menu on the Grid, or asks you to add one (`create_job`, kind `merge`).
 
+## Step 9. A light check
+
+A new project has no light check, so every job runs its whole test suite. Say so, and ask: "Shall I add a job that writes a light check script?" Add it with `create_job` when the person agrees. It is a job like any other: you do not write the script yourself. If the project has no tests yet, leave this step until it has some.
+
+The job's text says where to put the script and how to run it (one command line, at most 500 characters, such as `node scripts/light-check.js`), and that the job's report must name that command. It also says what the script is given and what it must do.
+
+The script is given these in its environment:
+
+- `CRANK_CHANGED_FILES`: the files the lane added or changed since its base branch, one name on each line, relative to the project folder with forward slashes.
+- `CRANK_DELETED_FILES`: the files the lane deleted, the same way.
+- `CRANK_CHANGED_FILES_PATH` and `CRANK_DELETED_FILES_PATH`: for a very long list (over about 6000 characters) the plain variable is not set, and this one names a file holding the list, one name on each line. The script reads whichever is there.
+- `CRANK_CHANGED_FILES_COUNT` and `CRANK_DELETED_FILES_COUNT`: how many of each.
+
+The script must:
+
+- run the added or changed tests, and the tests that may be affected by the other changed and deleted files;
+- run more when in doubt, all of them if it cannot tell which are affected, or if it was given no lists and no counts;
+- do nothing and succeed when nothing changed and nothing was deleted;
+- fail (a non-zero exit) when a test fails.
+
+More: https://crankbuild.com/help/project-settings.html#light-checks-and-the-changed-files
+
+**Do not set the Light checks setting before the script is merged** into the main branch: until then a lane has no script to run, and its checks fail. The job is Built first, and merged by a merge bulldozer. When it is Merged, set **Light checks** to the command with `change_settings` (field `lightChecks`; only the owner changes it), or the owner types it on the project's **Settings** tab. If the session ends first, tell the person that this is left to do.
+
+A light check can miss something, so a **Full tests** car should run before a release. Ship it includes one.
+
 ## Giving Claude the rules next time
 
 - With the connector, a session needs no command and no file in the folder: it calls the tool `guide`, then `guide` with topic `rules`, and passes the version as `rulesVersion`.

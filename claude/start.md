@@ -6,13 +6,17 @@ Crank is a build queue. The person you are helping writes jobs (prompts); Crank'
 
 If the Crank connector is connected (its tools are in your tool list), you need no command and no file in the folder. Do this:
 
-1. Call the tool `guide` first. With no topic it lists the topics and says which to call first.
+1. Call the tool `guide` first. With no topic it lists them.
 2. Call `guide` with topic `rules` before you add, change, cancel or move a job. It gives the planner rules in full.
 3. Pass the `version` it gave as `rulesVersion` in every other call. A call is never refused for it, but a tool answer tells you when the rules were not read or have changed.
 4. Tell the person in one line: "Read the Crank rules (version N)."
 5. The other topics (`tools`, `lanes`, `batches`, `releases`, `workers` and `project`, which is built live for the project you are asked about) answer the questions you meet as you go.
 
 If the connector is not connected, tell the person to connect Claude to Crank (the address is `https://api.crankbuild.com/mcp`) and choose **Read and change** for the project.
+
+## Setting up a new project
+
+Follow https://crankbuild.com/claude/setup.md, including Step 9: the light check job.
 
 ## The rules that must never be missed
 

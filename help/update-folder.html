@@ -28,7 +28,7 @@ code{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace;font-size:.88e
 <p>You can also ask Claude, for example &quot;update the folder on my desk PC to main&quot;, or &quot;put my laptop's folder on the tag v2.4.0&quot;. Claude can list what you may choose.</p>
 <p>You choose two things:</p>
 <ul><li><strong>The computer.</strong> One of your own computers that has had a worker for this project. You can only update your own computers' folders.</li><li><strong>The target.</strong> A base branch of one of the project's lanes, or one of the last 3 release tags that the Tag car made.</li></ul>
-<p>A <a href="batches-and-schedules.html#the-update-dev-folder-card">batch</a> can hold an Update dev folder card. A schedule cannot run one.</p>
+<p>A <a href="batches-and-schedules.html#the-update-dev-folder-job">batch</a> can hold an Update dev folder job. A schedule cannot run one.</p>
 <p>The job goes into a lane and waits there like any job. You can park it, move it (to any open lane), cancel it, give it a start time with <strong>Schedule</strong> and make it wait for other jobs. It has no Claude model and no time limit, and it has no <strong>Stop job</strong> button. While it waits, its reason says which computer it is waiting for. Only a worker on that computer takes it, so start one there (from any folder). An older worker program does not take it: update the worker.</p>
 <h2 id="which-folder">Which folder</h2>
 <p>Set the <strong>Root dev folder</strong> of each computer once, on its card on the <strong>Connections</strong> page (see <a href="computers-and-lanes.html#the-computers-section">Computers and lanes</a>): the folder that holds your project folders, for example a folder called Dev on drive C. Only that folder is looked in:</p>
