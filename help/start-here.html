@@ -126,7 +126,7 @@ git push</code></pre><button type="button" class="copybtn" aria-label="Copy this
 <p><strong>Built</strong> means the work is finished and tested on its lane's own branch (<code>lane-1</code>). It is not in your main branch yet. A <strong>merge bulldozer</strong> puts it there.</p>
 <ol><li>On the <strong>Grid</strong>, open the lane's menu: the three dots in the heading of the lane that holds your job.</li><li>Choose <strong>Merge bulldozer</strong>.</li></ol>
 <p><strong>You should see</strong> a bulldozer appear in the lane, behind your job, and work for a minute or so. When it is done the job says <strong>Merged</strong>, and the change is in your main branch on your git host.</p>
-<p><strong>If not:</strong> when the lane has nothing Built in it, the menu says so. When the merge needs a person, the bulldozer says Needs operator and why (<a href="merging-and-deploying.html#conflicts-and-needs-operator">Conflicts and Needs operator</a>).</p>
+<p><strong>If not:</strong> when the lane has nothing Built in it, the bulldozer ends as Done and merges nothing. When the merge needs a person, the bulldozer says Needs operator and why (<a href="merging-and-deploying.html#conflicts-and-needs-operator">Conflicts and Needs operator</a>).</p>
 <p>To see the change in your own folder, run <code>git pull</code> there, or add an <a href="update-folder.html">Update dev folder</a> job.</p>
 <h2 id="step-11-add-a-light-check">Step 11: Add a light check</h2>
 <p>A new project has no light check, so every job runs all of its tests. A <strong>light check</strong> is a quick script of your project that runs only the tests a change may affect. Skip this step while your project has no tests.</p>
