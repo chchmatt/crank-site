@@ -1,0 +1,1 @@
+import{Vn as e,gd as t,jc as n,xd as r}from"./index-Dj8aaVGX.js";var i=n();function a(){let n=e();return(0,i.jsx)(r,{to:t(n,`history`)+`?show=deployed`,replace:!0})}export{a as default};

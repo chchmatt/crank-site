@@ -1,1 +1,0 @@
-import{Cd as e,Nc as t,Un as n,vd as r}from"./index-BNi960GF.js";var i=t();function a(){let t=n();return(0,i.jsx)(e,{to:r(t,`history`)+`?show=deployed`,replace:!0})}export{a as default};
