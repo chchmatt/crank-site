@@ -1,0 +1,1 @@
+import{Od as e}from"./index-Cw1Hq_RD.js";var t=()=>e();export{t};
