@@ -1,0 +1,1 @@
+import{kd as e}from"./index-BNi960GF.js";var t=()=>e();export{t};

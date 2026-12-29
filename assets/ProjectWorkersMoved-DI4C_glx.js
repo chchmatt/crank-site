@@ -1,0 +1,1 @@
+import{Cd as e,Dd as t,Nc as n,Un as r,vd as i}from"./index-BNi960GF.js";var a=n();function o(){let n=r(),{search:o}=t();return(0,a.jsx)(e,{to:i(n)+`/grid`+o,replace:!0})}export{o as default};
