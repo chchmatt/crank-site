@@ -1,0 +1,1 @@
+import{kd as e}from"./index-BBYvGDQc.js";var t=()=>e();export{t};

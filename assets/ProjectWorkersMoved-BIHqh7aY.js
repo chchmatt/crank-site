@@ -1,0 +1,1 @@
+import{Cd as e,Dd as t,Mc as n,Vn as r,vd as i}from"./index-BBYvGDQc.js";var a=n();function o(){let n=r(),{search:o}=t();return(0,a.jsx)(e,{to:i(n)+`/grid`+o,replace:!0})}export{o as default};
