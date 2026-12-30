@@ -1,0 +1,1 @@
+import{Ad as e}from"./index-DDQyOkD5.js";var t=()=>e();export{t};
