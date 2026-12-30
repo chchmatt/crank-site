@@ -1,1 +1,0 @@
-import{Sd as e,Vn as t,_d as n,jc as r}from"./index-Cw1Hq_RD.js";var i=r();function a(){let r=t();return(0,i.jsx)(e,{to:n(r,`history`)+`?show=deployed`,replace:!0})}export{a as default};
