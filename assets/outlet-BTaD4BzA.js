@@ -1,0 +1,1 @@
+import{Ud as e}from"./index-Bxk6d2P8.js";var t=()=>e();export{t};
