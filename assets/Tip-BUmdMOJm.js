@@ -1,1 +1,0 @@
-import{Yd as e,kc as t,qd as n}from"./index-Bxk6d2P8.js";var r=e(n(),1),i=t();function a({text:e,align:t=`left`,children:n}){let a=(0,r.useId)();return(0,i.jsxs)(`span`,{className:`tip`+(t===`right`?` tip-right`:``),children:[n(a),(0,i.jsx)(`span`,{className:`tip-text`,role:`tooltip`,id:a,children:e})]})}export{a as t};

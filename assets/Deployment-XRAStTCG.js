@@ -1,1 +1,0 @@
-import{Ld as e,Ln as t,Md as n,kc as r}from"./index-Bxk6d2P8.js";var i=r();function a(){let r=t();return(0,i.jsx)(e,{to:n(r,`history`)+`?show=deployed`,replace:!0})}export{a as default};
