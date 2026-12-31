@@ -1,0 +1,1 @@
+import{Ad as e,Gn as t,Lc as n,Td as r}from"./index-DT1iDFxM.js";var i=n();function a(){let n=t();return(0,i.jsx)(e,{to:r(n,`history`)+`?show=deployed`,replace:!0})}export{a as default};

@@ -1,0 +1,1 @@
+import{Id as e}from"./index-DT1iDFxM.js";var t=()=>e();export{t};

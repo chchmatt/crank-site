@@ -1,1 +1,0 @@
-import{Nc as e,Od as t,Vn as n,wd as r,yd as i}from"./index-DDQyOkD5.js";var a=e();function o(){let e=n(),{search:o}=t();return(0,a.jsx)(r,{to:i(e)+`/grid`+o,replace:!0})}export{o as default};

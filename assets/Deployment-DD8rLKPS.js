@@ -1,1 +1,0 @@
-import{Nc as e,Vn as t,wd as n,yd as r}from"./index-DDQyOkD5.js";var i=e();function a(){let e=t();return(0,i.jsx)(n,{to:r(e,`history`)+`?show=deployed`,replace:!0})}export{a as default};
