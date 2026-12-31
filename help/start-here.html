@@ -140,7 +140,7 @@ git push</code></pre><button type="button" class="copybtn" aria-label="Copy this
 <p><strong>If not:</strong> when the check fails because the script is not found, the setting was made before the script reached that lane's base branch: empty <strong>Light checks</strong>, merge the script, and set it again.</p>
 <h2 id="step-12-ship-it">Step 12: Ship it</h2>
 <p>When there is more than one job, you will want to do the last steps in one go. <strong>Ship it...</strong> is in the star menu at the right of the project's tab bar. You choose one lane, and it adds these cars to it, in order: a merge, the full tests, a <strong>Tag car</strong> that cuts a release (a numbered version; the first is <code>v1.0.0</code>), a deploy, and a last merge.</p>
-<p><strong>You should see</strong> the cars arrive in that lane, in that order. A new project has no script that deploys, so Ship it leaves the deploy out and says so, and your merged jobs end as <strong>Released</strong> when the Tag car is done.</p>
+<p><strong>You should see</strong> the cars arrive in that lane, in that order. A new project has no script that deploys or releases, so Ship it leaves the deploy out and says so, and your merged jobs end as <strong>Released</strong> when the Tag car is done.</p>
 <p><strong>If not:</strong> Ship it adds all of its cars or none. When one is refused, a message says which and why, for example a lane that is closed.</p>
 <p>All of it is on <a href="merging-and-deploying.html#ship-it">Ship it</a>, and what a release is on <a href="releases.html">Releases and the Tag car</a>.</p>
 <h2 id="where-to-go-next">Where to go next</h2>
