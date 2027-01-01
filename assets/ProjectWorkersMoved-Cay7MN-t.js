@@ -1,0 +1,1 @@
+import{$d as e,Kn as t,cf as n,if as r,zc as i}from"./index-DBTfcmTv.js";var a=i();function o(){let i=t(),{search:o}=n();return(0,a.jsx)(r,{to:e(i)+`/grid`+o,replace:!0})}export{o as default};

@@ -1,1 +1,0 @@
-import{Ac as e,Ln as t,Wd as n,Yd as r}from"./index-CWVQltYh.js";var i=e();function a(){let e=t();return(0,i.jsx)(r,{to:n(e,`history`)+`?show=deployed`,replace:!0})}export{a as default};

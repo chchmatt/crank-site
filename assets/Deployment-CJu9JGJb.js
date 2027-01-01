@@ -1,0 +1,1 @@
+import{$d as e,Kn as t,if as n,zc as r}from"./index-DBTfcmTv.js";var i=r();function a(){let r=t();return(0,i.jsx)(n,{to:e(r,`history`)+`?show=deployed`,replace:!0})}export{a as default};

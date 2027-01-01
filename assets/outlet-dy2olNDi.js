@@ -1,0 +1,1 @@
+import{uf as e}from"./index-DBTfcmTv.js";var t=()=>e();export{t};
