@@ -1,1 +1,0 @@
-import{ef as e}from"./index-DYfEtxRs.js";var t=()=>e();export{t};

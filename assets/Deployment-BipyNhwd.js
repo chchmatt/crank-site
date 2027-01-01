@@ -1,1 +1,0 @@
-import{Jd as e,Ln as t,Ud as n,kc as r}from"./index-DYfEtxRs.js";var i=r();function a(){let r=t();return(0,i.jsx)(e,{to:n(r,`history`)+`?show=deployed`,replace:!0})}export{a as default};
