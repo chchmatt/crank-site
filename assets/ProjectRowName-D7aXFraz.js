@@ -1,0 +1,1 @@
+import{Qn as e,Rc as t,er as n}from"./index-CAexm4KG.js";var r=t();function i({projectId:t,logo:i,name:a}){return(0,r.jsxs)(`span`,{className:`proj-row`,children:[(0,r.jsx)(`span`,{className:`proj-logo`,"aria-hidden":`true`,children:(0,r.jsx)(n,{projectId:t,logo:i,fallback:(0,r.jsx)(e,{})},t)}),(0,r.jsx)(`span`,{className:`pname`,children:a})]})}export{i as t};

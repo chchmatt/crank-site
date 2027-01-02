@@ -1,0 +1,1 @@
+import{Gn as e,Qd as t,Rc as n,rf as r,sf as i}from"./index-CAexm4KG.js";var a=n();function o(){let n=e(),{search:o}=i();return(0,a.jsx)(r,{to:t(n)+`/grid`+o,replace:!0})}export{o as default};

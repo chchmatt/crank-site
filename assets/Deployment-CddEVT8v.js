@@ -1,1 +1,0 @@
-import{Gn as e,Qd as t,Rc as n,rf as r}from"./index-CVocY0PC.js";var i=n();function a(){let n=e();return(0,i.jsx)(r,{to:t(n,`history`)+`?show=deployed`,replace:!0})}export{a as default};

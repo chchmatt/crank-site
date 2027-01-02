@@ -1,0 +1,1 @@
+import{lf as e}from"./index-CAexm4KG.js";var t=()=>e();export{t};
